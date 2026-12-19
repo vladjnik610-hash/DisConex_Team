@@ -89,8 +89,15 @@
   .again{margin-top:18px;font-weight:700;color:#221a00;background:var(--accent);border:0;
     border-radius:12px;padding:12px 26px;cursor:pointer;box-shadow:0 4px 0 #b88b0f}
 
-  #tonlineBoard .cell{width:100%}
-  #tlobby[hidden]{display:none}
+  /* крестики-нолики онлайн */
+  #nboard{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;max-width:340px}
+  #nstatus{min-height:1.5em;margin:6px 0 6px;font-size:1.1rem;font-weight:700;text-align:center}
+  #nrole{color:var(--muted);text-align:center;margin-bottom:12px}
+  #ncodeShow{font-size:1.3rem;font-weight:700;color:var(--accent);margin-bottom:6px;text-align:center}
+  #ncode{width:100%;max-width:300px;margin-bottom:12px;text-transform:lowercase}
+  #nmsg{color:var(--bomb);font-weight:600;text-align:center;min-height:1.4em;margin:10px 0 0}
+  #ngame[hidden],#nmenu[hidden],#nagain[hidden]{display:none}
+
   /* дурак */
   .dsub{width:100%;display:flex;flex-direction:column;align-items:center}
   .dsub[hidden]{display:none}
@@ -245,6 +252,98 @@
     #dgame.compact .dc{width:39px;height:56px}
     #dgame.compact #dhand .dc{width:38px;height:55px;flex-basis:38px}
   }
+
+  #nstatus{display:inline-block;padding:9px 20px;border-radius:999px;min-height:0;
+    background:linear-gradient(145deg,rgba(255,255,255,.18),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.22);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 1px 1px rgba(255,255,255,.5),0 8px 20px rgba(5,3,25,.35)}
+  #nstatus:empty{display:none}
+
+  /* ===== МИНИМАЛИЗМ + МЯГКИЙ ОБЪЁМ ===== */
+  :root{--bg:#22232c;--panel:#22232c;--card:#22232c;--card2:#2a2b36;--text:#e8e8f0;--muted:#8d8fa3;
+    --accent:#9aa6ff;--x:#e8e8f0;--o:#9aa6ff;--safe:#5fbf9a;--bomb:#e0766c;
+    --sh-d:#17181e;--sh-l:#2e2f3b;
+    --raise:6px 6px 14px var(--sh-d),-6px -6px 14px var(--sh-l);
+    --raise-s:3px 3px 8px var(--sh-d),-3px -3px 8px var(--sh-l);
+    --inset:inset 4px 4px 9px var(--sh-d),inset -4px -4px 9px var(--sh-l)}
+  html,body{background:var(--bg)}
+  .bg,#spot{display:none}
+  h1{background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--text);filter:none;
+    font-size:1.5rem;font-weight:600;letter-spacing:0;margin:8px 0 24px}
+  /* выпуклые поверхности */
+  .game,.settings,.back,.score div,#dopp div,#dplist,.cell,.card:not(.safe):not(.bomb),#menu .game:nth-child(n){
+    background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none;border:0;box-shadow:var(--raise)}
+  .game,.settings{border-radius:22px}
+  .cell,.card,.score div,#dopp div,#dplist{border-radius:16px}
+  .back{border-radius:14px;box-shadow:var(--raise-s)}
+  .game:active,.cell:active:not(:disabled),.card:active:not(:disabled),.back:active{transform:none;box-shadow:var(--inset)}
+  .game.frozen{opacity:.5;box-shadow:var(--inset)}
+  .game b{font-weight:600;letter-spacing:0}
+  #menu .game::before{display:none}
+  /* иконки меню — маленькие углубления */
+  #menu .game:nth-child(n) .ico,.game .ico{background:var(--bg);box-shadow:var(--inset);border-radius:18px;
+    width:58px;height:58px;font-size:2rem;animation:none}
+  .badge{background:var(--bg);color:var(--muted);box-shadow:var(--inset);font-weight:600}
+  /* вдавленные: поля, счёт, переключатель */
+  input,.seg{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none;border:0;box-shadow:var(--inset);border-radius:14px}
+  input:focus{outline:0;box-shadow:var(--inset),0 0 0 2px rgba(154,166,255,.5)}
+  .score div{box-shadow:var(--inset)}
+  .seg{padding:5px}
+  .seg button{border-radius:11px}
+  .seg button.on{background:var(--bg);color:var(--text);box-shadow:var(--raise-s)}
+  /* кнопки: мягкий акцентный цвет */
+  #start,.again,.dbtn{background:linear-gradient(145deg,#a8b3ff,#8b98f5);color:#171936;border:0;border-radius:16px;
+    font-weight:600;letter-spacing:0;box-shadow:var(--raise-s)}
+  #start::after,.again::after,.dbtn::after{display:none}
+  #start:active,.again:active,.dbtn:active{transform:none;box-shadow:inset 3px 3px 8px rgba(23,25,54,.35),inset -3px -3px 8px rgba(255,255,255,.2)}
+  .dbtn:disabled{opacity:.45}
+  .dmode-btn{background:var(--bg);color:var(--text);box-shadow:var(--raise-s);opacity:1}
+  .dmode-btn.selected{background:var(--bg);color:var(--accent);outline:0;box-shadow:var(--inset)}
+  /* статусы — просто текст */
+  #dst,#status,#tstatus,#nstatus{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;
+    padding:0;border-radius:0;text-shadow:none;font-weight:600;font-size:1rem}
+  #status.win{background:none;color:var(--safe)}#status.lose{background:none;color:var(--bomb)}
+  .score b{font-weight:600}
+  #dcodeShow,#ncodeShow{background:none;border:0;box-shadow:none;padding:0;font-weight:600;letter-spacing:2px;color:var(--accent)}
+  /* крестики-нолики: свободные клетки выпуклые, занятые — вдавлены */
+  #tboard,#nboard{gap:12px;padding:6px}
+  .cell{font-weight:600;font-size:clamp(2.4rem,12vw,3.3rem)}
+  .cell.x,.cell.o{box-shadow:var(--inset)}
+  .cell.x{color:var(--x);text-shadow:none}.cell.o{color:var(--o);text-shadow:none}
+  .cell.win{background:var(--bg);animation:none;box-shadow:var(--inset),0 0 0 2px var(--accent)}
+  .cell:disabled{opacity:1}
+  /* карточки и бомбы */
+  .card{text-shadow:none;font-weight:600}
+  #board{gap:12px;padding:6px}
+  .card.safe{background:var(--bg);color:var(--safe);border:0;box-shadow:var(--inset);animation:none}
+  .card.bomb{background:var(--bg);color:var(--bomb);border:0;box-shadow:var(--inset);animation:none}
+  /* дурак */
+  #dtable{background:var(--bg);border:0;box-shadow:var(--inset);border-radius:24px}
+  .dc{border:0;box-shadow:3px 4px 10px rgba(0,0,0,.4)}
+  .dc.tr{box-shadow:0 0 0 2px var(--accent),3px 4px 10px rgba(0,0,0,.4);animation:none}
+  .dc.bk{background:linear-gradient(145deg,#8b98f5,#5d6ad0);border:3px solid #e8e8f0}
+  .bk .cnt{text-shadow:none}
+  .mini span{background:#6f7be0;border:0}
+  #dintro{background:rgba(18,19,25,.85);backdrop-filter:none}
+  #dintro .intro-card{background:var(--bg);border:0;box-shadow:var(--raise);border-radius:22px}
+  @media (hover:hover){.game:not(.frozen):hover,.cell:not(:disabled):hover,.card:not(:disabled):hover{transform:none}
+    .dbtn:hover,.again:hover,#start:hover{transform:none;filter:brightness(1.05)}
+    .game:not(.frozen):hover .ico{transform:none}}
+
+  /* перетаскивание карт */
+  #dhand .dc{touch-action:none;-webkit-user-select:none;user-select:none;will-change:transform}
+  .dc.dragging{opacity:.25}
+  .dghost{position:fixed;z-index:95;pointer-events:none;margin:0;transform:translate(-50%,-50%) rotate(4deg) scale(1.08);
+    box-shadow:0 16px 30px rgba(0,0,0,.5)}
+  .pr .dc.dz-ok{box-shadow:0 0 0 3px #9aa6ff,0 0 18px rgba(154,166,255,.7)}
+  .pr .dc.dz-no{opacity:.4}
+  .pr .dc.dz-hot{transform:scale(1.07)}
+  #dtzone{position:fixed;z-index:92;left:50%;transform:translateX(-50%);max-width:90vw;padding:16px 26px;border-radius:18px;
+    border:2px dashed #9aa6ff;background:rgba(30,31,42,.94);color:#cdd3ff;font-weight:700;text-align:center;pointer-events:auto}
+  #dtzone.hot{background:#9aa6ff;color:#171936;border-style:solid}
+  #dtzone.no{border-color:#e0766c;color:#ffb3ab}
+  #dtoast{position:fixed;left:50%;bottom:110px;z-index:96;max-width:90vw;transform:translate(-50%,10px);opacity:0;pointer-events:none;
+    padding:10px 18px;border-radius:14px;background:rgba(30,31,42,.96);color:#fff;font-weight:600;text-align:center;transition:.25s}
+  #dtoast.show{opacity:1;transform:translate(-50%,0)}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 </head>
@@ -279,43 +378,39 @@
       <span class="ico">📱</span>
       <span><b>Офлайн</b><small>Вдвоём или с компьютером</small></span>
     </button>
-    <button class="game" data-go="tttonline">
+    <button class="game" data-go="tnet">
       <span class="ico">🌐</span>
-      <span><b>Онлайн</b><small>Создать лобби или подключиться к другу</small></span>
+      <span><b>Онлайн</b><small>Игра по коду лобби</small></span>
     </button>
   </div>
 </section>
 
 <!-- КРЕСТИКИ-НОЛИКИ ОНЛАЙН -->
-<section id="tttonline" class="screen">
+<section id="tnet" class="screen">
   <button class="back" data-go="tmode">← Режимы</button>
-  <h1>Крестики-нолики онлайн</h1>
-  <input id="tname" maxlength="12" placeholder="Ваше имя">
-  <div class="menu" style="max-width:420px">
-    <button class="game" id="thost"><span class="ico">➕</span><span><b>Создать лобби</b><small>Пригласить друга по коду</small></span></button>
-    <button class="game" id="tjoin"><span class="ico">🔗</span><span><b>Войти в лобби</b><small>По коду друга</small></span></button>
+  <h1>Крестики-нолики · онлайн</h1>
+  <div id="nmenu" class="dsub">
+    <div class="menu">
+      <button class="game" id="nhost" style="flex-basis:100%"><span class="ico">🌐</span><span><b>Создать лобби</b><small>Вы играете за ❌</small></span></button>
+    </div>
+    <div class="settings">
+      <label><span>Код лобби<small>чтобы войти к другу</small></span><input id="ncode" maxlength="8" autocomplete="off"></label>
+      <button class="dbtn" id="njoin">Войти</button>
+    </div>
   </div>
-  <div class="settings">
-    <label><span>Код лобби</span><input id="tcode" maxlength="8" placeholder="Например, a1b2c"></label>
-    <div id="tonlineMsg" style="text-align:center;color:var(--muted);min-height:1.4em"></div>
+  <div id="ngame" class="dsub" hidden>
+    <div id="ncodeShow"></div>
+    <div id="nrole"></div>
+    <div class="score">
+      <div>Крестики<b id="nsx">0</b></div>
+      <div>Ничьи<b id="nsd">0</b></div>
+      <div>Нолики<b id="nso">0</b></div>
+    </div>
+    <div id="nstatus"></div>
+    <div id="nboard"></div>
+    <button class="again" id="nagain" hidden>Новая партия</button>
   </div>
-  <div id="tlobby" class="settings" hidden style="text-align:center">
-    <div id="tcodeShow" style="font-size:1.2rem;font-weight:700;color:var(--accent)"></div>
-    <div id="tplayers"></div>
-    <button class="again" id="tstart" disabled>Начать игру</button>
-  </div>
-</section>
-<section id="tttonlinegame" class="screen">
-  <button class="back" id="tonlineBack">← Выйти из игры</button>
-  <h1>Крестики-нолики</h1>
-  <div class="score">
-    <div id="txname">❌ Крестики<b>0</b></div>
-    <div>Ничьи<b id="tdraw">0</b></div>
-    <div id="toname">⭕ Нолики<b>0</b></div>
-  </div>
-  <div id="tonlineStatus" style="min-height:1.5em;margin:8px 0 14px;text-align:center;font-weight:700"></div>
-  <div id="tonlineBoard" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;max-width:340px"></div>
-  <button class="again" id="tonlineAgain" hidden>Следующая партия</button>
+  <p id="nmsg"></p>
 </section>
 
 <!-- КАРТОЧКИ И БОМБЫ -->
@@ -594,107 +689,131 @@ $('seg').addEventListener('click', e => {
   [...$('seg').children].forEach(x => x.classList.toggle('on', x === b));
   tttReset(true);
 });
-/* ---------- крестики-нолики онлайн: PeerJS ---------- */
-const TTP='gm-ttt-', tOnlineBoard=$('tonlineBoard');
-let tp=null,tc=null,tHost=false,tOnline=false,tRoom='',tMyMark='',tState=null,tOpponent='';
-const tName=()=>$('tname').value.trim().slice(0,12)||'Игрок';
-function tOnlineMsg(v){$('tonlineMsg').textContent=v||''}
-function tOnlineCleanup(){
-  try{tp&&tp.destroy()}catch(e){}
-  tp=tc=null;tHost=false;tOnline=false;tState=null;tMyMark='';tRoom='';
-  $('tlobby').hidden=true;$('tstart').disabled=true;$('tonlineAgain').hidden=true;
+/* ---------- крестики-нолики (онлайн, по коду лобби) ---------- */
+const TP='gm-ttt-';
+let tn=null; /* {peer,conn,host,me,s} — хост всегда ❌, гость ⭕; состояние хранит хост */
+const nbEl=$('nboard'), nCells=[];
+for(let i=0;i<9;i++){
+  const c=document.createElement('button');
+  c.className='cell'; c.setAttribute('aria-label','Клетка '+(i+1));
+  c.addEventListener('click',()=>nClick(i));
+  nbEl.appendChild(c); nCells.push(c);
 }
-function tRenderOnline(){
-  if(!tState)return;
-  const b=tOnlineBoard; b.innerHTML='';
-  tState.b.forEach((v,i)=>{
-    const c=document.createElement('button');c.className='cell'+(v?v.toLowerCase():'');
-    c.textContent=v==='X'?'✕':v==='O'?'○':'';
-    c.disabled=!!v||tState.over||tState.turn!==tMyMark;
-    c.onclick=()=>tMove(i);b.appendChild(c);
+const nSub=id=>{$('nmenu').hidden=id!=='nmenu';$('ngame').hidden=id!=='ngame'};
+function nLeave(){
+  if(tn){try{tn.peer&&tn.peer.destroy()}catch(e){} }
+  tn=null; $('nmsg').textContent=''; nSub('nmenu');
+}
+function nFresh(){return {c:Array(9).fill(''),t:'X',st:'X',over:false,w:null,r:'',sc:{X:0,O:0,D:0},p:false}}
+function nRender(s){
+  const me=tn.me;
+  nCells.forEach((el,i)=>{
+    const v=s.c[i];
+    el.textContent=v==='X'?'✕':v==='O'?'○':'';
+    el.className='cell'+(v?' '+v.toLowerCase():'')+(s.w&&s.w.includes(i)?' win':'');
+    el.disabled=s.over||!!v||s.t!==me||!s.p;
   });
-  const w=winner(tState.b);
-  if(w){
-    $('tonlineStatus').textContent='🎉 Победил '+(w.p==='X'?tState.names[0]:tState.names[1]);
-    [...b.children].forEach((c,i)=>{if(w.line.includes(i))c.classList.add('win')});
-  }else if(tState.b.every(Boolean))$('tonlineStatus').textContent='Ничья';
-  else $('tonlineStatus').textContent=tState.turn===tMyMark?'Ваш ход ('+tMyMark+')':'Ход соперника…';
-  $('txname').innerHTML='❌ '+tState.names[0]+'<b>'+tState.score.X+'</b>';
-  $('toname').innerHTML='⭕ '+tState.names[1]+'<b>'+tState.score.O+'</b>';
-  $('tdraw').textContent=tState.score.D;
-  $('tonlineAgain').hidden=!(tState.over&&tHost);
+  $('nsx').textContent=s.sc.X;$('nsd').textContent=s.sc.D;$('nso').textContent=s.sc.O;
+  $('nrole').textContent='Вы играете за '+(me==='X'?'❌ крестик':'⭕ нолик');
+  const st=$('nstatus');st.style.color='';
+  if(!s.p)st.textContent='Ждём соперника…';
+  else if(s.over){
+    if(s.r==='D'){st.style.color='var(--muted)';st.textContent='Ничья'}
+    else{st.style.color='var(--accent)';st.textContent=s.r===me?'🎉 Вы победили!':'😔 Победил соперник'}
+  }else st.textContent=s.t===me?'Ваш ход':'Ход соперника…';
+  $('nagain').hidden=!(s.over&&s.p);
 }
-function tPublish(){
-  if(!tState)return;
-  if(tc&&tc.open)tc.send({t:'state',s:tState});
-  tOnline=true;show('tttonlinegame');tRenderOnline();
+function nSync(){
+  nRender(tn.s);
+  if(tn.conn&&tn.conn.open)tn.conn.send({t:'s',s:tn.s});
 }
-function tNewOnlineRound(resetScore=false){
-  if(!tHost||!tState)return;
-  const sc=resetScore?{X:0,O:0,D:0}:tState.score;
-  tState={b:Array(9).fill(''),turn:'X',over:false,names:tState.names,score:sc};
-  tPublish();
+function nNewRound(){
+  const s=tn.s;
+  s.st=s.st==='X'?'O':'X';
+  s.c=Array(9).fill('');s.t=s.st;s.over=false;s.w=null;s.r='';
 }
-function tMove(i){
-  if(!tState||tState.over||tState.turn!==tMyMark||tState.b[i])return;
-  if(tHost){
-    tApplyMove(i,tMyMark);return;
-  }
-  if(tc&&tc.open)tc.send({t:'move',i});
+function nHostMove(i,p){
+  const s=tn.s;
+  if(!s.p||s.over||s.t!==p||s.c[i])return;
+  s.c[i]=p;
+  const w=winner(s.c);
+  if(w){s.over=true;s.w=w.line;s.r=w.p;s.sc[w.p]++}
+  else if(s.c.every(Boolean)){s.over=true;s.r='D';s.sc.D++}
+  else s.t=p==='X'?'O':'X';
+  nSync();
 }
-function tApplyMove(i,mark){
-  if(!tHost||!tState||tState.over||tState.turn!==mark||tState.b[i])return;
-  tState.b[i]=mark;
-  const w=winner(tState.b);
-  if(w){tState.over=true;tState.score[mark]++}
-  else if(tState.b.every(Boolean)){tState.over=true;tState.score.D++}
-  else tState.turn=mark==='X'?'O':'X';
-  tPublish();
+function nClick(i){
+  if(!tn)return;
+  if(tn.host)nHostMove(i,'X');
+  else if(tn.conn&&tn.conn.open)tn.conn.send({t:'mv',i});
 }
-$('thost').onclick=()=>{
-  tOnlineCleanup();tHost=true;tMyMark='X';tRoom=Math.random().toString(36).slice(2,7);
-  tState={b:Array(9).fill(''),turn:'X',over:false,names:[tName(),'Ожидание…'],score:{X:0,O:0,D:0}};
-  $('tlobby').hidden=false;$('tcodeShow').textContent='Код лобби: '+tRoom;
-  $('tplayers').textContent=tName()+' — ❌; ожидаем второго игрока…';
-  tOnlineMsg('Создаём лобби…');
-  tp=new Peer(TTP+tRoom);
-  tp.on('open',()=>tOnlineMsg('Лобби готово. Отправьте другу код.'));
-  tp.on('error',e=>tOnlineMsg('Ошибка сети: '+e.type));
-  tp.on('connection',c=>{
-    if(tc){c.on('open',()=>c.send({t:'full'}));return}
-    tc=c;
+function nHost(){
+  nLeave();
+  const code=Math.random().toString(36).slice(2,7);
+  $('nmsg').textContent='Подключение…';
+  const peer=new Peer(TP+code);
+  tn={peer,conn:null,host:true,me:'X',s:nFresh()};
+  peer.on('open',()=>{
+    $('nmsg').textContent='';
+    $('ncodeShow').textContent='Код лобби: '+code;
+    nSub('ngame');nRender(tn.s);
+  });
+  peer.on('error',e=>{
+    if(e.type==='unavailable-id'){nHost();return} /* код занят — берём другой */
+    $('nmsg').textContent='Ошибка сети: '+e.type;
+  });
+  peer.on('connection',c=>{
+    if(tn.conn&&tn.conn.open){c.on('open',()=>{c.send({t:'full'});setTimeout(()=>c.close(),300)});return}
+    tn.conn=c;
+    c.on('open',()=>{
+      const s=tn.s;s.p=true;
+      s.c=Array(9).fill('');s.t=s.st;s.over=false;s.w=null;s.r='';
+      nSync();
+    });
     c.on('data',m=>{
-      if(m.t==='hello'){
-        tOpponent=String(m.n||'Игрок 2').slice(0,12);
-        tState.names=[tName(),tOpponent];
-        $('tplayers').textContent=tName()+' — ❌\\n'+tOpponent+' — ⭕';
-        $('tstart').disabled=false;
-        c.send({t:'ready',name:tName()});
-      }else if(m.t==='move')tApplyMove(Number(m.i), 'O');
+      if(m.t==='mv'&&Number.isInteger(m.i)&&m.i>=0&&m.i<9)nHostMove(m.i,'O');
+      else if(m.t==='again'&&tn.s.over){nNewRound();nSync()}
     });
-    c.on('close',()=>{tc=null;tOnlineMsg('Соперник отключился');$('tstart').disabled=true});
-  });
-};
-$('tjoin').onclick=()=>{
-  const code=$('tcode').value.trim().toLowerCase();
-  if(!code){tOnlineMsg('Введите код лобби');return}
-  tOnlineCleanup();tOnlineMsg('Подключаемся…');
-  tp=new Peer();
-  tp.on('error',e=>tOnlineMsg(e.type==='peer-unavailable'?'Лобби не найдено':'Ошибка сети: '+e.type));
-  tp.on('open',()=>{
-    tc=tp.connect(TTP+code);
-    tc.on('open',()=>tc.send({t:'hello',n:tName()}));
-    tc.on('data',m=>{
-      if(m.t==='full'){tOnlineMsg('В лобби уже есть игрок');return}
-      if(m.t==='ready'){tMyMark='O';tRoom=code;tOnlineMsg('Вы подключились к '+m.name);$('tlobby').hidden=false;$('tcodeShow').textContent='Лобби: '+code;$('tplayers').textContent=m.name+' — ❌\\n'+tName()+' — ⭕';$('tstart').hidden=true}
-      if(m.t==='state'){tState=m.s;tOnline=true;show('tttonlinegame');tRenderOnline()}
+    c.on('close',()=>{
+      if(!tn||tn.conn!==c)return;
+      tn.conn=null;const s=tn.s;
+      s.p=false;s.c=Array(9).fill('');s.over=false;s.w=null;s.r='';s.t=s.st;s.sc={X:0,O:0,D:0};
+      nRender(s);
     });
-    tc.on('close',()=>tOnlineMsg('Соединение с хостом потеряно'));
   });
+}
+function nJoin(){
+  const code=$('ncode').value.trim().toLowerCase();if(!code)return;
+  nLeave();$('nmsg').textContent='Подключение…';
+  const peer=new Peer();
+  tn={peer,conn:null,host:false,me:'O',s:null};
+  peer.on('error',e=>{
+    $('nmsg').textContent=e.type==='peer-unavailable'?'Лобби с таким кодом не найдено':'Ошибка сети: '+e.type;
+  });
+  peer.on('open',()=>{
+    const c=peer.connect(TP+code,{reliable:true});
+    tn.conn=c;
+    c.on('data',m=>{
+      if(m.t==='s'){
+        tn.s=m.s;$('nmsg').textContent='';
+        $('ncodeShow').textContent='Код лобби: '+code;
+        nSub('ngame');nRender(tn.s);
+      }else if(m.t==='full')$('nmsg').textContent='В лобби уже есть соперник';
+    });
+    c.on('close',()=>{
+      if(!tn||tn.conn!==c)return;
+      nLeave();$('nmsg').textContent='Соединение с хостом потеряно';
+    });
+  });
+}
+$('nhost').onclick=nHost;
+$('njoin').onclick=nJoin;
+$('ncode').addEventListener('keydown',e=>{if(e.key==='Enter')nJoin()});
+$('nagain').onclick=()=>{
+  if(!tn)return;
+  if(tn.host){nNewRound();nSync()}
+  else if(tn.conn&&tn.conn.open)tn.conn.send({t:'again'});
 };
-$('tstart').onclick=()=>{if(tHost&&tc&&tc.open)tNewOnlineRound(false);else tOnlineMsg('Сначала дождитесь второго игрока')};
-$('tonlineAgain').onclick=()=>tNewOnlineRound(false);
-$('tonlineBack').onclick=()=>{tOnlineCleanup();show('tttonline')};
 
 /* ---------- ДУРАК ---------- */
 const DS='♠♥♦♣',DR=['6','7','8','9','10','В','Д','К','Т'],DP='gm-durak-';
@@ -744,7 +863,7 @@ const _show=show;show=function(id){
   if($('durak').classList.contains('active')&&G&&id!=='durak'&&!pendingExit){
     askDurakExit(id);return;
   }
-  pendingExit=null;dLeave();_show(id);
+  pendingExit=null;dLeave();nLeave();_show(id);
 };
 
 function dDeal(){
@@ -870,22 +989,37 @@ function dSend(a){
 }
 const B6=[[28,22],[72,22],[28,50],[72,50],[28,78],[72,78]],B8=[[28,20],[72,20],[28,40],[72,40],[28,60],[72,60],[28,80],[72,80]];
 const PX=[B6,[...B6,[50,36]],[...B6,[50,36],[50,64]],[...B8,[50,50]],[...B8,[50,30],[50,70]]];
+const dfc=new Map();
 function dFace(c){
+  const hit=dfc.get(c);if(hit)return hit;
   const s=DS[dsu(c)],r=DR[drk(c)],k=drk(c);
   const ci=cl=>'<b class="ci '+cl+'">'+r+'<i>'+s+'</i></b>';
   let m;
   if(k<5)m=PX[k].map(([x,y])=>'<span class="pp" style="left:'+x+'%;top:'+y+'%'+(y>50?';transform:translate(-50%,-50%) rotate(180deg)':'')+'">'+s+'</span>').join('');
   else if(k==8)m='<span class="pp ace">'+s+'</span>';
   else m='<span class="fc"><em>'+['♞','♛','♚'][k-5]+'</em><i>'+s+'</i></span>';
-  return ci('tl')+ci('br')+'<span class="pa">'+m+'</span>';
+  const out=ci('tl')+ci('br')+'<span class="pa">'+m+'</span>';dfc.set(c,out);return out;
 }
-function dCanTransfer(v,c){
-  if(!v.transfer||v.tk||v.t.length>=6||v.t.some(x=>x.d!=null))return false;
+const dBeats=(a,d,tr)=>dsu(a)==dsu(d)?drk(d)>drk(a):dsu(d)==tr;
+const dPl=n=>n%10==1&&n%100!=11?'карта':(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?'карты':'карт';
+/* null — перевод по правилам невозможен; {ok:false,msg} — нельзя из‑за числа карт у следующего; {ok:true,name} — можно */
+function dTransferInfo(v,c){
+  if(!v.transfer||v.tk||v.me!==v.def||v.t.length>=6||v.t.some(x=>x.d!=null))return null;
   const und=v.t.filter(x=>x.d==null).length;
-  if(!und||!v.t.some(x=>drk(x.a)==drk(c)))return false;
+  if(!und||!v.t.some(x=>drk(x.a)==drk(c)))return null;
   let next=(v.def+1)%v.n.length,steps=0;
   while((v.n[next].out||next==v.def)&&steps++<v.n.length)next=(next+1)%v.n.length;
-  return next!=v.def&&v.n[next].c>=und+1;
+  if(next==v.def)return null;
+  const nc=v.n[next].c;
+  if(nc<und+1)return {ok:false,msg:'Нельзя перевести: у '+v.n[next].n+' только '+nc+' '+dPl(nc)+', а будет '+(und+1)};
+  return {ok:true,name:v.n[next].n};
+}
+function dCanTransfer(v,c){const r=dTransferInfo(v,c);return !!(r&&r.ok)}
+function dCanAtk(v,c){
+  if(v.over||v.n[v.me].out||v.me==v.def)return false;
+  if(!v.t.length)return v.me==v.att;
+  if(v.t.length>=6||v.t.filter(x=>x.d==null).length>=v.n[v.def].c)return false;
+  return v.t.some(x=>drk(x.a)==drk(c)||(x.d!=null&&drk(x.d)==drk(c)));
 }
 function dAskCardChoice(c,canBeat,canTransfer){
   choiceCard=c;
@@ -899,6 +1033,7 @@ $('dchoiceTransfer').onclick=()=>{const c=choiceCard;dCloseCardChoice();if(c!=nu
 $('dchoiceCancel').onclick=dCloseCardChoice;
 
 function dRender(v){
+  dRender.v=v;
   dSub('dgame');
   const n=v.n,me=v.me,und=v.t.some(x=>x.d==null),tk=v.tk;
   const ph=dRender.ph||new Set(),pt=dRender.pt||new Set();
@@ -1025,28 +1160,93 @@ $('dtransferMode').onclick=()=>{if(isHost&&G&&G.lobby){G.transfer=true;dSync()}}
 $('dgo').onclick=()=>{if(G&&G.lobby&&G.p.length>1){dDeal();dSync()}};
 $('dgive').onclick=()=>dSend({k:'done'});$('dtake').onclick=()=>dSend({k:'take'});
 $('dnew').onclick=()=>{if(isHost&&G){dDeal();dSync()}};
-/* Перетаскивание карт в руке: порядок меняется только у этого игрока. */
+/* Перетаскивание карт: порядок в руке, бой (на карту атаки), перевод (в окно), подкидывание (на стол). */
 const handEl=$('dhand');
+const tz=document.createElement('div');tz.id='dtzone';tz.hidden=true;document.body.appendChild(tz);
+function dToast(t){
+  let el=$('dtoast');if(!el){el=document.createElement('div');el.id='dtoast';document.body.appendChild(el)}
+  el.textContent=t;el.classList.add('show');clearTimeout(dToast.t);dToast.t=setTimeout(()=>el.classList.remove('show'),2200);
+}
+let dgh=null;
+function dDragStart(){
+  const v=dRender.v,c=Number(handDrag.id);
+  const from=[...handEl.children].find(x=>x.dataset.card===handDrag.id);
+  if(!from||!v||v.over||v.n[v.me].out)return false;
+  hideTransferPrompt();selectedBeatCard=null;
+  const r=from.getBoundingClientRect(),g=from.cloneNode(true);
+  g.className='dc dghost'+(dsu(c)==1||dsu(c)==2?' r':'');g.style.width=r.width+'px';g.style.height=r.height+'px';
+  document.body.appendChild(g);dgh=g;from.classList.add('dragging');
+  if(v.me==v.def&&!v.tk){
+    [...$('dtable').children].forEach((pr,i)=>{
+      const x=v.t[i];if(!x||x.d!=null)return;
+      pr.firstChild.classList.add(dBeats(x.a,c,v.tr)?'dz-ok':'dz-no');
+    });
+    const ti=dTransferInfo(v,c);
+    if(ti){
+      tz.hidden=false;tz.className=ti.ok?'':'no';
+      tz.textContent=ti.ok?'↪ Перевести игроку '+ti.name:'🚫 '+ti.msg;
+      tz.style.top=Math.max(8,handEl.getBoundingClientRect().top-tz.offsetHeight-14)+'px';
+    }
+  }
+  return true;
+}
+function dDragEnd(){
+  if(dgh){dgh.remove();dgh=null}
+  tz.hidden=true;tz.className='';
+  document.querySelectorAll('.dz-ok,.dz-no,.dz-hot,.dragging').forEach(x=>x.classList.remove('dz-ok','dz-no','dz-hot','dragging'));
+}
 handEl.addEventListener('pointerdown',e=>{
   const card=e.target.closest('.dc');
-  if(!card||card.disabled)return;
+  if(!card||card.disabled||e.button>0)return;
   handDrag={id:card.dataset.card,pointer:e.pointerId,moved:false,startX:e.clientX,startY:e.clientY};
-  try{handEl.setPointerCapture(e.pointerId)}catch(_){}
 });
 handEl.addEventListener('pointermove',e=>{
   if(!handDrag||handDrag.pointer!==e.pointerId)return;
-  if(Math.abs(e.clientX-handDrag.startX)>5||Math.abs(e.clientY-handDrag.startY)>5)handDrag.moved=true;
-  if(!handDrag.moved)return;
-  const from=[...handEl.children].find(x=>x.dataset.card===handDrag.id);
-  const to=e.target.closest&&e.target.closest('.dc');
-  if(!from||!to||from===to)return;
-  const r=to.getBoundingClientRect();
-  if(e.clientX<r.left+r.width/2)handEl.insertBefore(from,to);else handEl.insertBefore(from,to.nextSibling);
+  if(!handDrag.moved){
+    if(Math.abs(e.clientX-handDrag.startX)<=6&&Math.abs(e.clientY-handDrag.startY)<=6)return;
+    if(!dDragStart()){handDrag=null;return}
+    handDrag.moved=true;try{handEl.setPointerCapture(e.pointerId)}catch(_){}
+  }
+  dgh&&(dgh.style.left=e.clientX+'px',dgh.style.top=e.clientY+'px');
+  const el=document.elementFromPoint(e.clientX,e.clientY);
+  document.querySelectorAll('.dz-hot').forEach(x=>x.classList.remove('dz-hot'));
+  tz.classList.toggle('hot',!!(el&&el.closest('#dtzone')));
+  const pr=el&&el.closest('.pr');
+  if(pr&&pr.firstChild.classList.contains('dz-ok'))pr.firstChild.classList.add('dz-hot');
+  if(e.clientY>handEl.getBoundingClientRect().top-10){
+    const from=[...handEl.children].find(x=>x.dataset.card===handDrag.id);
+    const to=el&&el.closest('#dhand .dc');
+    if(!from||!to||from===to)return;
+    const r=to.getBoundingClientRect();
+    if(e.clientX<r.left+r.width/2)handEl.insertBefore(from,to);else handEl.insertBefore(from,to.nextSibling);
+  }
 });
 function finishHandDrag(e){
   if(!handDrag||handDrag.pointer!==e.pointerId)return;
-  if(handDrag.moved){handOrder=[...handEl.children].map(x=>Number(x.dataset.card));handDragged=true;}
-  handDrag=null;
+  const d=handDrag;handDrag=null;
+  if(!d.moved)return;
+  handDragged=true;setTimeout(()=>{handDragged=false},60);
+  const v=dRender.v,c=Number(d.id);
+  const el=e.type==='pointerup'?document.elementFromPoint(e.clientX,e.clientY):null;
+  const inHand=e.clientY>handEl.getBoundingClientRect().top-10;
+  handOrder=[...handEl.children].map(x=>Number(x.dataset.card));
+  dDragEnd();
+  if(!el||!v||inHand)return;
+  if(v.me==v.def){
+    if(v.tk)return;
+    if(el.closest('#dtzone')){
+      const ti=dTransferInfo(v,c);
+      if(ti&&ti.ok)dSend({k:'transfer',c});else dToast(ti?ti.msg:'Эту карту нельзя перевести');
+      return;
+    }
+    const pr=el.closest('.pr');
+    if(pr){
+      const idx=[...$('dtable').children].indexOf(pr),x=v.t[idx];
+      if(x&&x.d==null){if(dBeats(x.a,c,v.tr))dSend({k:'def',c,target:idx});else dToast('Эта карта не бьёт выбранную')}
+    }
+  }else{
+    if(dCanAtk(v,c))dSend({k:'atk',c});else dToast(v.t.length?'Подкинуть можно только карту той же стоимости':'Сейчас ходит другой игрок');
+  }
 }
 handEl.addEventListener('pointerup',finishHandDrag);
 handEl.addEventListener('pointercancel',finishHandDrag);
