@@ -89,6 +89,8 @@
   .again{margin-top:18px;font-weight:700;color:#221a00;background:var(--accent);border:0;
     border-radius:12px;padding:12px 26px;cursor:pointer;box-shadow:0 4px 0 #b88b0f}
 
+  #tonlineBoard .cell{width:100%}
+  #tlobby[hidden]{display:none}
   /* дурак */
   .dsub{width:100%;display:flex;flex-direction:column;align-items:center}
   .dsub[hidden]{display:none}
@@ -282,6 +284,38 @@
       <span><b>Онлайн</b><small>Игра по сети</small><span class="badge">Заморожено</span></span>
     </button>
   </div>
+</section>
+
+<!-- КРЕСТИКИ-НОЛИКИ ОНЛАЙН -->
+<section id="tttonline" class="screen">
+  <button class="back" data-go="tmode">← Режимы</button>
+  <h1>Крестики-нолики онлайн</h1>
+  <input id="tname" maxlength="12" placeholder="Ваше имя">
+  <div class="menu" style="max-width:420px">
+    <button class="game" id="thost"><span class="ico">➕</span><span><b>Создать лобби</b><small>Пригласить друга по коду</small></span></button>
+    <button class="game" id="tjoin"><span class="ico">🔗</span><span><b>Войти в лобби</b><small>По коду друга</small></span></button>
+  </div>
+  <div class="settings">
+    <label><span>Код лобби</span><input id="tcode" maxlength="8" placeholder="Например, a1b2c"></label>
+    <div id="tonlineMsg" style="text-align:center;color:var(--muted);min-height:1.4em"></div>
+  </div>
+  <div id="tlobby" class="settings" hidden style="text-align:center">
+    <div id="tcodeShow" style="font-size:1.2rem;font-weight:700;color:var(--accent)"></div>
+    <div id="tplayers"></div>
+    <button class="again" id="tstart" disabled>Начать игру</button>
+  </div>
+</section>
+<section id="tttonlinegame" class="screen">
+  <button class="back" id="tonlineBack">← Выйти из игры</button>
+  <h1>Крестики-нолики</h1>
+  <div class="score">
+    <div id="txname">❌ Крестики<b>0</b></div>
+    <div>Ничьи<b id="tdraw">0</b></div>
+    <div id="toname">⭕ Нолики<b>0</b></div>
+  </div>
+  <div id="tonlineStatus" style="min-height:1.5em;margin:8px 0 14px;text-align:center;font-weight:700"></div>
+  <div id="tonlineBoard" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;max-width:340px"></div>
+  <button class="again" id="tonlineAgain" hidden>Следующая партия</button>
 </section>
 
 <!-- КАРТОЧКИ И БОМБЫ -->
@@ -560,6 +594,108 @@ $('seg').addEventListener('click', e => {
   [...$('seg').children].forEach(x => x.classList.toggle('on', x === b));
   tttReset(true);
 });
+/* ---------- крестики-нолики онлайн: PeerJS ---------- */
+const TTP='gm-ttt-', tOnlineBoard=$('tonlineBoard');
+let tp=null,tc=null,tHost=false,tOnline=false,tRoom='',tMyMark='',tState=null,tOpponent='';
+const tName=()=>$('tname').value.trim().slice(0,12)||'Игрок';
+function tOnlineMsg(v){$('tonlineMsg').textContent=v||''}
+function tOnlineCleanup(){
+  try{tp&&tp.destroy()}catch(e){}
+  tp=tc=null;tHost=false;tOnline=false;tState=null;tMyMark='';tRoom='';
+  $('tlobby').hidden=true;$('tstart').disabled=true;$('tonlineAgain').hidden=true;
+}
+function tRenderOnline(){
+  if(!tState)return;
+  const b=tOnlineBoard; b.innerHTML='';
+  tState.b.forEach((v,i)=>{
+    const c=document.createElement('button');c.className='cell'+(v?v.toLowerCase():'');
+    c.textContent=v==='X'?'✕':v==='O'?'○':'';
+    c.disabled=!!v||tState.over||tState.turn!==tMyMark;
+    c.onclick=()=>tMove(i);b.appendChild(c);
+  });
+  const w=winner(tState.b);
+  if(w){
+    $('tonlineStatus').textContent='🎉 Победил '+(w.p==='X'?tState.names[0]:tState.names[1]);
+    [...b.children].forEach((c,i)=>{if(w.line.includes(i))c.classList.add('win')});
+  }else if(tState.b.every(Boolean))$('tonlineStatus').textContent='Ничья';
+  else $('tonlineStatus').textContent=tState.turn===tMyMark?'Ваш ход ('+tMyMark+')':'Ход соперника…';
+  $('txname').innerHTML='❌ '+tState.names[0]+'<b>'+tState.score.X+'</b>';
+  $('toname').innerHTML='⭕ '+tState.names[1]+'<b>'+tState.score.O+'</b>';
+  $('tdraw').textContent=tState.score.D;
+  $('tonlineAgain').hidden=!(tState.over&&tHost);
+}
+function tPublish(){
+  if(!tState)return;
+  if(tc&&tc.open)tc.send({t:'state',s:tState});
+  tOnline=true;show('tttonlinegame');tRenderOnline();
+}
+function tNewOnlineRound(resetScore=false){
+  if(!tHost||!tState)return;
+  const sc=resetScore?{X:0,O:0,D:0}:tState.score;
+  tState={b:Array(9).fill(''),turn:'X',over:false,names:tState.names,score:sc};
+  tPublish();
+}
+function tMove(i){
+  if(!tState||tState.over||tState.turn!==tMyMark||tState.b[i])return;
+  if(tHost){
+    tApplyMove(i,tMyMark);return;
+  }
+  if(tc&&tc.open)tc.send({t:'move',i});
+}
+function tApplyMove(i,mark){
+  if(!tHost||!tState||tState.over||tState.turn!==mark||tState.b[i])return;
+  tState.b[i]=mark;
+  const w=winner(tState.b);
+  if(w){tState.over=true;tState.score[mark]++}
+  else if(tState.b.every(Boolean)){tState.over=true;tState.score.D++}
+  else tState.turn=mark==='X'?'O':'X';
+  tPublish();
+}
+$('thost').onclick=()=>{
+  tOnlineCleanup();tHost=true;tMyMark='X';tRoom=Math.random().toString(36).slice(2,7);
+  tState={b:Array(9).fill(''),turn:'X',over:false,names:[tName(),'Ожидание…'],score:{X:0,O:0,D:0}};
+  $('tlobby').hidden=false;$('tcodeShow').textContent='Код лобби: '+tRoom;
+  $('tplayers').textContent=tName()+' — ❌; ожидаем второго игрока…';
+  tOnlineMsg('Создаём лобби…');
+  tp=new Peer(TTP+tRoom);
+  tp.on('open',()=>tOnlineMsg('Лобби готово. Отправьте другу код.'));
+  tp.on('error',e=>tOnlineMsg('Ошибка сети: '+e.type));
+  tp.on('connection',c=>{
+    if(tc){c.on('open',()=>c.send({t:'full'}));return}
+    tc=c;
+    c.on('data',m=>{
+      if(m.t==='hello'){
+        tOpponent=String(m.n||'Игрок 2').slice(0,12);
+        tState.names=[tName(),tOpponent];
+        $('tplayers').textContent=tName()+' — ❌\\n'+tOpponent+' — ⭕';
+        $('tstart').disabled=false;
+        c.send({t:'ready',name:tName()});
+      }else if(m.t==='move')tApplyMove(Number(m.i), 'O');
+    });
+    c.on('close',()=>{tc=null;tOnlineMsg('Соперник отключился');$('tstart').disabled=true});
+  });
+};
+$('tjoin').onclick=()=>{
+  const code=$('tcode').value.trim().toLowerCase();
+  if(!code){tOnlineMsg('Введите код лобби');return}
+  tOnlineCleanup();tOnlineMsg('Подключаемся…');
+  tp=new Peer();
+  tp.on('error',e=>tOnlineMsg(e.type==='peer-unavailable'?'Лобби не найдено':'Ошибка сети: '+e.type));
+  tp.on('open',()=>{
+    tc=tp.connect(TTP+code);
+    tc.on('open',()=>tc.send({t:'hello',n:tName()}));
+    tc.on('data',m=>{
+      if(m.t==='full'){tOnlineMsg('В лобби уже есть игрок');return}
+      if(m.t==='ready'){tMyMark='O';tRoom=code;tOnlineMsg('Вы подключились к '+m.name);$('tlobby').hidden=false;$('tcodeShow').textContent='Лобби: '+code;$('tplayers').textContent=m.name+' — ❌\\n'+tName()+' — ⭕';$('tstart').hidden=true}
+      if(m.t==='state'){tState=m.s;tOnline=true;show('tttonlinegame');tRenderOnline()}
+    });
+    tc.on('close',()=>tOnlineMsg('Соединение с хостом потеряно'));
+  });
+};
+$('tstart').onclick=()=>{if(tHost&&tc&&tc.open)tNewOnlineRound(false);else tOnlineMsg('Сначала дождитесь второго игрока')};
+$('tonlineAgain').onclick=()=>tNewOnlineRound(false);
+$('tonlineBack').onclick=()=>{tOnlineCleanup();show('tttonline')};
+
 /* ---------- ДУРАК ---------- */
 const DS='♠♥♦♣',DR=['6','7','8','9','10','В','Д','К','Т'],DP='gm-durak-';
 const dsu=c=>c/9|0,drk=c=>c%9,dtxt=c=>DR[drk(c)]+DS[dsu(c)],dn=()=>$('dname').value.trim().slice(0,12);
