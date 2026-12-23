@@ -56,6 +56,10 @@ progress::-webkit-progress-bar{background:var(--soft)}progress::-webkit-progress
 .sub{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sub button{margin:0}.sub button.on{background:var(--acc);color:#fff}
 .link{display:inline;width:auto;padding:0;margin:0;background:none;color:inherit;text-decoration:underline;font-weight:600}
 .dep{color:#e5383b}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.grid2 .box{margin:0;padding:12px;display:flex;flex-direction:column;min-width:0;overflow-wrap:anywhere}.grid2 button{margin-top:auto;padding:8px 4px;font-size:13px}
+#blocked{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+.cp10{color:#a16800}.cp20{color:#8b2fd6}
+@media(prefers-color-scheme:dark){.cp10{color:#ffd60a}.cp20{color:#c77dff}}
 .bad{border-color:#e5383b!important;background:#e5383b1f!important}.err{display:block;color:#e5383b;font-weight:600;margin:2px 4px 6px}
 .page{position:fixed;inset:0;z-index:12;background:var(--bg);overflow:auto;padding:16px}
 .page>div{max-width:560px;margin:auto}.page h2{margin:16px 0}
@@ -69,6 +73,53 @@ progress::-webkit-progress-bar{background:var(--soft)}progress::-webkit-progress
 #profile input,#profile select,#profile textarea,#profile button:not(.link),.page button,.go{padding:8px 12px;margin:3px 0;border-radius:10px;font-size:14px}
 #profile .sub{gap:6px}#profile .sub button{margin:0;font-size:13px}
 #profile small{font-size:12px}
+.collage{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:8px 0;border-radius:12px;overflow:hidden}
+.collage button,#profile .box .collage button,.page .box .collage button{display:block;width:100%;height:130px;padding:0;margin:0;border:0;border-radius:0;background:var(--soft)}
+.collage img{display:block;width:100%;height:100%;object-fit:cover}
+.collage.n1{grid-template-columns:1fr}.collage.n1 button{height:220px!important}
+.collage.n3 button:first-child{grid-column:1/-1;height:180px!important}
+#zoom{position:fixed;inset:0;z-index:30;background:#000e;color:#fff;display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px}
+#zoom img{flex:1;min-height:0;width:100%;object-fit:contain}
+#zoom button{width:auto;margin:0;padding:8px 18px}#zoom div{display:flex;align-items:center;gap:16px}
+#profile .box .prize-pic,#prizes .box .prize-pic{display:block;width:100%;height:auto;aspect-ratio:1/1;flex:none;padding:0;margin:0 0 8px;border:0;border-radius:10px;overflow:hidden;background:var(--soft)}
+.prize-pic{position:relative}.prize-pic img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+#law ul{margin:8px 0;padding-left:20px}#law li{margin:6px 0}
+nav button{flex:1;min-width:0;font-size:10px}
+*{-webkit-tap-highlight-color:transparent}
+button,summary,[role="button"]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button:focus:not(:focus-visible),[role="button"]:focus:not(:focus-visible){outline:none}
+button:active:not(:disabled){opacity:.75}
+#cp{cursor:pointer}
+#bank{height:33vh;height:33dvh;min-height:180px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:22px;margin:10px 0;border-radius:22px;background:linear-gradient(135deg,#3b4cff,#14208f);color:#fff;overflow-wrap:anywhere}
+#bank b{font:600 28px Unbounded,system-ui,sans-serif}#bank span{font-weight:600;font-size:17px}
+#home .stats{grid-template-columns:repeat(2,1fr);gap:6px;margin:8px 0}#home .stats div{padding:10px;border-radius:14px;font-size:11px}#home .stats div:last-child{grid-column:auto}#home .stats b{font-size:19px}
+#home h2{font-size:16px;margin:12px 0 6px}#home .rank{padding:7px 12px;margin:4px 0;border-radius:14px;gap:10px;font-size:14px}#home .rank i{width:26px;height:26px;border-radius:9px}
+#tolaw{display:flex;align-items:center;gap:14px;text-align:left;margin:14px 0 0;padding:16px 18px;border-radius:20px;background:linear-gradient(135deg,#3b4cff,#14208f);color:#fff}
+#tolaw svg{width:30px;height:30px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#tolaw span{flex:1;font-weight:400;font-size:12px;line-height:1.4}#tolaw b{display:block;font:600 15px Unbounded,system-ui,sans-serif}
+#tolaw i{font-style:normal;font-size:26px}
+#accept{z-index:40}#alaw ul{margin:8px 0;padding-left:20px}#alaw li{margin:6px 0}#ano{background:var(--soft);color:var(--ink)}
+#loading{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#0b0c1066;-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);color:#fff;font:600 15px Unbounded,system-ui,sans-serif}
+.spin{position:relative;width:96px;height:96px;display:grid;place-items:center}
+.spin i{position:absolute;inset:0;border-radius:50%;background:conic-gradient(#0000,#3b4cff,#8b5cff,#4fd8ff);-webkit-mask:radial-gradient(farthest-side,#0000 calc(100% - 10px),#000 calc(100% - 9px));mask:radial-gradient(farthest-side,#0000 calc(100% - 10px),#000 calc(100% - 9px));animation:spin .9s linear infinite}
+.spin i:after{content:"";position:absolute;top:0;left:calc(50% - 5px);width:10px;height:10px;border-radius:50%;background:#4fd8ff;box-shadow:0 0 16px 6px #4fd8ff99}
+.spin b{font-size:24px;animation:beat 1.2s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes beat{50%{transform:scale(1.18)}}
+@media(prefers-reduced-motion:reduce){.spin i{animation-duration:3s}.spin b{animation:none}}
+
+/* Анимация успешной покупки: зелёная обводка обходит окно */
+#confirm .box{position:relative;isolation:isolate;overflow:hidden}
+#confirm .box.purchase-success{border:1px solid #24c875;box-shadow:0 0 0 1px #24c87555,0 0 28px #24c87535;animation:purchasePop .35s ease-out}
+#confirm .box.purchase-success:before{content:"";position:absolute;inset:-3px;border-radius:23px;padding:3px;background:conic-gradient(from 0deg,transparent 0deg,transparent 245deg,#28df83 290deg,#b8ffd7 315deg,#28df83 340deg,transparent 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;animation:greenOrbit 1.15s linear 2}
+#confirm .box.purchase-success:after{content:"";position:absolute;inset:0;border-radius:20px;background:radial-gradient(circle at 50% 0%,#28df831f,transparent 65%);pointer-events:none}
+#confirm .box.purchase-success #ctitle,#confirm .box.purchase-success #ctext{position:relative;z-index:1}
+#confirm .purchase-ok{display:flex;align-items:center;gap:12px;color:#20b96d;font-weight:700;padding:18px 4px 8px}
+#confirm .purchase-ok .check{width:38px;height:38px;flex:none;border:2px solid #24c875;border-radius:50%;display:grid;place-items:center;font-size:23px;animation:checkIn .35s .12s both}
+@keyframes greenOrbit{to{transform:rotate(360deg)}}
+@keyframes purchasePop{from{transform:scale(.96)}to{transform:scale(1)}}
+@keyframes checkIn{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){#confirm .box.purchase-success:before{animation:none}#confirm .box.purchase-success{animation:none}#confirm .purchase-ok .check{animation:none}}
+
 </style>
 </head>
 <body>
@@ -90,12 +141,28 @@ progress::-webkit-progress-bar{background:var(--soft)}progress::-webkit-progress
   </div>
   <p><small id="gmsg" role="status"></small></p>
 </div>
-<div id="cp">0 CP</div>
+<div id="cp" role="button" tabindex="0" aria-label="Открыть карту баланса">0 CP</div>
+<div id="wallet" class="page" role="dialog" aria-modal="true" aria-label="Карта баланса" hidden><div>
+  <button id="wclose">← Назад</button>
+  <div id="bank"><b id="wsum"></b><span id="wnick"></span></div>
+  <button id="whistbtn" aria-expanded="false">История</button>
+  <div id="whist" hidden></div>
+  <button id="wprize">Премия</button>
+</div></div>
 <div id="confirm" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="ctitle">
   <h2 id="ctitle">Подтверди покупку</h2><div id="ctext"></div>
+  <label for="buyqty"><b>Количество</b></label><input id="buyqty" type="number" min="1" step="1" value="1" inputmode="numeric">
+  <div id="buytotal" class="box" style="margin:8px 0">К оплате: —</div>
   <button id="cyes">Купить</button><button id="cno">Отмена</button>
 </div></div>
+<div id="blocked" hidden><h2>Ваш аккаунт деактивирован</h2><button id="bout">Выйти</button></div>
 <div id="player" class="page" role="dialog" aria-modal="true" hidden><div><button id="pclose">← Назад</button><div id="pinfo"></div></div></div>
+<div id="zoom" role="dialog" aria-modal="true" aria-label="Просмотр фото" hidden><button id="zclose">✕ Закрыть</button><img id="zimg" alt="Фото из отчёта"><div><button id="zprev" aria-label="Предыдущее фото">‹</button><span id="zcount"></span><button id="znext" aria-label="Следующее фото">›</button></div></div>
+<div id="accept" class="page" role="dialog" aria-modal="true" aria-labelledby="atitle" hidden><div>
+  <h2 id="atitle">Прими правила семьи</h2><div class="box" id="alaw"></div>
+  <button id="ayes">Принять</button><button id="ano">Отклонить</button>
+</div></div>
+<div id="loading" role="status" hidden><div class="spin" aria-hidden="true"><i></i><b>21</b></div><p>Загружаем фото…</p></div>
 <main>
 <section id="home" class="on">
   <div class="hero">
@@ -104,20 +171,30 @@ progress::-webkit-progress-bar{background:var(--soft)}progress::-webkit-progress
     </div>
   <div class="stats" id="stats"></div>
   <h2>Лучшие игроки</h2><div id="top"></div>
+  <button id="tolaw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h12a2 2 0 012 2v14H7a2 2 0 01-2-2zM9 9h6M9 13h6"/></svg><span><b>Правила семьи</b>Что можно и чего нельзя</span><i aria-hidden="true">›</i></button>
 
 </section>
 <section id="about"><h2>О семье</h2><div id="iform" class="box" hidden>
     <input id="ititle" placeholder="Заголовок: Лидер, Правила…">
     <textarea id="itext" rows="3" placeholder="Текст"></textarea>
+    <input class="ipic" type="url" placeholder="Фото 1: https://ibb.co.com/d0WPSX1b" aria-label="Ссылка на фото 1">
+    <input class="ipic" type="url" placeholder="Фото 2: https://ibb.co.com/d0WPSX1b" aria-label="Ссылка на фото 2">
     <button id="iadd">Добавить</button>
   </div>
   <div id="info"></div></section>
+<section id="rules"><button id="lawback">← На главную</button><h2>Правила Семьи</h2><div id="law"></div>
+      <button id="lawedit" hidden>Изменить правила</button>
+      <div id="lawform" hidden><textarea id="lawtext" rows="18" aria-label="Текст правил"></textarea><button id="lawsave">Сохранить правила</button><button id="lawcancel">Отмена</button></div></section>
+<section id="alliance"><h2>Альянс</h2><div class="box">На данный момент наша семья не состоит в альянсе</div></section>
 <section id="reports">
   <h2>Отчёты</h2>
   <div class="box">
     <select id="rtype"></select>
     <textarea id="rtext" rows="3" placeholder="Что сделано?"></textarea>
-    <input id="rlink" type="url" placeholder="https://ibb.co.com/d0WPSX1b">
+    <input class="rlink" type="url" placeholder="Фото 1: https://ibb.co.com/d0WPSX1b" aria-label="Ссылка на фото 1">
+    <input class="rlink" type="url" placeholder="Фото 2: https://ibb.co.com/d0WPSX1b" aria-label="Ссылка на фото 2">
+    <input class="rlink" type="url" placeholder="Фото 3: https://ibb.co.com/d0WPSX1b" aria-label="Ссылка на фото 3">
+    <input class="rlink" type="url" placeholder="Фото 4: https://ibb.co.com/d0WPSX1b" aria-label="Ссылка на фото 4">
     <small>Загрузите фото с помощью <a href="https://imgbb.com/" target="_blank" rel="noopener">ibb</a></small>
     <button id="send">Сдать отчёт</button>
   </div>
@@ -135,9 +212,11 @@ progress::-webkit-progress-bar{background:var(--soft)}progress::-webkit-progress
       <button id="lens">🔍 Поиск</button>
       <div id="lsearch" hidden><input id="lq" placeholder="Номер заявки или текст" autocapitalize="off"><button id="lfind">Найти</button></div>
       <div id="log"></div></div>
+    <div id="finebox" hidden><h2>Уровни и штрафы</h2><div id="fines"></div></div>
     <div id="findbox" hidden><h2>Заявки</h2><input id="fq" placeholder="Номер заявки, например A1234BC" autocapitalize="characters"><button id="ffind">Найти</button><div id="found"></div></div>
     <div id="mine">
     <div class="box" id="card"></div>
+    <button id="finesbtn">Штрафы</button>
     <div class="box">
       <input id="lvl" type="number" min="1" placeholder="Игровой уровень">
       <label class="chk"><input type="checkbox" id="tgon">Telegram</label>
@@ -152,10 +231,13 @@ progress::-webkit-progress-bar{background:var(--soft)}progress::-webkit-progress
     <div id="addbox" hidden>
       <h2>Добавить премию</h2>
       <div class="box">
+        <input id="spic" type="url" placeholder="Фото: https://ibb.co.com/d0WPSX1b" aria-label="Ссылка на фото премии">
         <input id="stitle" maxlength="200" placeholder="Заголовок (до 200 символов)">
         <textarea id="sgives" rows="2" placeholder="Что даёт"></textarea>
         <input id="sprice" inputmode="decimal" placeholder="Цена в CP">
         <input id="sqty" type="number" min="0" placeholder="Количество">
+        <label class="chk"><input type="checkbox" id="smulti">Разрешить покупку нескольких штук</label>
+        <input id="smax" type="number" min="2" step="1" placeholder="Максимум штук за покупку" value="2" hidden>
         <button id="sadd">Добавить премию</button>
       </div>
     </div>
@@ -203,7 +285,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
 const say = t => $("msg").textContent = $("gmsg").textContent = t;
 const goodName = n => /^[A-Za-z]+_[A-Za-z]+$/.test(n);
-let uid = null, owner = null, admins = {}, users = {}, reports = {}, info = {}, closed = false, busy = false;
+let blocked = false, uid = null, owner = null, admins = {}, users = {}, reports = {}, info = {}, closed = false, busy = false;
 let session = null, seen = "";
 try { session = JSON.parse(localStorage.getItem("famUser")); } catch(e) {}
 const keep = v => { session = v; try { localStorage.setItem("famUser", JSON.stringify(v)); } catch(e) {} };
@@ -218,14 +300,48 @@ let journal = {};
 const log = text => !text || !uid ? null : api("/log", "POST", {name:users[uid]?.nick, text, dep:!isOwner() && String(users[uid]?.rank) === "4", t:Date.now()}).catch(() => {});
 function describe(path, method, b = {}) {
   const [kind, id] = path.split("/"), name = i => users[i]?.nick || i;
+  if (kind === "rules") return "изменил правила семьи";
+  if (kind === "users" && b.rulesOk) return "принял правила семьи";
   if (!kind) { const o = Object.entries(b).find(([k]) => k.startsWith("orders/"))?.[1]; return o && `купил «${o.title}» за ${o.price} CP`; }
   if (kind === "reports") { const r = id ? reports[id] : b; const n = "#" + numOf(id || "", r || {}); return !id ? `сдал отчёт ${n} (${b.type})` : b.status === "ok" ? `принял отчёт ${n} игрока ${name(r?.uid)}, +${b.cp} CP` : `провалил отчёт ${n} игрока ${name(r?.uid)}: ${b.why}`; }
+  if (kind === "users" && path.split("/")[2] === "fines") return `оштрафовал игрока ${name(id)} на ${b.sum} CP: ${b.reason}`;
+  if (kind === "users" && "off" in b) return `${b.off ? "деактивировал" : "активировал"} аккаунт ${name(id)}`;
   if (kind === "users") return method === "PUT" ? `создал аккаунт ${b.nick}` : method === "DELETE" ? `удалил участника ${name(id)}` : id === uid && !("rank" in b) ? "обновил свой профиль" : `изменил участника ${name(id)}`;
   if (kind === "orders") return `выдал «${orders[id]?.title}» игроку ${name(orders[id]?.uid)}`;
   if (kind === "info") return method === "DELETE" ? "удалил информацию о семье" : `добавил информацию «${b.title}»`;
   if (kind === "shop") return method === "DELETE" ? `удалил премию «${shop[id]?.title}»` : method === "POST" ? `добавил премию «${b.title}»` : `изменил премию «${shop[id]?.title}»`;
 }
 const who = (id, name) => users[id] ? `<button class="link" data-player="${esc(id)}">${esc(users[id].nick)}</button>` : esc(name || "удалённый игрок");
+const PAGE = /^https:\/\/ibb\.co\.com\/[A-Za-z0-9]{6,12}$/;
+// Страница ibb не является картинкой: адрес самого фото узнаём через Microlink
+const resolve = async link => {
+  try {
+    const r = await fetch("https://api.microlink.io/?url=" + encodeURIComponent(link), {signal: AbortSignal.timeout(15000)});
+    const src = (await r.json()).data?.image?.url;
+    return r.ok && /^https:\/\/i\.ibb\.co(\.com)?\//.test(src) ? src : "";
+  } catch(e) { return ""; }
+};
+const DIRECT = /^https:\/\/i\.ibb\.co(\.com)?\/\S+\.(jpe?g|png|gif|webp)$/i;
+const linksOf = r => (r.links || [r.link]).filter(l => /^https?:\/\//.test(l)).slice(0, 4);
+// Старые ссылки на страницу ibb остаются обычными ссылками
+const collage = r => {
+  const all = linksOf(r).map(l => ({l, src: r.imgs?.[(r.links || [r.link]).indexOf(l)] || (DIRECT.test(l) ? l : "")}));
+  const pics = all.filter(x => /^https:\/\//.test(x.src));
+  return (pics.length ? `<div class="collage n${pics.length}">${pics.map((x,i) => `<button type="button" data-zoom="${esc(x.src)}" aria-label="Открыть фото ${i+1}"><img src="${esc(x.src)}" alt="Фото ${i+1}" loading="lazy"></button>`).join("")}</div>` : "") +
+    all.filter(x => !pics.includes(x)).map(x => `<a href="${esc(x.l)}" target="_blank" rel="noopener">Скриншот</a> `).join("");
+};
+const photo = x => /^https:\/\//.test(x.img) ? `<button type="button" class="prize-pic" data-zoom="${esc(x.img)}" aria-label="Открыть фото"><img src="${esc(x.img)}" alt="${esc(x.title)}" loading="lazy"></button>` : "";
+// Возвращает адрес фото по ссылке ibb или бросает ошибку
+const photoFor = async pic => {
+  if (!pic) return "";
+  const img = await resolve(pic);
+  if (!img) throw new Error("не удалось загрузить фото по ссылке, попробуй позже или убери её");
+  return img;
+};
+const RULES = {date:"23.12.2026", text:"📜 Правила семьи «Культурные Люди»\nBLACK RUSSIA | Сервер ICE\n\n* Все участники обязаны соблюдать правила сервера.\n* Запрещено оскорблять участников семьи.\n* Запрещено использовать читы, стороннее ПО и макросы.\n* Запрещено обманывать членов семьи.\n* Запрещено создавать конфликты внутри семьи.\n* Запрещено сливать информацию о семье третьим лицам.\n* Запрещено игнорировать приказы старшего состава во время семейных мероприятий.\n* Запрещено портить репутацию семьи.\n* Каждый участник обязан уважительно относиться к старшему составу.\n* Неактивность без предупреждения руководства может стать причиной исключения.\n* Запрещено состоять в других семьях без разрешения лидера.\n* При выходе из семьи необходимо предупредить руководство.\n* Запрещён DM/DB участников своей семьи.\n* Запрещён слив семейного склада.\n* Запрещено исключать участников семьи без веской причины.\n* Запрещено выдавать выговоры участникам без причины.\n* Запрещено злоупотреблять полномочиями старшего состава.\n\nНаказания за нарушения: предупреждение / выговор / исключение из семьи.\n\nПримечание: Незнание правил не освобождает от ответственности. Руководство семьи вправе изменять правила."};
+let rules = RULES;
+// Строки со звёздочкой показываются пунктами списка
+const lawHtml = t => esc(t).split("\n").map(l => l.startsWith("* ") ? `<li>${l.slice(2)}</li>` : l.trim() ? `<p>${l}</p>` : "").join("").replace(/(<li>.*?<\/li>)+/g, "<ul>$&</ul>");
 const contactLink = v => {
   const t = String(v || "").trim(), m = t.match(/^(?:https?:\/\/)?(?:www\.)?(t\.me|vk\.com)\/([A-Za-z0-9_.]+)\/?$/i), at = t.match(/^@([A-Za-z0-9_]{4,})$/);
   const url = m ? `https://${m[1]}/${m[2]}` : at ? `https://t.me/${at[1]}` : "";
@@ -248,7 +364,10 @@ const isOwner = () => !!uid && uid === owner;
 const isAdmin = () => isOwner() || (!!uid && admins[uid] === true);
 const money = v => Math.round(v * 100) / 100;
 const earned = u => money(Object.values(reports).filter(r => r.uid === u && r.status === "ok").reduce((sum,r) => sum + (Number(r.cp) || 0), 0));
-const points = u => money(earned(u) - Object.values(orders).filter(o => o.uid === u).reduce((sum,o) => sum + Number(o.price), 0));
+const fined = u => Object.values(users[u]?.fines || {}).reduce((sum,f) => sum + (Number(f.sum) || 0), 0);
+const canFine = () => isOwner() || (!!uid && hasPost(users[uid], "Главный заместитель"));
+const fineable = id => id !== uid && id !== owner && Number(users[id]?.rank || 0) <= 4;
+const points = u => money(earned(u) - fined(u) - Object.values(orders).filter(o => o.uid === u).reduce((sum,o) => sum + Number(o.price), 0));
 let shop = {}, orders = {}, buying = null, view = "me";
 const REWARD = "Выдача вознаграждений";
 const drafts = {}, why = {};
@@ -278,13 +397,14 @@ NETS.forEach(([k]) => $(k+"on").onchange = () => $(k+"name").hidden = !$(k+"on")
 
 async function refresh() {
   const d = await api("") || {};
-  users = d.users || {}; reports = d.reports || {}; info = d.info || {}; shop = d.shop || {}; orders = d.orders || {}; journal = d.log || {};
+  users = d.users || {}; reports = d.reports || {}; info = d.info || {}; shop = d.shop || {}; orders = d.orders || {}; journal = d.log || {}; rules = d.rules?.text ? d.rules : RULES;
   owner = Object.keys(users).find(i => users[i].role === "owner") || null;
   admins = Object.fromEntries(Object.keys(users).map(i => [i, hasPost(users[i], SYS)]));
   const me = session && users[session.id];
-  uid = me && me.pass === session.pass ? session.id : null;
+  blocked = !!(me && me.pass === session.pass && me.off);
+  uid = me && me.pass === session.pass && !me.off ? session.id : null;
   const now = uid + JSON.stringify([users, shop]);
-  if (now !== seen) { seen = now; fill(); members(); shopAdmin(); }
+  if (now !== seen) { seen = now; fill(); members(); shopAdmin(); fineList(); }
   render();
 }
 
@@ -312,36 +432,64 @@ function members() {
   $("members").innerHTML = Object.entries(users).map(([id,m]) => {
     const boss = id === owner, adm = admins[id] === true;
     const can = isOwner() || (!boss && !adm);
-    return `<details class="box" data-id="${esc(id)}"><summary>${esc(m.nick)} <small>${esc(about(m))}</small>${boss ? " (владелец)" : adm ? " (админ)" : ""}</summary>${can ? `
+    return `<details class="box" data-id="${esc(id)}"><summary>${esc(m.nick)} <small>${esc(about(m))}</small>${boss ? " (владелец)" : adm ? " (админ)" : ""}${m.off ? " <small>деактивирован</small>" : ""}</summary>${can ? `
       <input data-k="lvl" type="number" placeholder="Уровень" value="${esc(m.lvl)}">
       <input data-k="alias" placeholder="Погоняло" value="${esc(m.alias)}">
       <select data-k="rank" aria-label="Ранг">${rankOptions(m.rank)}</select>
       <div class="posts"${String(m.rank) === "4" ? "" : " hidden"}>${postBoxes(postsOf(m))}</div>
       <input data-k="contact" placeholder="Telegram / VK" value="${esc(m.contact)}">
       <button data-a="save">Сохранить</button>
+      ${boss || id === uid ? "" : `<button data-a="off">${m.off ? "Активировать аккаунт" : "Деактивировать аккаунт"}</button>`}
       ${boss ? "" : `<button data-a="del">Удалить из семьи</button>`}` : "<p><small>Редактирует только владелец.</small></p>"}</details>`;
   }).join("");
 }
 
 function shopAdmin() {
-  $("shoplist").innerHTML = !isOwner() ? "" : Object.entries(shop).map(([id,x]) => `<div class="box" data-id="${esc(id)}"><b>${esc(x.title)}</b><br><small>${esc(x.gives)}. Цена: ${esc(x.price)} CP${x.off ? ". Закрыта" : ""}${x.hidden ? ". Скрыта" : ""}</small>
-    <input type="number" min="0" aria-label="Количество" value="${esc(x.qty)}">
-    <button data-a="qty">Сохранить количество</button>
+  // не стираем то, что владелец сейчас печатает
+  if (document.activeElement?.matches?.("#shoplist input, #shoplist textarea")) return;
+  $("shoplist").innerHTML = !isOwner() ? "" : Object.entries(shop).map(([id,x]) => `<div class="box" data-id="${esc(id)}"><b>${esc(x.title)}</b><br><small>${x.off ? "Закрыта. " : ""}${x.hidden ? "Скрыта." : ""}</small>${photo(x)}
+    <input data-k="pic" type="url" aria-label="Ссылка на фото" placeholder="Фото: https://ibb.co.com/d0WPSX1b" value="${esc(x.pic)}">
+    <input data-k="title" maxlength="200" aria-label="Заголовок" placeholder="Заголовок" value="${esc(x.title)}">
+    <textarea data-k="gives" rows="2" aria-label="Что даёт" placeholder="Что даёт">${esc(x.gives)}</textarea>
+    <input data-k="price" inputmode="decimal" aria-label="Цена в CP" placeholder="Цена в CP" value="${esc(x.price)}">
+    <input data-k="qty" type="number" min="0" aria-label="Количество" placeholder="Количество" value="${esc(x.qty)}">
+    <label class="chk"><input data-k="multi" type="checkbox"${x.multi ? " checked" : ""}>Разрешить покупку нескольких штук</label>
+    <input data-k="maxQty" type="number" min="2" step="1" aria-label="Максимум штук за покупку" placeholder="Максимум штук за покупку" value="${esc(x.maxQty || 2)}"${x.multi ? "" : " hidden"}>
+    <button data-a="save">Сохранить изменения</button>
     <button data-a="off">${x.off ? "Активировать" : "Деактивировать"}</button>
     <button data-a="hidden">${x.hidden ? "Показать" : "Скрыть"}</button>
     <button data-a="del">Удалить</button></div>`).join("") || "<small>Премий пока нет.</small>";
 }
 
+function fineList() {
+  $("fines").innerHTML = !canFine() ? "" : Object.entries(users).map(([id,m]) => `<details class="box" data-id="${esc(id)}"><summary>${esc(m.nick)} <small>${esc(about(m))}, ${points(id)} CP</small></summary>
+    <input data-f="lvl" type="number" min="1" placeholder="Уровень" value="${esc(m.lvl)}"><button data-a="lvl">Сохранить уровень</button>
+    ${fineable(id) ? `<input data-f="reason" placeholder="Причина штрафа"><input data-f="sum" type="number" min="0" step="any" placeholder="Сумма штрафа в CP"><button data-a="fine">Выдать штраф</button>` : "<small>Этому участнику штраф выдать нельзя.</small>"}</details>`).join("");
+}
+$("fines").onclick = e => {
+  const a = e.target.dataset.a; if (!a || !canFine()) return;
+  const box = e.target.closest("details"), id = box.dataset.id, f = k => box.querySelector(`[data-f="${k}"]`);
+  if (a === "lvl") return Number(f("lvl").value) >= 1 ? run(() => db.child("users/"+id).update({lvl:f("lvl").value}), "Уровень сохранён.") : fail(f("lvl"), "Впиши уровень.");
+  const reason = f("reason").value.trim(), sum = money(Number(f("sum").value));
+  if (!reason) return fail(f("reason"), "Напиши причину штрафа.");
+  if (!(sum > 0)) return fail(f("sum"), "Впиши сумму штрафа больше нуля.");
+  if (!fineable(id)) return fail(e.target, "Этому участнику штраф выдать нельзя.");
+  if (e.target.textContent !== "Точно оштрафовать?") return e.target.textContent = "Точно оштрафовать?";
+  e.target.disabled = true;
+  run(() => db.child(`users/${id}/fines`).push({sum, reason, by:uid, byName:users[uid].nick, date:new Date().toLocaleDateString("ru")}), "Штраф выдан.").finally(() => e.target.disabled = false);
+};
+$("bout").onclick = () => { keep(null); closed = false; run(refresh); };
 let logQ = "", findQ = "";
+const logText = t => { const h = esc(t); return String(t).startsWith("принял") ? h.replace(/\+(\d+(?:\.\d+)?) CP$/, (m, n) => +n >= 20 ? `<b class="cp20">${m}</b>` : +n > 10 ? `<b class="cp10">${m}</b>` : m) : h; };
 function findView() {
   if (!isOwner() || !findQ) return $("found").innerHTML = "";
   const table = rows => `<div class="box info">${rows.map(([k,v]) => `<div><small>${k}</small><br><b>${v}</b></div>`).join("")}</div>`;
   const person = (id, name) => id ? who(id, name) : "пока никто";
   const res = Object.entries(reports).filter(([id,r]) => numOf(id,r).toUpperCase() === findQ).map(([id,r]) =>
-    table([["Отчёт", "#" + esc(findQ)], ["От кого", who(r.uid)], ["Тип", esc(r.type)], ["Дата", esc(r.date)], ["Статус", r.status === "ok" ? "Выполнено" : r.status === "no" ? "Провален" : "В ожидании"], ["Кто проверил", person(r.by, r.byName)], ["Начислено", esc(r.cp || 0) + " CP"], ["Скриншот", /^https?:\/\//.test(r.link) ? `<a href="${esc(r.link)}" target="_blank" rel="noopener">Открыть</a>` : "нет"]]) +
+    table([["Отчёт", "#" + esc(findQ)], ["От кого", who(r.uid)], ["Тип", esc(r.type)], ["Дата", esc(r.date)], ["Статус", r.status === "ok" ? "Выполнено" : r.status === "no" ? "Провален" : "В ожидании"], ["Кто проверил", person(r.by, r.byName)], ["Начислено", esc(r.cp || 0) + " CP"], ["Фото", linksOf(r).length || "нет"]]) + collage(r) +
     `<div class="box"><small>Что сделано</small><p>${esc(r.text)}</p><small>Комментарий проверяющего</small><p>${esc(r.why || "нет")}</p></div>`);
   Object.values(orders).filter(o => String(o.num).toUpperCase() === findQ).forEach(o => res.push(
-    table([["Тикет на премию", "#" + esc(findQ)], ["От кого", who(o.uid)], ["Премия", esc(o.title)], ["Цена", esc(o.price) + " CP"], ["Дата", esc(o.date)], ["Статус", o.status === "done" ? "Выдано" : "В ожидании"], ["Кто выдал", person(o.by, o.byName)]])));
+    table([["Тикет на премию", "#" + esc(findQ)], ["От кого", who(o.uid)], ["Премия", esc(o.title)], ["Количество", esc(o.quantity || 1) + " шт."], ["Цена за штуку", esc(o.unitPrice ?? o.price) + " CP"], ["Итого", esc(o.price) + " CP"], ["ID товара", esc(o.productId || "—")], ["Описание", esc(o.description || "—")], ["Дата", esc(o.date)], ["Статус", o.status === "done" ? "Выдано" : "В ожидании"], ["Кто выдал", person(o.by, o.byName)]])));
   const history = Object.values(journal).filter(e => String(e.text).includes("#" + findQ)).sort((a,b) => a.t - b.t).map(e => `<div class="box"><small>${esc(new Date(e.t).toLocaleString("ru"))}</small><br><b>${esc(e.name)}</b> ${esc(e.text)}</div>`).join("");
   $("found").innerHTML = res.join("") + (res.length && history ? "<h2>История</h2>" + history : "") || "<small>Заявка с таким номером не найдена.</small>";
 }
@@ -353,19 +501,20 @@ $("ffind").onclick = () => { findQ = $("fq").value.replace(/[#\s]/g, "").toUpper
 function shopView() {
   const mine = points(uid), issuer = isOwner() || hasPost(users[uid], REWARD);
   const list = Object.entries(orders).reverse();
-  const ticket = (o, extra = "") => `<div class="box"><b>#${esc(o.num)}</b> ${esc(o.title)}<br><small>${who(o.uid)}, ${esc(o.date)}, ${esc(o.price)} CP</small><p class="${o.status === "done" ? "ok" : "wait"}"><b>${o.status === "done" ? "Выдано" : "В ожидании"}</b>${o.by ? "<br>Кем выдано: " + who(o.by, o.byName) : ""}</p>${extra}</div>`;
+  const ticket = (o, extra = "") => `<div class="box"><b>#${esc(o.num)}</b> ${esc(o.title)}<br><small>Покупатель: ${who(o.uid)}, ${esc(o.date)}</small><p><b>Количество: ${esc(o.quantity || 1)} шт.</b><br>Цена за штуку: ${esc(o.unitPrice ?? o.price)} CP<br><b>Итого оплачено: ${esc(o.price)} CP</b></p><details><summary>Подробности заявки</summary><p>${esc(o.description || "Описание не сохранено")}</p><small>ID товара: ${esc(o.productId || "—")}<br>Разрешено несколько: ${o.multiAllowed ? "да" : "нет"}<br>Лимит на момент покупки: ${esc(o.maxQuantity || 1)} шт.<br>Остаток до покупки: ${esc(o.stockBefore ?? "—")} шт.<br>ID покупателя: ${esc(o.uid)}<br>Номер тикета: ${esc(o.num)}</small></details><p class="${o.status === "done" ? "ok" : "wait"}"><b>${o.status === "done" ? "Выдано" : "В ожидании"}</b>${o.by ? "<br>Кем выдано: " + who(o.by, o.byName) : ""}</p>${extra}</div>`;
   const cards = !uid ? "" : Object.entries(shop).filter(([,x]) => !x.hidden).map(([id,x]) => {
     const stop = x.off ? "🔒 Закрыта" : x.qty < 1 ? "Закончилась" : mine < x.price ? "Не хватает CP" : "";
-    return `<div class="box${x.off ? " off" : ""}"><b>${x.off ? "🔒 " : ""}${esc(x.title)}</b><p>${esc(x.gives)}</p><small>Цена: ${esc(x.price)} CP. Осталось: ${esc(x.qty)}</small><button data-buy="${esc(id)}"${stop ? " disabled" : ""}>${stop || ("Купить")}</button></div>`;
+    return `<div class="box${x.off ? " off" : ""}">${photo(x)}<b>${x.off ? "🔒 " : ""}${esc(x.title)}</b><p>${esc(x.gives)}</p><small>Цена: ${esc(x.price)} CP. Осталось: ${esc(x.qty)}</small><button data-buy="${esc(id)}"${stop ? " disabled" : ""}>${stop || ("Купить")}</button></div>`;
   }).join("");
   const own = list.filter(([,o]) => o.uid === uid).map(([,o]) => ticket(o)).join("");
-  $("prizes").innerHTML = (cards || "<small>Премий пока нет.</small>") + (own ? "<h2>Мои тикеты</h2>" + own : "");
+  $("prizes").innerHTML = (cards ? `<div class="grid2">${cards}</div>` : "<small>Премий пока нет.</small>") + (own ? "<h2>Мои тикеты</h2>" + own : "");
   const review = isAdmin() || hasPost(users[uid], TICKETS);
   const count = n => n ? ` (${n})` : "";
   const tabs = [["me","Мой профиль",true,"mine"],
     ["give","Проверка тикетов"+count(list.filter(([,o]) => o.status === "wait").length),issuer,"ordersbox"],
     ["rev","Проверка отчётов"+count(Object.values(reports).filter(r => r.status === "wait" && r.uid !== uid).length),review,"revbox"],
     ["new","Новый участник",isAdmin(),"manage"],
+    ["fine","Уровни и штрафы",canFine(),"finebox"],
     ["add","Добавить премию",isOwner(),"addbox"],
     ["shop","Премии",isOwner(),"shopadm"],
     ["log","Общий отчёт",isOwner(),"logbox"],
@@ -375,17 +524,41 @@ function shopView() {
   $("sub").hidden = open.length < 2;
   $("sub").innerHTML = open.map(([v,t]) => `<button data-v="${v}"${view === v ? ' class="on"' : ""}>${t}</button>`).join("");
   tabs.forEach(([v,,,box]) => $(box).hidden = view !== v);
-  $("log").innerHTML = !isOwner() ? "" : Object.values(journal).filter(e => !logQ || `${e.name} ${e.text} ${new Date(e.t).toLocaleString("ru")}`.toLowerCase().includes(logQ)).sort((a,b) => b.t - a.t).slice(0,200).map(e => `<div class="box${e.dep ? " dep" : ""}"><small>${esc(new Date(e.t).toLocaleString("ru"))}</small><br><b>${esc(e.name)}</b> ${esc(e.text)}</div>`).join("") || (logQ ? "<small>Ничего не найдено.</small>" : "<small>Пока пусто.</small>");
+  $("log").innerHTML = !isOwner() ? "" : Object.values(journal).filter(e => !logQ || `${e.name} ${e.text} ${new Date(e.t).toLocaleString("ru")}`.toLowerCase().includes(logQ)).sort((a,b) => b.t - a.t).slice(0,200).map(e => `<div class="box${e.dep ? " dep" : ""}"><small>${esc(new Date(e.t).toLocaleString("ru"))}</small><br><b>${esc(e.name)}</b> ${logText(e.text)}</div>`).join("") || (logQ ? "<small>Ничего не найдено.</small>" : "<small>Пока пусто.</small>");
   findView();
   $("ohead").textContent = `Ожидают выдачи (${list.filter(([,o]) => o.status === "wait").length})`;
   $("orders").innerHTML = !(uid && issuer) ? "" : list.sort((a,b) => (b[1].status === "wait") - (a[1].status === "wait")).map(([id,o]) => ticket(o, o.status === "wait" && (isOwner() || o.uid !== uid) ? `<button data-give="${esc(id)}">Выдать</button>` : "")).join("") || "<small>Тикетов пока нет.</small>";
 }
 
+const when = d => Number(String(d).split(".").reverse().join("")) || 0;
+function walletView() {
+  $("wsum").textContent = points(uid) + " CP";
+  $("wnick").textContent = users[uid]?.nick || "";
+  const plus = Object.entries(reports).filter(([,r]) => r.uid === uid && r.status === "ok").map(([id,r]) => ({sum:r.cp || 0, title:`Отчёт #${numOf(id,r)}: ${r.type}`, date:r.date}));
+  const minus = [...Object.values(orders).filter(o => o.uid === uid).map(o => ({sum:o.price, title:`Премия «${o.title}»`, date:o.date})),
+    ...Object.values(users[uid]?.fines || {}).map(f => ({sum:f.sum, title:`Штраф: ${f.reason}`, date:f.date}))];
+  const list = (name, items, sign, cls) => `<h2>${name}</h2>` + (items.sort((a,b) => when(b.date) - when(a.date)).map(x => `<div class="box"><b class="${cls}">${sign}${esc(x.sum)} CP</b><br>${esc(x.title)}<br><small>${esc(x.date)}</small></div>`).join("") || "<small>Пока пусто.</small>");
+  $("whist").innerHTML = list("Зачисления", plus, "+", "ok") + list("Траты", minus, "−", "dep");
+}
+const openWallet = () => { if (!uid) return; walletView(); $("whist").hidden = true; $("whistbtn").setAttribute("aria-expanded", "false"); $("wallet").hidden = false; $("wallet").scrollTop = 0; };
+$("cp").onclick = openWallet;
+$("cp").onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openWallet(); } };
+$("wclose").onclick = () => $("wallet").hidden = true;
+$("whistbtn").onclick = () => { $("whist").hidden = !$("whist").hidden; $("whistbtn").setAttribute("aria-expanded", String(!$("whist").hidden)); };
+$("wprize").onclick = () => { $("wallet").hidden = true; document.querySelector('nav [data-tab="rewards"]').click(); };
+
 function render() {
+  const need = !!uid && !isOwner() && !users[uid].rulesOk;
+  $("accept").hidden = !need;
+  if (need) { const h = lawHtml(rules.text); if ($("alaw").innerHTML !== h) $("alaw").innerHTML = h; }
+  if (!uid) $("wallet").hidden = true; else if (!$("wallet").hidden) walletView();
   shopView();
+  $("law").innerHTML = `<div class="box"><small>Последнее изменение правил: <b>${esc(rules.date)}</b></small></div><div class="box">${lawHtml(rules.text)}</div>`;
+  $("lawedit").hidden = !isAdmin() || !$("lawform").hidden;
+  if (!isAdmin()) $("lawform").hidden = true;
   $("gate").hidden = !!uid || closed; $("open").hidden = !!uid; $("me").hidden = !uid;
   const ids = Object.keys(users), mine = points(uid), adm = isAdmin(), review = adm || hasPost(users[uid], TICKETS);
-  $("stats").innerHTML = [["Участников",ids.length],["Отчётов",Object.keys(reports).length],["Твои CP",mine]].map(([t,v]) => `<div><b>${uid ? v : "—"}</b>${t}</div>`).join("");
+  $("stats").innerHTML = [["Участников",ids.length],["Твои CP",mine]].map(([t,v]) => `<div><b>${uid ? v : "—"}</b>${t}</div>`).join("");
   const rating = [...ids].sort((a,b) => points(b)-points(a));
   const row = (i,x) => `<div class="box rank${i === uid ? " mine" : ""}" data-player="${esc(i)}" tabindex="0" role="button"><i>${x+1}</i><span>${who(i)}</span><b>${points(i)} CP</b></div>`;
   const place = rating.indexOf(uid);
@@ -393,14 +566,16 @@ function render() {
   $("top").innerHTML = rating.slice(0,5).map(row).join("") + (place >= 5 ? `<small>Твоё место: ${place+1} из ${rating.length}</small>` + row(uid,place) : "") || "<small>Пока никого нет.</small>";
   $("card").innerHTML = `<h2>${esc(users[uid]?.nick)}</h2>${esc(about(users[uid] || {}))}<br>Баланс: ${mine} CP<br>${isOwner() ? "Владелец" : adm ? "Администратор" : "Участник"}`;
   $("cp").textContent = mine + " CP";
-  const card = (id, r, act) => `<div class="box"><b>#${esc(numOf(id,r))}</b><br><b>${esc(r.type)}</b><br><small>${who(r.uid)}, ${esc(r.date)}</small><p>${esc(r.text)}</p>${/^https?:\/\//.test(r.link) ? `<a href="${esc(r.link)}" target="_blank" rel="noopener">Скриншот</a>` : ""}${r.status === "ok" ? `<p class="ok"><b>Выполнено</b><br>Начислено: ${esc(r.cp || 0)} CP${r.by ? "<br>Выдал: " + who(r.by, r.byName) : ""}</p>` : r.status === "no" ? `<p><b>Провален</b><br>Причина: ${esc(r.why || "не указана")}${r.by ? "<br>Проверил: " + who(r.by, r.byName) : ""}</p>` : `<p class="wait"><b>В ожидании</b></p>`}${act && r.uid !== uid && r.status === "wait" ? `<input data-cp="${esc(id)}" inputmode="decimal" placeholder="Сколько CP начислить, например 0.1" value="${esc(drafts[id])}"><input data-why="${esc(id)}" placeholder="Причина (если провален)" value="${esc(why[id])}"><div class="row"><button data-id="${esc(id)}" data-s="ok">Выполнено</button><button data-id="${esc(id)}" data-s="no">Провален</button></div>` : ""}</div>`;
+  $("blocked").hidden = !blocked;
+  $("finesbtn").textContent = `Штрафы (${Object.keys(users[uid]?.fines || {}).length})`;
+  const card = (id, r, act) => `<div class="box"><b>#${esc(numOf(id,r))}</b><br><b>${esc(r.type)}</b><br><small>${who(r.uid)}, ${esc(r.date)}</small><p>${esc(r.text)}</p>${collage(r)}${r.status === "ok" ? `<p class="ok"><b>Выполнено</b><br>Начислено: ${esc(r.cp || 0)} CP${r.by ? "<br>Выдал: " + who(r.by, r.byName) : ""}</p>` : r.status === "no" ? `<p><b>Провален</b><br>Причина: ${esc(r.why || "не указана")}${r.by ? "<br>Проверил: " + who(r.by, r.byName) : ""}</p>` : `<p class="wait"><b>В ожидании</b></p>`}${act && r.uid !== uid && r.status === "wait" ? `<input data-cp="${esc(id)}" inputmode="decimal" placeholder="Сколько CP начислить, например 0.1" value="${esc(drafts[id])}"><input data-why="${esc(id)}" placeholder="Причина (если провален)" value="${esc(why[id])}"><div class="row"><button data-id="${esc(id)}" data-s="ok">Выполнено</button><button data-id="${esc(id)}" data-s="no">Провален</button></div>` : ""}</div>`;
   const sorted = Object.entries(reports).reverse().sort((x,y) => (y[1].status === "wait") - (x[1].status === "wait"));
   if (!document.activeElement?.matches?.("[data-cp],[data-why]") && !$("rev").querySelector?.(".bad")) {
     $("list").innerHTML = sorted.filter(([,r]) => review || r.uid === uid).map(([id,r]) => card(id,r,false)).join("") || "<small>Отчётов пока нет.</small>";
     $("rev").innerHTML = !review ? "" : sorted.filter(([,r]) => r.status === "wait" && r.uid !== uid).map(([id,r]) => card(id,r,true)).join("") || "<small>Нет отчётов на проверке.</small>";
   }
   $("iform").hidden = !adm;
-  $("info").innerHTML = Object.entries(info).map(([id,x]) => `<div class="box"><b>${esc(x.title)}</b><p>${esc(x.text)}</p>${adm ? `<button data-id="${esc(id)}">Удалить</button>` : ""}</div>`).join("") || "<small>Информацию пока не добавили.</small>";
+  $("info").innerHTML = Object.entries(info).map(([id,x]) => `<div class="box"><b>${esc(x.title)}</b><p>${esc(x.text)}</p>${collage(x)}${adm ? `<button data-id="${esc(id)}">Удалить</button>` : ""}</div>`).join("") || "<small>Информацию пока не добавили.</small>";
 }
 
 const nick = () => $("first").value.trim() + "_" + $("last").value.trim();
@@ -454,6 +629,7 @@ $("members").onclick = e => {
   const a = e.target.dataset.a; if (!a) return;
   const box = e.target.closest("details"), id = box.dataset.id;
   if (a === "save") { const d = Object.fromEntries([...box.querySelectorAll("[data-k]")].map(i => [i.dataset.k, i.value])); d.posts = d.rank === "4" ? checked(box) : []; d.post = null; return run(() => db.child("users/"+id).update(d), "Сохранено."); }
+  if (a === "off") return run(() => db.child("users/"+id).update({off:!users[id].off}), "Готово.");
   if (e.target.textContent !== "Точно удалить?") return e.target.textContent = "Точно удалить?";
   run(async () => { await db.child("users/"+id).remove(); }, "Удалён.");
 };
@@ -461,59 +637,172 @@ $("send").onclick = () => {
   const text = $("rtext").value.trim();
   if (!uid) return fail("send", "Сначала войди.");
   if (!text) return fail("rtext", "Напиши, что сделано.");
-  const link = $("rlink").value.trim();
-  if (link && !/^https:\/\/ibb\.co\.com\/[A-Za-z0-9]{6,12}$/.test(link)) return fail("rlink", "Ссылка не подходит. Нужен формат https://ibb.co.com/d0WPSX1b");
-  run(async () => { await db.child("reports").push({num:makeNum(), uid, type:$("rtype").value, text, link:$("rlink").value.trim(), status:"wait", date:new Date().toLocaleDateString("ru")}); $("rtext").value = $("rlink").value = ""; }, "Отчёт сдан.");
+  const fields = [...document.querySelectorAll(".rlink")];
+  const wrong = fields.find(i => i.value.trim() && !PAGE.test(i.value.trim()));
+  if (wrong) return fail(wrong, "Ссылка не подходит. Нужен формат https://ibb.co.com/d0WPSX1b");
+  const links = fields.map(i => i.value.trim()).filter(Boolean);
+  const btn = $("send"), type = $("rtype").value;
+  btn.disabled = true; say(""); $("loading").hidden = !links.length;
+  run(async () => { const imgs = await Promise.all(links.map(resolve)); await db.child("reports").push({num:makeNum(), uid, type, text, link:links[0] || "", links, imgs, status:"wait", date:new Date().toLocaleDateString("ru")}); $("rtext").value = ""; fields.forEach(i => i.value = ""); }, "Отчёт сдан.").finally(() => { btn.disabled = false; $("loading").hidden = true; });
 };
 $("iadd").onclick = () => {
   const title = $("ititle").value.trim(), text = $("itext").value.trim();
   if (!title || !text) return fail(title ? "itext" : "ititle", "Заполни это поле.");
-  run(async () => { await db.child("info").push({title,text}); $("ititle").value = $("itext").value = ""; }, "Добавлено.");
+  const fields = [...document.querySelectorAll(".ipic")];
+  const wrong = fields.find(i => i.value.trim() && !PAGE.test(i.value.trim()));
+  if (wrong) return fail(wrong, "Нужен формат https://ibb.co.com/d0WPSX1b");
+  const links = fields.map(i => i.value.trim()).filter(Boolean), btn = $("iadd");
+  btn.disabled = true; say(links.length ? "Загружаю фото…" : "");
+  run(async () => { const imgs = await Promise.all(links.map(photoFor)); await db.child("info").push({title, text, links, imgs}); $("ititle").value = $("itext").value = ""; fields.forEach(i => i.value = ""); }, "Добавлено.").finally(() => btn.disabled = false);
 };
 $("info").onclick = e => { const id = e.target.dataset.id; if (id) run(() => db.child("info/"+id).remove(), "Удалено."); };
 $("sadd").onclick = () => {
   const title = $("stitle").value.trim(), gives = $("sgives").value.trim();
   const price = money(Number($("sprice").value.replace(",","."))), qty = Math.floor(Number($("sqty").value));
   if (!title || !gives || !(price > 0) || !(qty >= 0) || $("sqty").value === "") return fail(!title ? "stitle" : !gives ? "sgives" : !(price > 0) ? "sprice" : "sqty", "Заполни это поле правильно.");
-  run(async () => { await db.child("shop").push({title, gives, price, qty}); $("stitle").value = $("sgives").value = $("sprice").value = $("sqty").value = ""; }, "Премия добавлена.");
+  const multi = $("smulti").checked, maxQty = multi ? Math.floor(Number($("smax").value)) : 1;
+  if (multi && !(maxQty >= 2)) return fail("smax", "Укажи максимум от 2 штук.");
+  const pic = $("spic").value.trim(), btn = $("sadd");
+  if (pic && !PAGE.test(pic)) return fail("spic", "Нужен формат https://ibb.co.com/d0WPSX1b");
+  btn.disabled = true; say(pic ? "Загружаю фото…" : "");
+  run(async () => { const img = await photoFor(pic); await db.child("shop").push({title, gives, price, qty, pic, img, multi, maxQty}); ["spic","stitle","sgives","sprice","sqty"].forEach(i => $(i).value = ""); $("smulti").checked = false; $("smax").value = "2"; $("smax").hidden = true; }, "Премия добавлена.").finally(() => btn.disabled = false);
 };
+$("smulti").onchange = () => $("smax").hidden = !$("smulti").checked;
+$("shoplist").onchange = e => { if (e.target.matches('[data-k="multi"]')) e.target.closest("[data-id]").querySelector('[data-k="maxQty"]').hidden = !e.target.checked; };
 $("shoplist").onclick = e => {
   const a = e.target.dataset.a; if (!a || !isOwner()) return;
   const box = e.target.closest("[data-id]"), id = box.dataset.id, ref = db.child("shop/"+id);
-  if (a === "qty") { const qty = Math.floor(Number(box.querySelector("input").value)); return qty >= 0 ? run(() => ref.update({qty}), "Сохранено.") : fail(box.querySelector("input"), "Неверное количество."); }
+  if (a === "save") {
+    const f = k => box.querySelector(`[data-k="${k}"]`), v = k => f(k).value.trim();
+    const title = v("title"), gives = v("gives"), pic = v("pic"), price = money(Number(v("price").replace(",", "."))), qty = Math.floor(Number(v("qty"))), multi = f("multi").checked, maxQty = multi ? Math.floor(Number(v("maxQty"))) : 1;
+    const bad = !title ? "title" : !gives ? "gives" : !(price > 0) ? "price" : v("qty") === "" || !(qty >= 0) ? "qty" : multi && !(maxQty >= 2) ? "maxQty" : pic && !PAGE.test(pic) ? "pic" : "";
+    if (bad) return fail(f(bad), bad === "pic" ? "Нужен формат https://ibb.co.com/d0WPSX1b" : "Заполни это поле правильно.");
+    const btn = e.target; btn.disabled = true; say("Сохраняю…");
+    return run(async () => { const old = shop[id] || {}; const img = pic === old.pic && old.img ? old.img : await photoFor(pic); await ref.update({title, gives, price, qty, pic, img, multi, maxQty}); }, "Сохранено.").finally(() => btn.disabled = false);
+  }
   if (a !== "del") return run(() => ref.update({[a]: !shop[id][a]}), "Готово.");
   if (e.target.textContent !== "Точно удалить?") return e.target.textContent = "Точно удалить?";
   run(() => ref.remove(), "Удалена.");
 };
+const updateBuyTotal = () => {
+  const x = shop[buying]; if (!x) return;
+  const raw = Math.floor(Number($("buyqty").value));
+  const quantity = Number.isFinite(raw) && raw >= 1 ? raw : 1;
+  const total = money(Number(x.price) * quantity);
+  $("buytotal").innerHTML = `<b>К оплате: ${esc(total)} CP</b><br><small>${esc(x.price)} CP × ${quantity} шт.</small>`;
+  $("buyqty").max = String(x.multi ? Math.min(Number(x.maxQty || 1), Number(x.qty) || 0) : 1);
+  $("cyes").disabled = quantity < 1 || quantity > Number($("buyqty").max) || quantity > Number(x.qty) || points(uid) < total;
+};
 const ask = id => {
   buying = id;
   const x = shop[id];
-  if (x) $("ctext").innerHTML = `<p><b>${esc(x.title)}</b><br>${esc(x.gives)}</p><p>Цена: ${esc(x.price)} CP<br>Останется: ${money(points(uid) - x.price)} CP</p>`;
+  const modalBox = $("confirm").querySelector(".box");
+  modalBox.classList.remove("purchase-success");
+  $("ctitle").textContent = "Подтверди покупку";
+  $("ctext").hidden = false;
+  $("buyqty").hidden = false;
+  $("buytotal").hidden = false;
+  $("cyes").hidden = false;
+  $("cno").hidden = false;
+  if (x) {
+    $("buyqty").value = "1";
+    $("buyqty").min = "1";
+    $("buyqty").max = String(x.multi ? Math.min(Number(x.maxQty || 1), Number(x.qty) || 0) : 1);
+    $("buyqty").disabled = !x.multi;
+    $("ctext").innerHTML = `<p><b>${esc(x.title)}</b><br>${esc(x.gives)}</p><p>Цена за 1 шт.: ${esc(x.price)} CP<br>Осталось на складе: ${esc(x.qty)} шт.<br>Максимум за покупку: ${esc(x.multi ? x.maxQty : 1)} шт.</p>`;
+    updateBuyTotal();
+  }
   $("confirm").hidden = !x;
 };
+$("buyqty").oninput = updateBuyTotal;
 $("prizes").onclick = e => { const id = e.target.dataset.buy; if (id) ask(id); };
 $("cno").onclick = () => $("confirm").hidden = true;
 $("cyes").onclick = () => {
-  const id = buying, seenPrice = shop[id]?.price;
-  $("confirm").hidden = true;
+  const id = buying, seenPrice = shop[id]?.price, quantity = Math.floor(Number($("buyqty").value));
   run(async () => {
     await refresh();
-    const x = shop[id];
-    if (!uid || !x || x.off || x.hidden || x.qty < 1 || x.price !== seenPrice || points(uid) < x.price) throw new Error("эту премию сейчас нельзя купить");
-    await send("", "PATCH", {[`shop/${id}/qty`]: x.qty - 1, [`orders/${Date.now()}_${uid}`]: {num:makeNum(), uid, title:x.title, price:x.price, status:"wait", date:new Date().toLocaleDateString("ru")}});
+    const x = shop[id], max = x?.multi ? Math.floor(Number(x.maxQty)) : 1;
+    const total = money(Number(x?.price) * quantity);
+    if (!uid || !x || x.off || x.hidden || !Number.isInteger(quantity) || quantity < 1 ||
+        quantity > max || quantity > Number(x.qty) || x.price !== seenPrice || points(uid) < total) {
+      throw new Error("Проверь количество, остаток товара и баланс CP.");
+    }
+    const orderId = `${Date.now()}_${uid}`;
+    const order = {
+      num:makeNum(), uid, buyerName:users[uid]?.nick || uid,
+      productId:id, title:x.title, description:x.gives,
+      quantity, unitPrice:x.price, price:total,
+      multiAllowed:!!x.multi, maxQuantity:max, stockBefore:Number(x.qty),
+      status:"wait", date:new Date().toLocaleDateString("ru")
+    };
+    await send("", "PATCH", {
+      [`shop/${id}/qty`]: Number(x.qty) - quantity,
+      [`orders/${orderId}`]: order
+    });
+    const modalBox = $("confirm").querySelector(".box");
+    $("ctitle").textContent = "Оплата успешна!";
+    $("ctext").hidden = true;
+    $("buyqty").hidden = true;
+    $("buytotal").hidden = true;
+    $("cyes").hidden = true;
+    $("cno").hidden = true;
+    const success = document.createElement("div");
+    success.className = "purchase-ok";
+    success.innerHTML = '<span class="check">✓</span><span>Покупка успешно оплачена!<br><small>Тикет отправлен на обработку.</small></span>';
+    $("ctext").after(success);
+    modalBox.classList.add("purchase-success");
+    setTimeout(() => {
+      $("confirm").hidden = true;
+      modalBox.classList.remove("purchase-success");
+      success.remove();
+      $("ctext").hidden = false;
+      $("buyqty").hidden = $("buytotal").hidden = $("cyes").hidden = $("cno").hidden = false;
+    }, 2400);
   }, "Куплено. Тикет отправлен.");
 };
 $("sub").onclick = e => { const v = e.target.dataset.v; if (v) { view = v; say(""); render(); } };
+let shots = [], shot = 0;
+const showShot = i => { shot = (i + shots.length) % shots.length; $("zimg").src = shots[shot]; $("zcount").textContent = `${shot+1} из ${shots.length}`; $("zprev").hidden = $("znext").hidden = shots.length < 2; };
+const closeZoom = () => $("zoom").hidden = true;
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-zoom]"); if (!b) return;
+  shots = [...b.parentElement.querySelectorAll("[data-zoom]")].map(x => x.dataset.zoom);
+  $("zoom").hidden = false; showShot(shots.indexOf(b.dataset.zoom)); $("zclose").focus();
+});
+$("zclose").onclick = closeZoom;
+$("zoom").onclick = e => { if (e.target.id === "zoom" || e.target.id === "zimg") closeZoom(); };
+$("zprev").onclick = () => showShot(shot - 1);
+$("znext").onclick = () => showShot(shot + 1);
+document.addEventListener("keydown", e => { if ($("zoom").hidden) return; if (e.key === "Escape") closeZoom(); if (e.key === "ArrowLeft") showShot(shot - 1); if (e.key === "ArrowRight") showShot(shot + 1); });
+$("lawedit").onclick = () => { $("lawtext").value = rules.text; $("lawform").hidden = false; $("lawedit").hidden = true; };
+$("lawcancel").onclick = () => { $("lawform").hidden = true; render(); };
+$("lawsave").onclick = () => {
+  const text = $("lawtext").value.trim();
+  if (!isAdmin()) return;
+  if (!text) return fail("lawtext", "Текст правил не может быть пустым.");
+  run(async () => { await db.child("rules").set({text, date:new Date().toLocaleDateString("ru")}); $("lawform").hidden = true; render(); }, "Правила сохранены.");
+};
+$("ayes").onclick = () => {
+  const btn = $("ayes"); btn.disabled = true;
+  run(() => db.child("users/"+uid).update({rulesOk:true})).finally(() => btn.disabled = false);
+};
+$("ano").onclick = () => run(async () => { keep(null); closed = false; step(false); $("player").hidden = $("wallet").hidden = true; await refresh(); });
 $("pclose").onclick = () => $("player").hidden = true;
 const ICONS = {
   tg:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.5c-.2 1-.9 1.3-1.7.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.5-.6-.2L6.3 13.2l-4.8-1.5c-1-.3-1.1-1 .2-1.5L20.5 3c.9-.3 1.6.2 1.4 1.3z"/></svg>',
   vk:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="7" fill="currentColor"/><text x="12" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="var(--acc)">VK</text></svg>'
 };
+const openFines = () => {
+  const own = Object.values(users[uid]?.fines || {}).reverse();
+  $("pinfo").innerHTML = `<h2>Мои штрафы</h2>` + (own.length ? `<div class="box">Всего штрафов: <b>${own.length}</b><br>На сумму: <b>${money(fined(uid))} CP</b></div>` + own.map(f => `<div class="box"><b class="dep">Штраф −${esc(f.sum)} CP</b><br>${esc(f.reason)}<br><small>Выдал: ${who(f.by, f.byName)}, ${esc(f.date)}</small></div>`).join("") : "<small>Штрафов нет.</small>");
+  $("player").hidden = false; $("player").scrollTop = 0;
+};
+$("finesbtn").onclick = openFines;
 const openPlayer = id => {
   const m = users[id]; if (!m) return;
   const c = parseContact(m.contact), place = Object.keys(users).sort((a,b) => points(b)-points(a)).indexOf(id) + 1;
   const role = id === owner ? "Владелец" : admins[id] ? "Администратор" : "Участник";
-  const rows = [["Погоняло", m.alias || "нет"], ["Статус", role], ["Ранг", m.rank || "не выбран"], ["Должности", postsOf(m).join(", ") || "нет"], ["Уровень", m.lvl || "не указан"], ["Место в топе", place], ["Баланс", points(id) + " CP"], ["Всего заработано", earned(id) + " CP"]];
+  const rows = [["Погоняло", m.alias || "нет"], ["Статус", role], ["Ранг", m.rank || "не выбран"], ["Должности", postsOf(m).join(", ") || "нет"], ["Уровень", m.lvl || "не указан"], ["Место в топе", place], ["Баланс", points(id) + " CP"], ["Всего заработано", earned(id) + " CP"], ["Штрафов", Object.keys(m.fines || {}).length]];
   $("pinfo").innerHTML = `<h2>${esc(m.nick)}</h2><div class="box info">${rows.map(([k,v]) => `<div><small>${k}</small><br><b>${esc(v)}</b></div>`).join("")}</div>` + (NETS.filter(([k]) => c[k]).map(([k, base]) => `<a class="go" href="${esc("https://" + base + c[k])}" target="_blank" rel="noopener">${ICONS[k]}${k === "tg" ? "Написать в Telegram" : "Написать во ВКонтакте"}</a>`).join("") || "<small>Telegram и VK не привязаны.</small>");
   $("player").hidden = false; $("player").scrollTop = 0;
 };
@@ -535,14 +824,16 @@ $("rev").onclick = e => {
   run(() => db.child("reports/"+id).update({status:s, cp, by:uid, byName:users[uid]?.nick}), "Начислено " + cp + " CP.");
 };
 
-const icons = {home:"M3 11l9-8 9 8M5 10v10h14V10",about:"M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z",reports:"M6 3h9l4 4v14H6zM9 12h7M9 16h7",rewards:"M8 4h8v5a4 4 0 01-8 0zM8 6H4c0 4 2 5 4 5M16 6h4c0 4-2 5-4 5M12 13v7M8 20h8",profile:"M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c1-4 4-6 8-6s7 2 8 6"};
-const tabs = {home:"Главная",about:"О семье",reports:"Отчёты",rewards:"Премия",profile:"Профиль"};
+const icons = {home:"M3 11l9-8 9 8M5 10v10h14V10",about:"M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z",alliance:"M9 11a3 3 0 100-6 3 3 0 000 6zM17 11a3 3 0 100-6M3 20c0-4 3-6 6-6s6 2 6 6M17 14c3 0 4 3 4 6",rules:"M5 4h12a2 2 0 012 2v14H7a2 2 0 01-2-2zM9 9h6M9 13h6",reports:"M6 3h9l4 4v14H6zM9 12h7M9 16h7",rewards:"M8 4h8v5a4 4 0 01-8 0zM8 6H4c0 4 2 5 4 5M16 6h4c0 4-2 5-4 5M12 13v7M8 20h8",profile:"M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c1-4 4-6 8-6s7 2 8 6"};
+const tabs = {home:"Главная",about:"О семье",alliance:"Альянс",reports:"Отчёты",rewards:"Премия",profile:"Профиль"};
 for (const k in tabs) {
   const b = document.createElement("button");
-  b.innerHTML = `<svg viewBox="0 0 24 24"><path d="${icons[k]}"/></svg>${tabs[k]}`; b.className = k === "home" ? "on" : "";
+  b.innerHTML = `<svg viewBox="0 0 24 24"><path d="${icons[k]}"/></svg>${tabs[k]}`; b.className = k === "home" ? "on" : ""; b.dataset.tab = k;
   b.onclick = () => { document.querySelectorAll("section,nav button").forEach(x => x.classList.remove("on")); $(k).classList.add("on"); b.classList.add("on"); say(""); scrollTo(0,0); };
   document.querySelector("nav").append(b);
 }
+$("tolaw").onclick = () => { $("home").classList.remove("on"); $("rules").classList.add("on"); say(""); scrollTo(0,0); };
+$("lawback").onclick = () => document.querySelector('nav [data-tab="home"]').click();
 $("fname").textContent = FAMILY; document.title = FAMILY + " — ICE 21";
 $("rtype").innerHTML = TYPES.map(t => `<option>${esc(t)}</option>`).join("");
 render();
