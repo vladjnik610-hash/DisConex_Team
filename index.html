@@ -1,1 +1,418 @@
-print "Hello World"
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Алый рынок — купля и продажа</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600&family=Onest:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbeeee;--card:#fff;--ink:#22080b;--mut:#8a5a60;--red:#d3122e;--deep:#7c0619;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#1a0508;--card:#2b0a10;--ink:#ffecee;--mut:#c48d94;--red:#ff2d48;--deep:#5c0412;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Onest,system-ui,sans-serif;overflow-x:hidden}
+main{max-width:640px;margin:auto;padding:16px 16px 120px}
+h1,h2{font-family:Unbounded,system-ui,sans-serif;font-weight:400;margin:0 0 14px}
+.hero{background:var(--deep);color:#fff;padding:36px 22px 52px;margin:0 0 18px;clip-path:polygon(0 0,100% 0,100% 82%,0 100%)}
+.hero h1{font-size:44px;line-height:1}
+section{display:none}
+section.on{display:block;animation:in .45s cubic-bezier(.2,.9,.3,1.15)}
+@keyframes in{from{opacity:0;transform:translateX(var(--from,60px)) skewX(-5deg)}}
+input,select,textarea,button{font:inherit;color:inherit;border-radius:10px;padding:12px;border:2px solid transparent;background:var(--card);width:100%;margin-bottom:8px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button{background:var(--red);color:#fff;font-weight:600;cursor:pointer}
+button:active{transform:scale(.97)}
+.item{background:var(--card);border-left:8px solid var(--red);border-radius:4px 16px 16px 4px;padding:14px;margin-bottom:10px;overflow-wrap:anywhere}
+.item b{display:block;font-size:18px}
+.item strong{color:var(--red);font:22px Unbounded,sans-serif}
+.item small{display:block;color:var(--mut);margin-bottom:6px}
+.item button{margin:8px 0 0}
+details{background:var(--card);border-radius:12px;padding:14px;margin-bottom:8px}
+summary{font-weight:600;cursor:pointer}
+nav{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));max-width:620px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);background:var(--deep);border-radius:22px;padding:6px}
+nav i{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/4);background:var(--red);border-radius:17px;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+nav button{position:relative;background:none;margin:0;padding:6px 0;font-size:12px;border:0}
+nav svg{display:block;margin:0 auto 2px;width:28px;height:28px;fill:none;stroke:#fff;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+nav .on svg{animation:var(--a) .7s}
+@keyframes jump{40%{transform:translateY(-12px) scale(1.15)}70%{transform:translateY(2px) scale(1.1,.85)}}
+@keyframes swing{25%{transform:rotate(-25deg)}60%{transform:rotate(18deg)}}
+@keyframes flip{50%{transform:rotateY(180deg) scale(1.2)}100%{transform:rotateY(360deg)}}
+@keyframes pulse{35%{transform:scale(1.4)}60%{transform:scale(.85)}}
+
+*{-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(120% 45% at 50% 0,#d3122e33,transparent) no-repeat,var(--bg)}
+button,summary{user-select:none;-webkit-user-select:none}
+h1,h2{letter-spacing:-.02em}
+h2{display:flex;gap:10px;align-items:center}h2::before{content:"";width:5px;height:1em;border-radius:9px;background:linear-gradient(#ff5264,#8f0a1f)}
+.hero{position:relative;overflow:hidden;clip-path:none;border-radius:28px;padding:24px;background:linear-gradient(135deg,#f02a43,#a80d26 60%,#4d0210);box-shadow:0 18px 34px -14px #d3122e}
+.hero h1{font-size:clamp(28px,9vw,44px)}.hero p{margin:0;max-width:20ch}
+.hero svg{display:block;width:150px;height:150px;margin:6px 0 -10px auto;filter:drop-shadow(0 12px 10px #0006);animation:bob 3s ease-in-out infinite}
+.hero .cart path{filter:brightness(1.25)}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-3deg)}}
+section>button,form button,.item button{background:linear-gradient(135deg,#ff4a5f,#b8081f);box-shadow:0 10px 18px -10px #d3122e}
+.item,details{border:1px solid #d3122e26;border-radius:20px;box-shadow:0 12px 24px -20px #7c0619}
+.item{border-left-width:1px}
+nav{background:var(--card);border:1px solid #d3122e33;border-radius:26px;box-shadow:0 14px 34px #3a000a55}
+nav i{background:linear-gradient(135deg,#d3122e26,#d3122e40);border-radius:20px}
+nav button{color:var(--mut);box-shadow:none;background:none}
+nav button.on{color:var(--red)}
+nav svg{width:38px;height:38px;stroke:none;overflow:visible;transition:transform .3s,filter .3s;filter:grayscale(.7);opacity:.75}
+nav .on svg{animation:none;opacity:1;filter:drop-shadow(0 5px 5px #d3122e88);transform:translateY(-6px) scale(1.2)}
+nav svg g{transform-box:fill-box;transform-origin:center}
+.on .door{transform-origin:left;animation:door 1s}
+.on .cart{animation:drive .9s}.on .coin{animation:coin .9s}
+.on .bub{animation:pop .7s}.on .man{animation:hop .8s}
+@keyframes door{40%,70%{transform:scaleX(.25)}}
+@keyframes drive{30%{transform:translateX(-3px) rotate(-7deg)}65%{transform:translateX(3px) rotate(4deg)}}
+@keyframes coin{0%{transform:translateY(-12px) rotateY(0);opacity:0}100%{transform:translateY(0) rotateY(720deg)}}
+@keyframes pop{35%{transform:scale(1.25) rotate(-12deg)}65%{transform:scale(.9) rotate(8deg)}}
+@keyframes hop{35%{transform:translateY(-5px) scale(.95,1.08)}65%{transform:translateY(1px) scale(1.1,.9)}}
+.hero{padding:16px 18px;border-radius:22px}
+.hero h1{font-size:clamp(22px,6.5vw,30px);margin-bottom:8px}
+.hero p{font-size:13px;max-width:24ch}
+.hero svg{position:absolute;right:10px;bottom:6px;width:84px;height:84px;margin:0}
+.tags{display:flex;gap:6px;margin-bottom:8px}.tags span{background:#ffffff29;border-radius:99px;padding:3px 12px;font:600 12px Unbounded,sans-serif}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.box{background:var(--card);border-radius:22px;padding:16px;border:1px solid #d3122e26}.box p{margin:0 0 10px}
+input,select,textarea{border-color:#d3122e26;min-width:0}
+button.pick{background:#d3122e1f;color:var(--ink)}
+button.pick[aria-pressed=true]{background:linear-gradient(135deg,#ff4a5f,#b8081f);color:#fff}
+#add:not([hidden]){display:block;margin-top:8px;animation:in .4s}
+.search{display:flex;gap:8px}.search input{flex:1}
+#fbtn{width:52px;flex:none;padding:0;display:grid;place-items:center;border:0;border-radius:14px;margin-bottom:8px;background:linear-gradient(135deg,#ff4a5f,#b8081f)}
+#fbtn svg{width:24px;height:24px;fill:#d3122e;stroke:#fff;stroke-width:2;stroke-linecap:round}
+[hidden]{display:none!important}
+#full{max-width:640px;min-height:100dvh;margin:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 16px 32px;overflow-wrap:anywhere;animation:in .4s}
+#full h2{font-size:28px;margin-top:10px}
+#full strong{color:var(--red);font:26px Unbounded,sans-serif}#full p{white-space:pre-wrap}
+.tg{display:block;text-align:center;text-decoration:none;color:#fff;font-weight:600;padding:13px;border-radius:12px;margin-bottom:8px;background:linear-gradient(135deg,#ff4a5f,#b8081f)}
+#full button.plain,.item button.plain{background:#d3122e1f;color:var(--ink);box-shadow:none;margin-bottom:0}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.badges span{font-size:13px;font-weight:600;border-radius:99px;padding:3px 12px;border:2px solid var(--red);color:var(--red)}
+.badges .sell{background:var(--red);color:#fff}
+.badges .buy{background:#ffc933;border-color:#ffc933;color:#3d2500}
+.count{display:block;text-align:right;font-size:12px;color:var(--mut);margin:-4px 4px 8px}
+.item b{overflow-wrap:anywhere}
+#full .desc{border-top:3px solid var(--red);border-bottom:3px solid var(--red);padding:14px 4px;margin:16px 0}
+.hint{font-size:13px;color:var(--mut);overflow-wrap:anywhere}
+img.main,img.side{display:block;width:100%;object-fit:cover;border-radius:14px;background:#d3122e14}
+img.main{aspect-ratio:16/9;margin-bottom:8px}img.side{aspect-ratio:4/3}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 14px}.gal .main{grid-column:1/-1;margin:0;object-fit:contain}
+.wrap{position:relative;margin:8px 0 14px}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:18px;background:#000}
+.track>*{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always}
+.track img{width:100%;aspect-ratio:4/3;object-fit:contain;cursor:zoom-in}
+.num{position:absolute;right:10px;bottom:10px;background:#000a;color:#fff;border-radius:99px;padding:2px 10px;font-size:13px}
+#zoom{position:fixed;inset:0;z-index:20;background:#000}
+#zoom div{width:100%;height:100%;overflow:auto;display:flex}
+#zoom img{margin:auto;max-width:100%;max-height:100%;cursor:zoom-in}
+#zoom img.big{max-width:none;max-height:none;width:300%;cursor:zoom-out}
+#zoom button{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:12px;width:44px;height:44px;border-radius:50%;padding:0}
+.item.sold{filter:grayscale(1)}.item.sold>:not(button){opacity:.5}
+.stamp{display:inline-block;font:600 14px Unbounded,sans-serif;border:2px solid;border-radius:8px;padding:2px 10px;margin-bottom:8px}
+#filters{width:min(94vw,460px);max-height:88dvh;overflow:auto;border:2px solid var(--red);border-radius:26px;padding:18px;background:var(--bg);color:var(--ink)}
+#filters[open]{animation:rise .35s}@keyframes rise{from{opacity:0;transform:translateY(40px)}}
+#filters::backdrop{background:#1a0004b3}
+.cats{margin:6px 0 10px}
+button.cat{position:relative;overflow:hidden;height:108px;margin:0;padding:10px 12px;text-align:left;display:flex;align-items:flex-end;border:3px solid transparent;border-radius:18px;background:linear-gradient(135deg,#f02a43,#7c0619);color:#fff}
+.cat svg{position:absolute;right:-6px;top:4px;width:92px;height:92px;fill:none;stroke:#fff;stroke-width:2.500;stroke-linejoin:round;stroke-linecap:round;opacity:.32}
+.cat span{position:relative;font:600 13px Unbounded,sans-serif}
+.cat.wide{grid-column:1/-1}.cat.wide svg{width:100%;height:100%;right:0;top:0;padding:8px}
+.cat::after{content:"";position:absolute;top:8px;left:8px;width:24px;height:24px;border-radius:50%;border:2px solid #ffffffb3;display:grid;place-items:center;font:600 15px/1 system-ui,sans-serif}
+.cat[aria-pressed=true]::after{content:"✓";background:#fff;border-color:#fff;color:#c20a26}
+.cat[aria-pressed=true] svg{opacity:.65}
+.foot{position:sticky;bottom:-18px;background:var(--bg);padding:8px 0}.foot button{margin:0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#rules{width:min(94vw,460px);max-height:88dvh;overflow:auto;border:2px solid var(--red);border-radius:26px;padding:18px;background:var(--bg);color:var(--ink)}
+#rules::backdrop{background:#1a0004b3}
+#rules ol{padding-left:20px}
+#rules li{margin-bottom:8px}
+#rules button{margin:0}
+#rcancel{background:#d3122e1f;color:var(--ink)}
+/* Оформление 2.0 */
+.hero{background:radial-gradient(90% 70% at 80% 100%,#ffb3002e,transparent),linear-gradient(135deg,#f02a43,#a80d26 55%,#3a010c);border:1px solid #ff8a9555}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,#fff3 50%,transparent 60%);transform:translateX(-120%);animation:shine 5s infinite}
+@keyframes shine{35%,100%{transform:translateX(120%)}}
+.hero p{max-width:none}.hero svg.car{position:static;display:block;width:100%;max-width:270px;height:auto;margin:4px auto -8px;animation:none}
+.car .body{animation:ride .7s ease-in-out infinite alternate}@keyframes ride{to{transform:translateY(-1.8px)}}
+.car .wh{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.car .road{animation:road .5s linear infinite}@keyframes road{to{stroke-dashoffset:-32}}
+.car .money{animation:float 2.4s ease-in-out infinite}@keyframes float{50%{transform:translateY(-8px)}}
+.on .smoke{animation:smoke 1.4s ease-out}@keyframes smoke{from{transform:translateY(4px);opacity:0}40%{opacity:1}to{transform:translateY(-3px)}}
+.item{position:relative;background:linear-gradient(160deg,var(--card) 60%,#d3122e14);transition:transform .2s}
+.item:active{transform:scale(.985)}
+.item img.main{box-shadow:0 10px 18px -12px #000}
+button,.tg{transition:transform .15s,filter .15s}button:active,.tg:active{transform:scale(.95);filter:brightness(1.15)}
+input:focus,select:focus,textarea:focus{border-color:var(--red);box-shadow:0 0 0 4px #d3122e26}
+details[open]>summary{color:var(--red);margin-bottom:8px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff5264"/><stop offset="1" stop-color="#c20a26"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a80d26"/><stop offset="1" stop-color="#5c0412"/></linearGradient><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff7f7"/><stop offset="1" stop-color="#ffc2c8"/></linearGradient><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff6b8"/><stop offset="1" stop-color="#ffc933"/></linearGradient></defs></svg>
+<main>
+<section class="on">
+  <div class="hero"><h1>Алый рынок</h1><div class="tags"><span>Black Russia</span><span>ICE</span></div><p>Покупайте и продавайте среди своих</p><svg class="car" viewBox="0 0 220 120" aria-hidden="true"><ellipse cx="110" cy="109" rx="100" ry="6" fill="#0006"/><path class="road" d="M4 114H216" stroke="#fff6" stroke-width="3" stroke-dasharray="18 14"/><g class="body"><path d="M12 90L10 70Q12 62 28 59L58 54Q80 30 108 29H134Q156 31 176 53L201 60Q212 65 211 78L208 90Z" fill="url(#g1)" stroke="#ffd0d6" stroke-width="1.5"/><path d="M68 54Q85 36 108 36H115V54ZM122 36H134Q150 38 164 54H122Z" fill="#1c2b45"/><path d="M76 51L96 39M130 39L140 51" stroke="#fff7" stroke-width="3"/><path d="M14 70Q90 60 210 68" fill="none" stroke="#fff9" stroke-width="2"/><path d="M14 82H209L208 90H12Z" fill="#6d0414"/><path d="M198 64L209 68L208 74L196 71Z" fill="#fff3a6"/><path d="M11 68H20L19 76H11Z" fill="#ff9aa4"/><path d="M119 58H131" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g><g transform="translate(55 92)"><circle r="17" fill="#17050a"/><g class="wh"><circle r="10" fill="#d9dce6"/><path d="M0-9V9M-9 0H9M-6.4-6.4L6.4 6.4M-6.4 6.4L6.4-6.4" stroke="#6b6f7d" stroke-width="2"/></g><circle r="3" fill="#ffc933"/></g><g transform="translate(167 92)"><circle r="17" fill="#17050a"/><g class="wh"><circle r="10" fill="#d9dce6"/><path d="M0-9V9M-9 0H9M-6.4-6.4L6.4 6.4M-6.4 6.4L6.4-6.4" stroke="#6b6f7d" stroke-width="2"/></g><circle r="3" fill="#ffc933"/></g><g class="money"><circle cx="190" cy="24" r="14" fill="#ffc933" stroke="#fff2b0" stroke-width="3"/><text x="190" y="30" text-anchor="middle" font-size="17" font-weight="700" fill="#7a4a00">₽</text></g></svg></div>
+  <h2>Объявления</h2>
+  <div class="search"><input id="q" type="search" placeholder="Поиск по названию"><button type="button" id="fbtn" aria-label="Фильтры" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/><circle cx="15" cy="6" r="2.5"/><circle cx="8" cy="12" r="2.5"/><circle cx="17" cy="18" r="2.5"/></svg></button></div>
+  <dialog id="filters" aria-label="Фильтры">
+  <h2>Фильтры</h2>
+  <b>Бюджет, ₽</b><div class="pair"><input id="min" type="number" min="0" placeholder="От"><input id="max" type="number" min="0" placeholder="До"></div>
+  <select id="kind" aria-label="Тип объявления"><option value="">Продают и покупают</option><option value="sell">Продают</option><option value="buy">Покупают</option></select>
+  <b>Категория</b><div class="pair cats"><button type="button" class="cat wide" data-c="" aria-pressed="true"><svg viewBox="0 0 250 120" aria-hidden="true"><g transform="translate(0 0) scale(.85)"><path d="M4 40v-9l7-3 9-11h20l12 11 8 3v9h-6M18 40h26M20 28h30M32 17v11"/><circle cx="12" cy="40" r="6"/><circle cx="50" cy="40" r="6"/></g><g transform="translate(64 0) scale(.85)"><path d="M4 30 32 8l28 22M11 25v29h42V25M27 54V40h10v14M17 34h7v7h-7zM40 34h7v7h-7zM43 16V9h7v13"/></g><g transform="translate(128 0) scale(.85)"><path d="M14 58V8h36v50M6 58h52M27 58V47h10v11M21 16h6v7h-6zM37 16h6v7h-6zM21 31h6v7h-6zM37 31h6v7h-6z"/></g><g transform="translate(192 0) scale(.85)"><path d="M8 26v30h48V26M5 26l6-16h42l6 16c-3 7-11 7-14 0-3 7-10 7-13 0-3 7-10 7-13 0-3 7-11 7-14 0zM15 56V39h13v17M36 39h13v9H36z"/></g><g transform="translate(0 64) scale(.85)"><circle cx="32" cy="32" r="14"/><path d="M23 21 26 6h12l3 15M23 43l3 15h12l3-15M32 24v9l6 4M46 32h4"/></g><g transform="translate(64 64) scale(.85)"><path d="M22 8 6 18l7 13 6-3v28h26V28l6 3 7-13L42 8c-3 9-17 9-20 0zM32 29l3 6 6 1-4 5 1 6-6-3-6 3 1-6-4-5 6-1z"/></g><g transform="translate(128 64) scale(.85)"><rect x="3" y="18" width="58" height="28" rx="5"/><path d="M44 18v28M10 26v12M10 32l8-6M10 32l8 6M23 26h6v12h-6zM34 26h5l-4 12M48 27h8M50 34h4v6h-4z"/></g><g transform="translate(192 64) scale(.85)"><path d="M8 20 32 8l24 12v26L32 58 8 46zM8 20l24 12 24-12M32 32v26M20 14l24 12v10"/></g></svg><span>Все</span></button><button type="button" class="cat" data-c="Авто" aria-pressed="false"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 40v-9l7-3 9-11h20l12 11 8 3v9h-6M18 40h26M20 28h30M32 17v11"/><circle cx="12" cy="40" r="6"/><circle cx="50" cy="40" r="6"/></svg><span>Авто</span></button><button type="button" class="cat" data-c="Дом" aria-pressed="false"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 30 32 8l28 22M11 25v29h42V25M27 54V40h10v14M17 34h7v7h-7zM40 34h7v7h-7zM43 16V9h7v13"/></svg><span>Дом</span></button><button type="button" class="cat" data-c="Квартира" aria-pressed="false"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 58V8h36v50M6 58h52M27 58V47h10v11M21 16h6v7h-6zM37 16h6v7h-6zM21 31h6v7h-6zM37 31h6v7h-6z"/></svg><span>Квартира</span></button><button type="button" class="cat" data-c="Бизнес" aria-pressed="false"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 26v30h48V26M5 26l6-16h42l6 16c-3 7-11 7-14 0-3 7-10 7-13 0-3 7-10 7-13 0-3 7-11 7-14 0zM15 56V39h13v17M36 39h13v9H36z"/></svg><span>Бизнес</span></button><button type="button" class="cat" data-c="Аксессуары" aria-pressed="false"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="14"/><path d="M23 21 26 6h12l3 15M23 43l3 15h12l3-15M32 24v9l6 4M46 32h4"/></svg><span>Аксессуары</span></button><button type="button" class="cat" data-c="Скины" aria-pressed="false"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 8 6 18l7 13 6-3v28h26V28l6 3 7-13L42 8c-3 9-17 9-20 0zM32 29l3 6 6 1-4 5 1 6-6-3-6 3 1-6-4-5 6-1z"/></svg><span>Скины</span></button><button type="button" class="cat" data-c="Номерной знак" aria-pressed="false"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="3" y="18" width="58" height="28" rx="5"/><path d="M44 18v28M10 26v12M10 32l8-6M10 32l8 6M23 26h6v12h-6zM34 26h5l-4 12M48 27h8M50 34h4v6h-4z"/></svg><span>Номерной знак</span></button><button type="button" class="cat" data-c="Другое" aria-pressed="false"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 20 32 8l24 12v26L32 58 8 46zM8 20l24 12 24-12M32 32v26M20 14l24 12v10"/></svg><span>Другое</span></button></div>
+  <div class="pair foot"><button type="button" id="reset">Сбросить</button><button type="button" id="apply">Показать</button></div>
+</dialog>
+  <div id="fresh"></div>
+</section>
+<section>
+  <h2>Торговля</h2>
+  <div class="box">
+    <p>Что вы хотите сделать?</p>
+    <div class="pair"><button type="button" class="pick" data-k="sell" aria-pressed="false">Продать</button><button type="button" class="pick" data-k="buy" aria-pressed="false">Купить</button></div>
+    <form id="add" hidden>
+      <input name="t" required maxlength="200">
+      <output class="count"></output>
+      <input name="p" type="number" min="1" max="1000000000" required>
+      <select name="c" aria-label="Категория"><option>Авто</option><option>Дом</option><option>Квартира</option><option>Бизнес</option><option>Аксессуары</option><option>Скины</option><option>Номерной знак</option><option>Другое</option></select>
+      <textarea name="d" rows="3" placeholder="Описание" required maxlength="800"></textarea>
+      <output class="count"></output>
+      <p class="hint">До 3 фото, только ссылки вида https://i.ibb.co.com/код/название.jpg</p>
+      <input name="img1" class="ph" type="url" placeholder="Главное фото: ссылка" autocapitalize="off" autocomplete="off">
+      <input name="img2" class="ph" type="url" placeholder="Второе фото: ссылка" autocapitalize="off" autocomplete="off">
+      <input name="img3" class="ph" type="url" placeholder="Третье фото: ссылка" autocapitalize="off" autocomplete="off">
+      <input name="tg" placeholder="Ваш Telegram: ник, @ник или ссылка" required maxlength="80" autocapitalize="off" autocomplete="off">
+      <button id="send"></button>
+    </form>
+  </div>
+</section>
+<section>
+  <h2>ЧаВо</h2>
+  <details><summary>Как продать товар?</summary>Откройте «Торговля», выберите «Продать» и заполните форму.</details>
+  <details><summary>Как связаться с автором?</summary>Нажмите «Подробнее» у объявления, затем «Написать в Telegram».</details>
+  <details><summary>Проходит ли оплата через сайт?</summary>Нет. Об оплате вы договариваетесь с продавцом сами.</details>
+  <details><summary>Как не попасться мошенникам?</summary>Не платите заранее незнакомцам и никому не сообщайте пароли и коды.</details>
+  <details><summary>Как снять объявление?</summary>В разделе «Профиль» нажмите «Удалить».</details>
+</section>
+<section>
+  <h2>Мои объявления</h2><div id="mine"></div>
+</section>
+</main>
+<dialog id="rules" aria-labelledby="rtitle">
+  <h2 id="rtitle">Правила подачи торговли</h2>
+  <ol>
+    <li>Указывайте честное название, цену и описание.</li>
+    <li>Выбирайте подходящую категорию.</li>
+    <li>Прикладывайте только настоящие фото своего товара.</li>
+    <li>Укажите свой действующий Telegram.</li>
+    <li>Не публикуйте одно и то же объявление несколько раз.</li>
+    <li>Запрещены обман и оскорбления.</li>
+    <li><b>Нецензурная лексика запрещена.</b></li>
+    <li><b>Запрещены продажа и покупка игровой валюты (виртов) и аккаунтов.</b></li>
+    <li>Не платите заранее незнакомцам и не сообщайте пароли и коды.</li>
+    <li>После сделки отметьте товар проданным или удалите объявление.</li>
+  </ol>
+  <div class="pair"><button type="button" id="rcancel">Отмена</button><button type="button" id="rok">Я ознакомлен</button></div>
+</dialog>
+<article id="full" hidden></article>
+<div id="zoom" hidden><div></div><button type="button" aria-label="Закрыть фото" onclick="history.back()">✕</button></div>
+<nav aria-label="Разделы"><i></i><button class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="21.3" rx="10.5" ry="1.5" style="fill:#0003;stroke:none"/><path d="M3 11H13V20.8H3Z" style="fill:url(#g1);stroke:none"/><path d="M13 11L17.5 5.5L21 9.5V18.6L13 20.8Z" style="fill:url(#g2);stroke:none"/><path d="M17.6 4.2H19.6V8.2L17.6 6.2Z" style="fill:url(#g2);stroke:none"/><path d="M1.6 11.8L8 4.5L14.4 11.8L13 12.2L8 6.6L3 12.2Z" style="fill:#ff7a88;stroke:none"/><path d="M3 11.5L8 5.8L13 11.5Z" style="fill:url(#g3);stroke:none"/><path d="M8 4.5L17 2.8L22.8 9.9L21.5 10.6L17 4.9L9.3 6Z" style="fill:#ff7a88;stroke:none"/><path d="M9.3 6L17 4.9L21.5 10.6L14.4 11.8Z" style="fill:url(#g1);stroke:none"/><path d="M6 20.8V15.5Q6 13.8 8 13.8T10 15.5V20.8Z" style="fill:#5a3300;stroke:none"/><path d="M7 20.8V15.5Q8 14.6 9 15.5V20.8Z" style="fill:#ffb300;stroke:none"/><g class="smoke" fill="#cfd2dc"><circle cx="18.6" cy="3" r="1"/><circle cx="19.8" cy="1" r="1.4"/></g><g class="door"><path d="M6 20.8V15.5Q6 13.8 8 13.8T10 15.5V20.8Z" style="fill:url(#g4);stroke:none"/><ellipse cx="9.1" cy="17.5" rx="0.45" ry="0.45" style="fill:#7a5200;stroke:none"/></g><ellipse cx="8" cy="9.3" rx="1.3" ry="1.3" style="fill:#e8a0a8;stroke:none"/><path d="M15 13L19.2 11.9V15.6L15 16.8Z" style="fill:url(#g4);stroke:none"/><path d="M17.1 12.5V16.2M15 14.9L19.2 13.7" style="fill:none;stroke:#9c0b22;stroke-width:0.35;stroke-linecap:round"/></svg>Главная</button><button class=""><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="21.8" rx="10" ry="1.3" style="fill:#0003;stroke:none"/><g class="coin"><circle class="" cx="14" cy="5" r="3.6" style="fill:url(#g4);stroke:none"/><circle class="" cx="14" cy="5" r="2.3" style="fill:#e8a900;stroke:none"/><path d="M14 3.6V6.4" style="fill:none;stroke:#fff6b8;stroke-width:0.8"/></g><g class="cart"><path d="M1 4H4L7 15.5H19" style="fill:none;stroke:#7c0619;stroke-width:1.6"/><path d="M9 4.500H14V8H9Z" style="fill:#ffc933;stroke:none"/><path d="M11.500 4.500V8" style="stroke:#c20a26;stroke-width:1"/><path d="M5 8H22.5L19.8 14.5H6.8Z" style="fill:url(#g1);stroke:none"/><path d="M19 8H22.5L19.8 14.5H17.6Z" style="fill:url(#g2);stroke:none"/><path d="M5 8H22.5L22 9.3H5.4Z" style="fill:#ff7a88;stroke:none"/><path d="M9.5 10V13.5M13 10V13.5M16.5 10V13.5" style="fill:none;stroke:#fff8;stroke-width:0.8"/><circle class="" cx="8.5" cy="18.8" r="2.1" style="fill:#22080b;stroke:none"/><circle class="" cx="8.5" cy="18.8" r="0.9" style="fill:#d5d8e0;stroke:none"/><circle class="" cx="17.5" cy="18.8" r="2.1" style="fill:#22080b;stroke:none"/><circle class="" cx="17.5" cy="18.8" r="0.9" style="fill:#d5d8e0;stroke:none"/></g></svg>Торговля</button><button class=""><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="21.8" rx="10" ry="1.3" style="fill:#0003;stroke:none"/><g class="bub"><path d="M9 7H21Q23 7 23 9V17Q23 19 21 19H20V22L16 19H9Z" style="fill:url(#g2);stroke:none"/><path d="M4 2H17Q20 2 20 5V12Q20 15 17 15H9L4 19V15Q1 15 1 12V5Q1 2 4 2Z" style="fill:url(#g1);stroke:none"/><path d="M4 4H16" style="fill:none;stroke:#fff8;stroke-width:0.9"/><path d="M8 6.8C8 3.8 13.500 3.800 13.500 6.800C13.500 9 10.700 8.600 10.700 10.600" style="fill:none;stroke:#fff;stroke-width:1.8"/><circle class="" cx="10.7" cy="12.8" r="1.1" style="fill:url(#g4);stroke:none"/></g></svg>ЧаВо</button><button class=""><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="21.8" rx="10" ry="1.3" style="fill:#0003;stroke:none"/><g class="man"><path d="M3 21C3 10.500 21 10.500 21 21Q12 23.500 3 21Z" style="fill:url(#g1);stroke:none"/><path d="M9.500 13.800L12 16L14.500 13.800L13.600 19L12 20.500L10.400 19Z" style="fill:url(#g4);stroke:none"/><circle class="" cx="12" cy="8" r="5" style="fill:#ffd2b0;stroke:none"/><path d="M7 8C6 1 18 1 17 8Q14 4 7 8Z" style="fill:url(#g2);stroke:none"/><circle class="" cx="10" cy="8.8" r="0.65" style="fill:#22080b;stroke:none"/><circle class="" cx="14" cy="8.8" r="0.65" style="fill:#22080b;stroke:none"/><path d="M10.500 10.800Q12 11.900 13.500 10.800" style="fill:none;stroke:#a0522d;stroke-width:0.6"/><path d="M8.500 3L8 .200L10.200 1.600L12-.500L13.800 1.600L16 .200L15.500 3Z" style="fill:#ffc933;stroke:none"/><path d="M5 18.500Q5.500 15.500 8.500 14.500" style="fill:none;stroke:#ff7a88;stroke-width:1"/></g></svg>Профиль</button></nav>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+// ↓ Вставьте данные своего проекта Firebase
+const CONFIG={
+  apiKey:"AIzaSyAhKt3V04BH3PkSC4_mAdcJPghOstOd-7A",
+  authDomain:"drivezone-ae945.firebaseapp.com",
+  databaseURL:"https://drivezone-ae945-default-rtdb.firebaseio.com",
+  projectId:"drivezone-ae945",
+  appId:"1:917903784504:web:5ed7d142892b1d7ca004cd"
+};
+// Защита от ботов (App Check): сюда ключ reCAPTCHA Enterprise. Пока пусто — выключено
+const APPCHECK_KEY="";
+const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
+let items=[], cur=0, uid=null, db=null;
+const cats=new Set();
+const tabs=all('nav button'), pages=all('section');
+function go(n){
+  pages[n].style.setProperty('--from',n<cur?'-60px':'60px');
+  pages.forEach((p,i)=>p.classList.toggle('on',i===n));
+  tabs.forEach((b,i)=>b.classList.toggle('on',i===n));
+  $('nav i').style.transform=`translateX(${n*100}%)`;
+  cur=n; scrollTo(0,0);
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)pages[n].querySelectorAll('.item,details').forEach((e,k)=>e.animate([{opacity:0,transform:'translateY(24px) scale(.96)'},{opacity:1,transform:'none'}],{duration:380,delay:Math.min(k,8)*60,easing:'cubic-bezier(.2,.9,.3,1.2)',fill:'backwards'}));
+}
+tabs.forEach((b,i)=>b.onclick=()=>go(i));
+function el(tag,text){const e=document.createElement(tag);e.textContent=text;return e}
+const tgName=s=>{const m=s.trim().match(/^(?:(?:https?:\/\/)?(?:t\.me|telegram\.me)\/|@)?([a-z][a-z0-9_]{3,31})\/?$/i);return m?m[1]:null};
+const price=a=>a.p.toLocaleString('ru')+' ₽';
+function badges(a){
+  const box=el('div',''), buy=a.k==='buy';
+  const type=el('span',buy?'Покупаю':'Продам');type.className=buy?'buy':'sell';
+  box.className='badges';box.append(type,el('span',a.c));return box;
+}
+let backY=0;
+function showPage(on){
+  if(on)backY=scrollY;
+  $('#full').hidden=!on; $('main').hidden=on; $('nav').hidden=on;
+  scrollTo(0,on?0:backY);
+}
+function zoom(url){
+  const v=$('#zoom'), box=v.querySelector('div'), img=pic(url,'');
+  img.onclick=e=>{
+    const r=img.getBoundingClientRect(), x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height;
+    const big=img.classList.toggle('big');
+    if(big){box.scrollLeft=img.offsetWidth*x-box.clientWidth/2;box.scrollTop=img.offsetHeight*y-box.clientHeight/2}
+  };
+  box.replaceChildren(img);v.hidden=false;document.body.style.overflow='hidden';
+  history.pushState({zoom:1},'');
+}
+function unzoom(){$('#zoom').hidden=true;document.body.style.overflow=''}
+addEventListener('popstate',()=>{if(!$('#zoom').hidden)unzoom();else showPage(false)});
+function openCard(a){
+  const d=$('#full'), tg=tgName(a.tg||''), close=el('button','← Назад');
+  close.className='plain'; close.onclick=()=>history.back();
+  d.replaceChildren(close,badges(a),el('h2',a.t),el('strong',price(a)),Object.assign(el('p',a.d),{className:'desc'}));
+  if(tg){
+    const l=el('a','Написать в Telegram');l.href='https://t.me/'+tg;l.target='_blank';l.rel='noopener';l.className='tg';
+    d.append(el('p','@'+tg),l);
+  }else d.append(el('p','Telegram не указан.'));
+  if(a.uid!==uid){
+    const rb=el('button','Пожаловаться');rb.className='plain';
+    rb.onclick=()=>{
+      if(!uid)return alert('Нет связи с магазином. Попробуйте чуть позже.');
+      rb.disabled=true;
+      firebase.database().ref('reports/'+a.id+'/'+uid).set(true)
+        .then(()=>rb.textContent='Жалоба отправлена')
+        .catch(()=>rb.textContent='Не отправлено или жалоба уже есть');
+    };
+    d.append(rb);
+  }
+  const list=photos(a);
+  if(list.length){
+    const gal=el('div',''), num=el('span','1 / '+list.length);
+    gal.className='wrap';num.className='num';
+    const track=el('div','');track.className='track';
+    list.forEach(u=>{const i=pic(u,'slide');i.onclick=()=>zoom(u);track.append(i)});
+    track.onscroll=()=>num.textContent=Math.round(track.scrollLeft/track.clientWidth)+1+' / '+list.length;
+    gal.append(track,num);close.after(gal);
+  }
+  history.pushState({ad:1},'');showPage(true);
+}
+const PHOTO=/^https:\/\/i\.ibb\.co\.com\/[A-Za-z0-9]+\/[A-Za-z0-9_.-]+\.jpg$/;
+const photos=a=>Array.isArray(a.img)?a.img.filter(u=>typeof u==='string'&&PHOTO.test(u)):[];
+function pic(url,cls){
+  const i=el('img','');i.referrerPolicy='no-referrer';i.alt='Фото товара';i.className=cls;
+  i.onerror=()=>i.replaceWith(el('small','Фото не загрузилось'));i.src=url;return i;
+}
+function fill(box,arr,mine,empty){
+  box.replaceChildren(...arr.map(a=>{
+    const d=el('div','');d.className='item';
+    if(photos(a)[0])d.append(pic(photos(a)[0],'main'));
+    d.append(el('b',a.t),badges(a),el('strong',price(a)));
+    if(a.sold){
+      d.classList.add('sold');
+      const s=el('span','Продано');s.className='stamp';d.prepend(s);
+    }else{
+      const more=el('button','Подробнее');more.onclick=()=>openCard(a);d.append(more);
+    }
+    if(mine){
+      if(!a.sold){
+        const sell=el('button','Продать');
+        sell.onclick=()=>db.child(a.id).update({sold:true}).catch(fail);
+        d.append(sell);
+      }
+      const del=el('button','Удалить');del.className='plain';
+      del.onclick=()=>db.child(a.id).remove().catch(fail);
+      d.append(del);
+    }
+    return d;
+  }));
+  if(!arr.length)box.append(el('p',empty));
+}
+function draw(){
+  const q=$('#q').value.toLowerCase(), k=$('#kind').value, min=+$('#min').value, max=+$('#max').value||Infinity;
+  fill($('#fresh'),items.filter(a=>a.t.toLowerCase().includes(q)&&(!cats.size||cats.has(a.c))&&(!k||(a.k||'sell')===k)&&a.p>=min&&a.p<=max),false,items.length?'Ничего не найдено. Измените фильтры.':'Пока пусто. Добавьте объявление в разделе «Торговля».');
+  fill($('#mine'),items.filter(a=>a.uid===uid),true,'Вы ещё ничего не выставили.');
+}
+all('#q,#kind,#min,#max').forEach(e=>e.oninput=draw);
+function pickCat(c){
+  if(!c)cats.clear();else if(!cats.delete(c))cats.add(c);
+  all('.cat').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c?cats.has(b.dataset.c):!cats.size));
+  draw();
+}
+all('.cat').forEach(b=>b.onclick=()=>pickCat(b.dataset.c));
+$('#reset').onclick=()=>{$('#min').value=$('#max').value=$('#kind').value='';pickCat('')};
+$('#apply').onclick=()=>$('#filters').close();
+function count(){
+  all('#add .count').forEach(o=>{const f=o.previousElementSibling;o.textContent=f.value.length+' / '+f.maxLength});
+}
+$('#add').addEventListener('input',count);
+$('#add').addEventListener('reset',()=>setTimeout(count));
+count();
+all('#add .ph').forEach(x=>x.addEventListener('input',()=>x.setCustomValidity('')));
+$('#add').tg.oninput=e=>e.target.setCustomValidity('');
+$('#fbtn').onclick=()=>$('#filters').showModal();
+let kind='sell';
+let asked;
+all('.pick').forEach(b=>b.onclick=()=>{asked=b;$('#rules').showModal()});
+$('#rcancel').onclick=()=>$('#rules').close();
+$('#rok').onclick=()=>{
+  $('#rules').close(); const b=asked;
+  kind=b.dataset.k; const f=$('#add'); f.hidden=false;
+  all('.pick').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  f.t.placeholder=kind==='buy'?'Что хотите купить':'Что продаёте';
+  f.p.placeholder=kind==='buy'?'Сколько готовы заплатить':'Цена';
+  $('#send').textContent=kind==='buy'?'Разместить заявку на покупку':'Выставить на продажу';
+};
+// Фильтр запрещённых слов
+const END='(?![а-я])';
+const MAT=new RegExp('(?<![а-я])(?:(?:за|на|по|о|об|от|отъ|вы|при|пере|у|раз|рас|разъ|из|изъ|съ|под|подъ|ни|до)?(?:ху[йеяюи]|пизд|еб[аеилнуы])|бля(?:'+END+'|[дт])|муда[кч]|мудил|пид[оа]?р|гандон|долбо[её]б|залуп|шлюх|уеб|мраз[ьоие]|шалав|сук(?:а|и|у|ой|ам|ами)?'+END+')');
+const BAN=new RegExp('(?<![а-я])(?:вирт(?:ы|ов|а|у|ом|ам|ами|ах|ов)?'+END+'|вирт[ыа]?\\s*валют|игров\\S*\\s+валют|акк(?:аунт\\S*|и|а|у|ов|ом)?'+END+')|(?<![a-z])(?:accounts?|virts?)(?![a-z])');
+// Латинские буквы-двойники внутри русских слов считаем русскими
+const LAT='aeopcxykmtbh', RUS='аеорсхукмтвн';
+const norm=v=>v.toLowerCase().replace(/ё/g,'е').replace(/[a-zа-я]+/g,w=>/[а-я]/.test(w)?w.replace(/[a-z]/g,c=>RUS[LAT.indexOf(c)]||c):w);
+const check=v=>{const t=norm(v);return MAT.test(t)?'Нецензурная лексика запрещена':BAN.test(t)?'Запрещено продавать и покупать вирты и аккаунты':''};
+["t","d"].forEach(n=>$('#add')[n].addEventListener('input',e=>e.target.setCustomValidity('')));
+$('#add').onsubmit=async e=>{
+  e.preventDefault();
+  for(const n of ['t','d']){const x=e.target[n];x.value=x.value.trim();if(!x.value){x.setCustomValidity('Заполните это поле');x.reportValidity();return}}
+  for(const n of ['t','d']){const x=e.target[n], err=check(x.value);if(err){x.setCustomValidity(err);x.reportValidity();return}}
+  const f=Object.fromEntries(new FormData(e.target));
+  const field=e.target.tg, tg=tgName(f.tg);
+  if(!tg){field.setCustomValidity('Введите ник Telegram: латиница, цифры и _, от 4 символов');field.reportValidity();return}
+  f.tg=tg;
+  const links=all('#add .ph');
+  const bad=links.find(x=>x.value.trim()&&!PHOTO.test(x.value.trim()));
+  if(bad){bad.setCustomValidity('Нужна ссылка вида https://i.ibb.co.com/код/название.jpg');bad.reportValidity();return}
+  f.img=links.map(x=>x.value.trim()).filter(Boolean);
+  delete f.img1;delete f.img2;delete f.img3;
+  if(!uid){alert('Нет связи с магазином. Попробуйте чуть позже.');return}
+  const form=e.target, btn=$('#send');btn.disabled=true;
+  try{
+    // Объявление и отметка времени пишутся вместе: правила разрешают одно в минуту
+    const id=db.push().key, ts=firebase.database.ServerValue.TIMESTAMP;
+    await firebase.database().ref().update({['ads/'+id]:{...f,p:Number(f.p),k:kind,uid,ts},['last/'+uid]:{ts,id}});
+    form.reset();scrollTo({top:0,behavior:'smooth'});
+  }catch(err){
+    if(err.code==='PERMISSION_DENIED')alert('Объявление не принято. Подавать можно не чаще раза в минуту.');else fail(err);
+  }
+  btn.disabled=false;
+};
+draw();
+
+function fail(err){console.error(err);alert('Не получилось. Проверьте интернет и настройки Firebase.')}
+try{
+  firebase.initializeApp(CONFIG);
+  if(APPCHECK_KEY)firebase.appCheck().activate(new firebase.appCheck.ReCaptchaEnterpriseProvider(APPCHECK_KEY),true);
+  db=firebase.database().ref('ads');
+  db.orderByChild('ts').limitToLast(300).on('value',snap=>{
+    const list=[];
+    snap.forEach(x=>{list.push({...x.val(),id:x.key})});
+    items=list.reverse();draw();
+  },fail);
+  // Невидимый вход: без логина и пароля, нужен только чтобы знать, чьё объявление
+  firebase.auth().onAuthStateChanged(u=>{if(u){uid=u.uid;draw()}else firebase.auth().signInAnonymously().catch(fail)});
+}catch(err){fail(err)}
+</script>
+</body>
+</html>
