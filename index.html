@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Алый рынок — купля и продажа</title>
+<title>TradeZone — торговая площадка Black Russia</title>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600&family=Onest:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#fbeeee;--card:#fff;--ink:#22080b;--mut:#8a5a60;--red:#d3122e;--deep:#7c0619;color-scheme:light}
@@ -15,7 +15,7 @@ h1,h2{font-family:Unbounded,system-ui,sans-serif;font-weight:400;margin:0 0 14px
 .hero{background:var(--deep);color:#fff;padding:36px 22px 52px;margin:0 0 18px;clip-path:polygon(0 0,100% 0,100% 82%,0 100%)}
 .hero h1{font-size:44px;line-height:1}
 section{display:none}
-section.on{display:block;animation:in .45s cubic-bezier(.2,.9,.3,1.15)}
+section.on{display:block;animation:in .3s ease-out both;}
 @keyframes in{from{opacity:0;transform:translateX(var(--from,60px)) skewX(-5deg)}}
 input,select,textarea,button{font:inherit;color:inherit;border-radius:10px;padding:12px;border:2px solid transparent;background:var(--card);width:100%;margin-bottom:8px}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
@@ -28,8 +28,8 @@ button:active{transform:scale(.97)}
 .item button{margin:8px 0 0}
 details{background:var(--card);border-radius:12px;padding:14px;margin-bottom:8px}
 summary{font-weight:600;cursor:pointer}
-nav{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));max-width:620px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);background:var(--deep);border-radius:22px;padding:6px}
-nav i{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/4);background:var(--red);border-radius:17px;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+nav{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));max-width:620px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr);background:var(--deep);border-radius:22px;padding:6px}
+nav i{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/5);background:var(--red);border-radius:17px;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
 nav button{position:relative;background:none;margin:0;padding:6px 0;font-size:12px;border:0}
 nav svg{display:block;margin:0 auto 2px;width:28px;height:28px;fill:none;stroke:#fff;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 nav .on svg{animation:var(--a) .7s}
@@ -130,13 +130,7 @@ button.cat{position:relative;overflow:hidden;height:108px;margin:0;padding:10px 
 #rcancel{background:#d3122e1f;color:var(--ink)}
 /* Оформление 2.0 */
 .hero{background:radial-gradient(90% 70% at 80% 100%,#ffb3002e,transparent),linear-gradient(135deg,#f02a43,#a80d26 55%,#3a010c);border:1px solid #ff8a9555}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,#fff3 50%,transparent 60%);transform:translateX(-120%);animation:shine 5s infinite}
 @keyframes shine{35%,100%{transform:translateX(120%)}}
-.hero p{max-width:none}.hero svg.car{position:static;display:block;width:100%;max-width:270px;height:auto;margin:4px auto -8px;animation:none}
-.car .body{animation:ride .7s ease-in-out infinite alternate}@keyframes ride{to{transform:translateY(-1.8px)}}
-.car .wh{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
-.car .road{animation:road .5s linear infinite}@keyframes road{to{stroke-dashoffset:-32}}
-.car .money{animation:float 2.4s ease-in-out infinite}@keyframes float{50%{transform:translateY(-8px)}}
 .on .smoke{animation:smoke 1.4s ease-out}@keyframes smoke{from{transform:translateY(4px);opacity:0}40%{opacity:1}to{transform:translateY(-3px)}}
 .item{position:relative;background:linear-gradient(160deg,var(--card) 60%,#d3122e14);transition:transform .2s}
 .item:active{transform:scale(.985)}
@@ -144,13 +138,84 @@ button.cat{position:relative;overflow:hidden;height:108px;margin:0;padding:10px 
 button,.tg{transition:transform .15s,filter .15s}button:active,.tg:active{transform:scale(.95);filter:brightness(1.15)}
 input:focus,select:focus,textarea:focus{border-color:var(--red);box-shadow:0 0 0 4px #d3122e26}
 details[open]>summary{color:var(--red);margin-bottom:8px}
+
+/* TradeZone minimal design */
+:root{--bg:#f5f6f8;--card:#fff;--ink:#20242b;--mut:#737b87;--red:#d3263d;--deep:#fff;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#111318;--card:#1b1f26;--ink:#f1f3f5;--mut:#a0a7b2;--red:#f04458;--deep:#1b1f26;color-scheme:dark}}
+body{background:var(--bg);background-image:none}
+main{max-width:680px;padding:18px 16px 112px}
+h1,h2{font-family:Onest,system-ui,sans-serif;letter-spacing:-.04em;font-weight:700}
+h2{font-size:22px}
+h2::before{display:none}
+.hero{background:var(--card);color:var(--ink);border:1px solid #8882;border-radius:18px;box-shadow:none;padding:22px;margin-bottom:22px}
+.hero h1{font-size:clamp(27px,7vw,34px);line-height:1.1;margin-bottom:12px}
+.hero p{font-size:14px;color:var(--mut);max-width:none}
+.tags{gap:7px;margin-bottom:12px}
+.tags span{font:600 11px Onest,system-ui,sans-serif;background:var(--bg);color:var(--mut);padding:5px 10px}
+.item,.box,details{background:var(--card);border:1px solid #8882;border-radius:14px;box-shadow:none}
+.item{padding:14px;margin-bottom:10px}
+.item strong,#full strong{font-family:Onest,system-ui,sans-serif;font-size:20px}
+input,select,textarea{border:1px solid #8884;border-radius:10px;background:var(--card)}
+button{border:0;border-radius:10px;background:var(--red);box-shadow:none!important}
+section>button,form button,.item button,.tg{background:var(--red);box-shadow:none}
+button.pick{background:var(--bg);color:var(--ink);border:1px solid #8883}
+button.pick[aria-pressed=true]{background:var(--red);color:#fff}
+nav{background:var(--card);border:1px solid #8883;border-radius:16px;box-shadow:0 6px 24px #00000012;padding:5px}
+/* Keep the bottom navigation on its own stable layer while sections change. */
+nav{position:fixed;z-index:1000;isolation:isolate;transform:translate3d(0,0,0);backface-visibility:hidden;will-change:transform;contain:layout paint;}
+nav i{background:color-mix(in srgb,var(--red) 12%,transparent);border-radius:11px}
+nav button{color:var(--mut)}
+nav button.on{color:var(--red)}
+nav svg{width:26px;height:26px;filter:none;opacity:.7}
+nav .on svg{filter:none;transform:none}
+#filters{border:1px solid #8884;border-radius:18px;box-shadow:0 12px 40px #0002}
+#full .desc{border-top:1px solid #8884;border-bottom:1px solid #8884}
+.badges .buy{background:#f2c94c;border-color:#f2c94c}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* TradeZone polish: persistent bottom navigation + calmer, cleaner surfaces. */
+section.on{animation:none!important}
+nav{display:grid!important;position:fixed!important;z-index:9999!important;left:8px!important;right:8px!important;bottom:calc(8px + env(safe-area-inset-bottom,0px))!important;opacity:1;visibility:visible;transform:none!important;transition:none!important;}
+nav[hidden]{display:none!important}
+nav button{min-height:54px;font-weight:600;letter-spacing:-.01em}
+nav i{transition:transform .22s ease!important}
+:root{--bg:#f5f6f8;--card:#fff;--ink:#20232a;--mut:#747b87;--red:#bd233b;--deep:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#14161b;--card:#20232a;--ink:#f2f3f5;--mut:#a4aab4;--red:#ef536b;--deep:#20232a}}
+body{background:var(--bg)}
+.hero{border:0;border-radius:20px;background:linear-gradient(125deg,#8f142b,#c72b46 62%,#e45a6d);color:#fff;padding:22px;box-shadow:0 10px 26px #8f142b20}
+.hero p{color:#ffe8ec}
+.tags span{background:#ffffff20;color:#fff;border:1px solid #ffffff30}
+h2{font-size:21px;letter-spacing:-.035em}
+.item,.box,details{border-radius:16px;border:1px solid #9299a51c;box-shadow:0 4px 16px #20232a08}
+input,select,textarea{border-radius:12px;background:var(--card);border:1px solid #9299a540}
+button{border-radius:12px}
+button:active{transform:scale(.985)}
+nav{border-radius:18px!important;box-shadow:0 8px 28px #1519231c!important;border:1px solid #9299a530!important;background:var(--card)!important}
+nav i{border-radius:13px!important;background:color-mix(in srgb,var(--red) 12%,transparent)!important}
+nav svg{opacity:.72!important}
+nav button.on svg{opacity:1!important}
+@media(prefers-reduced-motion:reduce){nav i{transition:none!important}}
+.favorite-toggle{width:auto;min-width:132px;padding:9px 13px;margin:8px 6px 0 0!important;border:1px solid color-mix(in srgb,var(--red) 24%,transparent)!important;border-radius:11px;background:color-mix(in srgb,var(--red) 8%,var(--card))!important;color:var(--red)!important;box-shadow:none!important;font-size:14px}
+.favorite-toggle[aria-pressed="true"]{background:color-mix(in srgb,var(--red) 14%,var(--card))!important;color:var(--red)!important}
+.fav-heading{margin-top:26px}
+#favorites:empty{display:none}
+
+/* Favorites tab */
+nav{grid-template-columns:repeat(5,1fr)!important}
+nav i{width:calc((100% - 12px)/5)!important}
+nav button{font-size:10px!important;line-height:1.15;padding:7px 1px!important;white-space:nowrap}
+nav svg{width:25px!important;height:25px!important}
+nav .favorite-nav-icon{color:var(--red);overflow:visible}
+nav .on .favorite-nav-icon{animation:favorite-heart .72s cubic-bezier(.2,.8,.3,1.3)!important;filter:drop-shadow(0 3px 5px #bd233b55)!important}
+@keyframes favorite-heart{0%{transform:scale(.72)}38%{transform:scale(1.28)}62%{transform:scale(.92)}82%{transform:scale(1.12)}100%{transform:scale(1)}}
+.fav-heading{margin-top:0}
+
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff5264"/><stop offset="1" stop-color="#c20a26"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a80d26"/><stop offset="1" stop-color="#5c0412"/></linearGradient><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff7f7"/><stop offset="1" stop-color="#ffc2c8"/></linearGradient><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff6b8"/><stop offset="1" stop-color="#ffc933"/></linearGradient></defs></svg>
 <main>
 <section class="on">
-  <div class="hero"><h1>Алый рынок</h1><div class="tags"><span>Black Russia</span><span>ICE</span></div><p>Покупайте и продавайте среди своих</p><svg class="car" viewBox="0 0 220 120" aria-hidden="true"><ellipse cx="110" cy="109" rx="100" ry="6" fill="#0006"/><path class="road" d="M4 114H216" stroke="#fff6" stroke-width="3" stroke-dasharray="18 14"/><g class="body"><path d="M12 90L10 70Q12 62 28 59L58 54Q80 30 108 29H134Q156 31 176 53L201 60Q212 65 211 78L208 90Z" fill="url(#g1)" stroke="#ffd0d6" stroke-width="1.5"/><path d="M68 54Q85 36 108 36H115V54ZM122 36H134Q150 38 164 54H122Z" fill="#1c2b45"/><path d="M76 51L96 39M130 39L140 51" stroke="#fff7" stroke-width="3"/><path d="M14 70Q90 60 210 68" fill="none" stroke="#fff9" stroke-width="2"/><path d="M14 82H209L208 90H12Z" fill="#6d0414"/><path d="M198 64L209 68L208 74L196 71Z" fill="#fff3a6"/><path d="M11 68H20L19 76H11Z" fill="#ff9aa4"/><path d="M119 58H131" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g><g transform="translate(55 92)"><circle r="17" fill="#17050a"/><g class="wh"><circle r="10" fill="#d9dce6"/><path d="M0-9V9M-9 0H9M-6.4-6.4L6.4 6.4M-6.4 6.4L6.4-6.4" stroke="#6b6f7d" stroke-width="2"/></g><circle r="3" fill="#ffc933"/></g><g transform="translate(167 92)"><circle r="17" fill="#17050a"/><g class="wh"><circle r="10" fill="#d9dce6"/><path d="M0-9V9M-9 0H9M-6.4-6.4L6.4 6.4M-6.4 6.4L6.4-6.4" stroke="#6b6f7d" stroke-width="2"/></g><circle r="3" fill="#ffc933"/></g><g class="money"><circle cx="190" cy="24" r="14" fill="#ffc933" stroke="#fff2b0" stroke-width="3"/><text x="190" y="30" text-anchor="middle" font-size="17" font-weight="700" fill="#7a4a00">₽</text></g></svg></div>
+  <div class="hero"><h1>TradeZone</h1><div class="tags"><span>Black Russia</span><span>ICE</span></div><p>Покупайте и продавайте среди своих</p></div>
   <h2>Объявления</h2>
   <div class="search"><input id="q" type="search" placeholder="Поиск по названию"><button type="button" id="fbtn" aria-label="Фильтры" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/><circle cx="15" cy="6" r="2.5"/><circle cx="8" cy="12" r="2.5"/><circle cx="17" cy="18" r="2.5"/></svg></button></div>
   <dialog id="filters" aria-label="Фильтры">
@@ -184,6 +249,11 @@ details[open]>summary{color:var(--red);margin-bottom:8px}
   </div>
 </section>
 <section>
+  <h2>Избранное</h2>
+  <p class="hint">Сохранённые вами объявления видны только в этом браузере.</p>
+  <div id="favorites"><p class="hint">Пока нет избранных объявлений. Нажмите ☆ на карточке товара.</p></div>
+</section>
+<section>
   <h2>ЧаВо</h2>
   <details><summary>Как продать товар?</summary>Откройте «Торговля», выберите «Продать» и заполните форму.</details>
   <details><summary>Как связаться с автором?</summary>Нажмите «Подробнее» у объявления, затем «Написать в Telegram».</details>
@@ -213,7 +283,7 @@ details[open]>summary{color:var(--red);margin-bottom:8px}
 </dialog>
 <article id="full" hidden></article>
 <div id="zoom" hidden><div></div><button type="button" aria-label="Закрыть фото" onclick="history.back()">✕</button></div>
-<nav aria-label="Разделы"><i></i><button class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="21.3" rx="10.5" ry="1.5" style="fill:#0003;stroke:none"/><path d="M3 11H13V20.8H3Z" style="fill:url(#g1);stroke:none"/><path d="M13 11L17.5 5.5L21 9.5V18.6L13 20.8Z" style="fill:url(#g2);stroke:none"/><path d="M17.6 4.2H19.6V8.2L17.6 6.2Z" style="fill:url(#g2);stroke:none"/><path d="M1.6 11.8L8 4.5L14.4 11.8L13 12.2L8 6.6L3 12.2Z" style="fill:#ff7a88;stroke:none"/><path d="M3 11.5L8 5.8L13 11.5Z" style="fill:url(#g3);stroke:none"/><path d="M8 4.5L17 2.8L22.8 9.9L21.5 10.6L17 4.9L9.3 6Z" style="fill:#ff7a88;stroke:none"/><path d="M9.3 6L17 4.9L21.5 10.6L14.4 11.8Z" style="fill:url(#g1);stroke:none"/><path d="M6 20.8V15.5Q6 13.8 8 13.8T10 15.5V20.8Z" style="fill:#5a3300;stroke:none"/><path d="M7 20.8V15.5Q8 14.6 9 15.5V20.8Z" style="fill:#ffb300;stroke:none"/><g class="smoke" fill="#cfd2dc"><circle cx="18.6" cy="3" r="1"/><circle cx="19.8" cy="1" r="1.4"/></g><g class="door"><path d="M6 20.8V15.5Q6 13.8 8 13.8T10 15.5V20.8Z" style="fill:url(#g4);stroke:none"/><ellipse cx="9.1" cy="17.5" rx="0.45" ry="0.45" style="fill:#7a5200;stroke:none"/></g><ellipse cx="8" cy="9.3" rx="1.3" ry="1.3" style="fill:#e8a0a8;stroke:none"/><path d="M15 13L19.2 11.9V15.6L15 16.8Z" style="fill:url(#g4);stroke:none"/><path d="M17.1 12.5V16.2M15 14.9L19.2 13.7" style="fill:none;stroke:#9c0b22;stroke-width:0.35;stroke-linecap:round"/></svg>Главная</button><button class=""><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="21.8" rx="10" ry="1.3" style="fill:#0003;stroke:none"/><g class="coin"><circle class="" cx="14" cy="5" r="3.6" style="fill:url(#g4);stroke:none"/><circle class="" cx="14" cy="5" r="2.3" style="fill:#e8a900;stroke:none"/><path d="M14 3.6V6.4" style="fill:none;stroke:#fff6b8;stroke-width:0.8"/></g><g class="cart"><path d="M1 4H4L7 15.5H19" style="fill:none;stroke:#7c0619;stroke-width:1.6"/><path d="M9 4.500H14V8H9Z" style="fill:#ffc933;stroke:none"/><path d="M11.500 4.500V8" style="stroke:#c20a26;stroke-width:1"/><path d="M5 8H22.5L19.8 14.5H6.8Z" style="fill:url(#g1);stroke:none"/><path d="M19 8H22.5L19.8 14.5H17.6Z" style="fill:url(#g2);stroke:none"/><path d="M5 8H22.5L22 9.3H5.4Z" style="fill:#ff7a88;stroke:none"/><path d="M9.5 10V13.5M13 10V13.5M16.5 10V13.5" style="fill:none;stroke:#fff8;stroke-width:0.8"/><circle class="" cx="8.5" cy="18.8" r="2.1" style="fill:#22080b;stroke:none"/><circle class="" cx="8.5" cy="18.8" r="0.9" style="fill:#d5d8e0;stroke:none"/><circle class="" cx="17.5" cy="18.8" r="2.1" style="fill:#22080b;stroke:none"/><circle class="" cx="17.5" cy="18.8" r="0.9" style="fill:#d5d8e0;stroke:none"/></g></svg>Торговля</button><button class=""><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="21.8" rx="10" ry="1.3" style="fill:#0003;stroke:none"/><g class="bub"><path d="M9 7H21Q23 7 23 9V17Q23 19 21 19H20V22L16 19H9Z" style="fill:url(#g2);stroke:none"/><path d="M4 2H17Q20 2 20 5V12Q20 15 17 15H9L4 19V15Q1 15 1 12V5Q1 2 4 2Z" style="fill:url(#g1);stroke:none"/><path d="M4 4H16" style="fill:none;stroke:#fff8;stroke-width:0.9"/><path d="M8 6.8C8 3.8 13.500 3.800 13.500 6.800C13.500 9 10.700 8.600 10.700 10.600" style="fill:none;stroke:#fff;stroke-width:1.8"/><circle class="" cx="10.7" cy="12.8" r="1.1" style="fill:url(#g4);stroke:none"/></g></svg>ЧаВо</button><button class=""><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="21.8" rx="10" ry="1.3" style="fill:#0003;stroke:none"/><g class="man"><path d="M3 21C3 10.500 21 10.500 21 21Q12 23.500 3 21Z" style="fill:url(#g1);stroke:none"/><path d="M9.500 13.800L12 16L14.500 13.800L13.600 19L12 20.500L10.400 19Z" style="fill:url(#g4);stroke:none"/><circle class="" cx="12" cy="8" r="5" style="fill:#ffd2b0;stroke:none"/><path d="M7 8C6 1 18 1 17 8Q14 4 7 8Z" style="fill:url(#g2);stroke:none"/><circle class="" cx="10" cy="8.8" r="0.65" style="fill:#22080b;stroke:none"/><circle class="" cx="14" cy="8.8" r="0.65" style="fill:#22080b;stroke:none"/><path d="M10.500 10.800Q12 11.900 13.500 10.800" style="fill:none;stroke:#a0522d;stroke-width:0.6"/><path d="M8.500 3L8 .200L10.200 1.600L12-.500L13.800 1.600L16 .200L15.500 3Z" style="fill:#ffc933;stroke:none"/><path d="M5 18.500Q5.500 15.500 8.500 14.500" style="fill:none;stroke:#ff7a88;stroke-width:1"/></g></svg>Профиль</button></nav>
+<nav aria-label="Разделы"><i></i><button class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="21.3" rx="10.5" ry="1.5" style="fill:#0003;stroke:none"/><path d="M3 11H13V20.8H3Z" style="fill:url(#g1);stroke:none"/><path d="M13 11L17.5 5.5L21 9.5V18.6L13 20.8Z" style="fill:url(#g2);stroke:none"/><path d="M17.6 4.2H19.6V8.2L17.6 6.2Z" style="fill:url(#g2);stroke:none"/><path d="M1.6 11.8L8 4.5L14.4 11.8L13 12.2L8 6.6L3 12.2Z" style="fill:#ff7a88;stroke:none"/><path d="M3 11.5L8 5.8L13 11.5Z" style="fill:url(#g3);stroke:none"/><path d="M8 4.5L17 2.8L22.8 9.9L21.5 10.6L17 4.9L9.3 6Z" style="fill:#ff7a88;stroke:none"/><path d="M9.3 6L17 4.9L21.5 10.6L14.4 11.8Z" style="fill:url(#g1);stroke:none"/><path d="M6 20.8V15.5Q6 13.8 8 13.8T10 15.5V20.8Z" style="fill:#5a3300;stroke:none"/><path d="M7 20.8V15.5Q8 14.6 9 15.5V20.8Z" style="fill:#ffb300;stroke:none"/><g class="smoke" fill="#cfd2dc"><circle cx="18.6" cy="3" r="1"/><circle cx="19.8" cy="1" r="1.4"/></g><g class="door"><path d="M6 20.8V15.5Q6 13.8 8 13.8T10 15.5V20.8Z" style="fill:url(#g4);stroke:none"/><ellipse cx="9.1" cy="17.5" rx="0.45" ry="0.45" style="fill:#7a5200;stroke:none"/></g><ellipse cx="8" cy="9.3" rx="1.3" ry="1.3" style="fill:#e8a0a8;stroke:none"/><path d="M15 13L19.2 11.9V15.6L15 16.8Z" style="fill:url(#g4);stroke:none"/><path d="M17.1 12.5V16.2M15 14.9L19.2 13.7" style="fill:none;stroke:#9c0b22;stroke-width:0.35;stroke-linecap:round"/></svg>Главная</button><button class=""><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="21.8" rx="10" ry="1.3" style="fill:#0003;stroke:none"/><g class="coin"><circle class="" cx="14" cy="5" r="3.6" style="fill:url(#g4);stroke:none"/><circle class="" cx="14" cy="5" r="2.3" style="fill:#e8a900;stroke:none"/><path d="M14 3.6V6.4" style="fill:none;stroke:#fff6b8;stroke-width:0.8"/></g><g class="cart"><path d="M1 4H4L7 15.5H19" style="fill:none;stroke:#7c0619;stroke-width:1.6"/><path d="M9 4.500H14V8H9Z" style="fill:#ffc933;stroke:none"/><path d="M11.500 4.500V8" style="stroke:#c20a26;stroke-width:1"/><path d="M5 8H22.5L19.8 14.5H6.8Z" style="fill:url(#g1);stroke:none"/><path d="M19 8H22.5L19.8 14.5H17.6Z" style="fill:url(#g2);stroke:none"/><path d="M5 8H22.5L22 9.3H5.4Z" style="fill:#ff7a88;stroke:none"/><path d="M9.5 10V13.5M13 10V13.5M16.5 10V13.5" style="fill:none;stroke:#fff8;stroke-width:0.8"/><circle class="" cx="8.5" cy="18.8" r="2.1" style="fill:#22080b;stroke:none"/><circle class="" cx="8.5" cy="18.8" r="0.9" style="fill:#d5d8e0;stroke:none"/><circle class="" cx="17.5" cy="18.8" r="2.1" style="fill:#22080b;stroke:none"/><circle class="" cx="17.5" cy="18.8" r="0.9" style="fill:#d5d8e0;stroke:none"/></g></svg>Торговля</button><button class=""><svg class="favorite-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path class="heart-shape" d="M20.8 4.9a5.4 5.4 0 0 0-7.6 0L12 6.1l-1.2-1.2a5.4 5.4 0 0 0-7.6 7.6l1.2 1.2L12 21l7.6-7.3 1.2-1.2a5.4 5.4 0 0 0 0-7.6Z" fill="currentColor" stroke="none"/></svg>Избранное</button><button class=""><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="21.8" rx="10" ry="1.3" style="fill:#0003;stroke:none"/><g class="bub"><path d="M9 7H21Q23 7 23 9V17Q23 19 21 19H20V22L16 19H9Z" style="fill:url(#g2);stroke:none"/><path d="M4 2H17Q20 2 20 5V12Q20 15 17 15H9L4 19V15Q1 15 1 12V5Q1 2 4 2Z" style="fill:url(#g1);stroke:none"/><path d="M4 4H16" style="fill:none;stroke:#fff8;stroke-width:0.9"/><path d="M8 6.8C8 3.8 13.500 3.800 13.500 6.800C13.500 9 10.700 8.600 10.700 10.600" style="fill:none;stroke:#fff;stroke-width:1.8"/><circle class="" cx="10.7" cy="12.8" r="1.1" style="fill:url(#g4);stroke:none"/></g></svg>ЧаВо</button><button class=""><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="21.8" rx="10" ry="1.3" style="fill:#0003;stroke:none"/><g class="man"><path d="M3 21C3 10.500 21 10.500 21 21Q12 23.500 3 21Z" style="fill:url(#g1);stroke:none"/><path d="M9.500 13.800L12 16L14.500 13.800L13.600 19L12 20.500L10.400 19Z" style="fill:url(#g4);stroke:none"/><circle class="" cx="12" cy="8" r="5" style="fill:#ffd2b0;stroke:none"/><path d="M7 8C6 1 18 1 17 8Q14 4 7 8Z" style="fill:url(#g2);stroke:none"/><circle class="" cx="10" cy="8.8" r="0.65" style="fill:#22080b;stroke:none"/><circle class="" cx="14" cy="8.8" r="0.65" style="fill:#22080b;stroke:none"/><path d="M10.500 10.800Q12 11.900 13.500 10.800" style="fill:none;stroke:#a0522d;stroke-width:0.6"/><path d="M8.500 3L8 .200L10.200 1.600L12-.500L13.800 1.600L16 .200L15.500 3Z" style="fill:#ffc933;stroke:none"/><path d="M5 18.500Q5.500 15.500 8.500 14.500" style="fill:none;stroke:#ff7a88;stroke-width:1"/></g></svg>Профиль</button></nav>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -232,8 +302,28 @@ const APPCHECK_KEY="";
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
 let items=[], cur=0, uid=null, db=null;
 const cats=new Set();
+const FAVORITES_KEY='tradezone_favorites_v1';
+function loadFavorites(){
+  try{const value=JSON.parse(localStorage.getItem(FAVORITES_KEY)||'[]');return new Set(Array.isArray(value)?value.filter(x=>typeof x==='string'):[])}
+  catch{return new Set()}
+}
+let favorites=loadFavorites();
+function saveFavorites(){
+  try{localStorage.setItem(FAVORITES_KEY,JSON.stringify([...favorites]))}
+  catch{alert('Не удалось сохранить избранное. Проверьте настройки браузера.')}
+}
+function isFavorite(a){return favorites.has(String(a.id))}
+function toggleFavorite(a){
+  const id=String(a.id);
+  if(favorites.has(id))favorites.delete(id);else favorites.add(id);
+  saveFavorites();draw();
+  const detailButton=$('#full .favorite-toggle');
+  if(detailButton&&detailButton.dataset.id===id)detailButton.textContent=isFavorite(a)?'♥ В избранном':'☆ В избранное';
+}
 const tabs=all('nav button'), pages=all('section');
 function go(n){
+  // The bottom bar is a persistent layer; tab changes must never hide or recreate it.
+  const nav=$('nav'); nav.hidden=false; nav.style.display='grid'; nav.style.visibility='visible'; nav.style.opacity='1';
   pages[n].style.setProperty('--from',n<cur?'-60px':'60px');
   pages.forEach((p,i)=>p.classList.toggle('on',i===n));
   tabs.forEach((b,i)=>b.classList.toggle('on',i===n));
@@ -271,7 +361,10 @@ addEventListener('popstate',()=>{if(!$('#zoom').hidden)unzoom();else showPage(fa
 function openCard(a){
   const d=$('#full'), tg=tgName(a.tg||''), close=el('button','← Назад');
   close.className='plain'; close.onclick=()=>history.back();
-  d.replaceChildren(close,badges(a),el('h2',a.t),el('strong',price(a)),Object.assign(el('p',a.d),{className:'desc'}));
+  const fav=el('button',isFavorite(a)?'♥ В избранном':'☆ В избранное');
+  fav.className='plain favorite-toggle';fav.dataset.id=String(a.id);fav.setAttribute('aria-pressed',String(isFavorite(a)));
+  fav.onclick=()=>{toggleFavorite(a);fav.setAttribute('aria-pressed',String(isFavorite(a)))};
+  d.replaceChildren(close,fav,badges(a),el('h2',a.t),el('strong',price(a)),Object.assign(el('p',a.d),{className:'desc'}));
   if(tg){
     const l=el('a','Написать в Telegram');l.href='https://t.me/'+tg;l.target='_blank';l.rel='noopener';l.className='tg';
     d.append(el('p','@'+tg),l);
@@ -309,6 +402,10 @@ function fill(box,arr,mine,empty){
     const d=el('div','');d.className='item';
     if(photos(a)[0])d.append(pic(photos(a)[0],'main'));
     d.append(el('b',a.t),badges(a),el('strong',price(a)));
+    const fav=el('button',isFavorite(a)?'♥ В избранном':'☆ В избранное');
+    fav.className='plain favorite-toggle';fav.dataset.id=String(a.id);fav.setAttribute('aria-pressed',String(isFavorite(a)));
+    fav.onclick=()=>toggleFavorite(a);
+    d.append(fav);
     if(a.sold){
       d.classList.add('sold');
       const s=el('span','Продано');s.className='stamp';d.prepend(s);
@@ -333,6 +430,7 @@ function draw(){
   const q=$('#q').value.toLowerCase(), k=$('#kind').value, min=+$('#min').value, max=+$('#max').value||Infinity;
   fill($('#fresh'),items.filter(a=>a.t.toLowerCase().includes(q)&&(!cats.size||cats.has(a.c))&&(!k||(a.k||'sell')===k)&&a.p>=min&&a.p<=max),false,items.length?'Ничего не найдено. Измените фильтры.':'Пока пусто. Добавьте объявление в разделе «Торговля».');
   fill($('#mine'),items.filter(a=>a.uid===uid),true,'Вы ещё ничего не выставили.');
+  fill($('#favorites'),items.filter(a=>isFavorite(a)),false,'Пока нет избранных объявлений. Нажмите ☆ на карточке товара.');
 }
 all('#q,#kind,#min,#max').forEach(e=>e.oninput=draw);
 function pickCat(c){
