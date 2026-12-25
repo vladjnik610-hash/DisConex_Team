@@ -86,6 +86,16 @@ button.pick[aria-pressed=true]{background:linear-gradient(135deg,#ff4a5f,#b8081f
 #full strong{color:var(--red);font:26px Unbounded,sans-serif}#full p{white-space:pre-wrap}
 .tg{display:block;text-align:center;text-decoration:none;color:#fff;font-weight:600;padding:13px;border-radius:12px;margin-bottom:8px;background:linear-gradient(135deg,#ff4a5f,#b8081f)}
 #full button.plain,.item button.plain{background:#d3122e1f;color:var(--ink);box-shadow:none;margin-bottom:0}
+/* Аккуратная компактная кнопка избранного */
+button.favorite-toggle{width:auto;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 15px;margin:10px 0 2px;border:1px solid #e85a7b55;border-radius:14px;background:rgba(232,90,123,.09);color:var(--mut);font-size:14px;font-weight:600;line-height:1.2;box-shadow:none;transition:background .2s,border-color .2s,color .2s,transform .2s}
+button.favorite-toggle::before{content:"☆";font-size:19px;line-height:1;color:#e85a7b;transition:transform .25s}
+button.favorite-toggle[aria-pressed="true"]{background:rgba(232,90,123,.16);border-color:#e85a7b99;color:#e85a7b}
+button.favorite-toggle[aria-pressed="true"]::before{content:"♥";transform:scale(1.12)}
+button.favorite-toggle:active{transform:scale(.97)}
+#full button.favorite-toggle{padding:12px 17px;margin:8px 0 16px;font-size:15px}
+.tg{display:flex;align-items:center;justify-content:center;gap:11px;width:100%;min-height:58px;text-align:center;text-decoration:none;color:#fff;font-weight:700;font-size:17px;padding:14px 18px;border-radius:16px;margin:20px 0 8px;background:linear-gradient(135deg,#35baf2,#168bd0);box-shadow:0 10px 22px -12px #168bd0;transition:transform .18s,filter .18s}
+.tg:active{transform:scale(.985);filter:brightness(.96)}
+.tg svg{width:23px;height:23px;flex:none;fill:currentColor}
 .badges{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
 .badges span{font-size:13px;font-weight:600;border-radius:99px;padding:3px 12px;border:2px solid var(--red);color:var(--red)}
 .badges .sell{background:var(--red);color:#fff}
@@ -318,7 +328,7 @@ function toggleFavorite(a){
   if(favorites.has(id))favorites.delete(id);else favorites.add(id);
   saveFavorites();draw();
   const detailButton=$('#full .favorite-toggle');
-  if(detailButton&&detailButton.dataset.id===id)detailButton.textContent=isFavorite(a)?'♥ В избранном':'☆ В избранное';
+  if(detailButton&&detailButton.dataset.id===id)detailButton.textContent=isFavorite(a)?'В избранном':'В избранное';
 }
 const tabs=all('nav button'), pages=all('section');
 function go(n){
@@ -361,12 +371,12 @@ addEventListener('popstate',()=>{if(!$('#zoom').hidden)unzoom();else showPage(fa
 function openCard(a){
   const d=$('#full'), tg=tgName(a.tg||''), close=el('button','← Назад');
   close.className='plain'; close.onclick=()=>history.back();
-  const fav=el('button',isFavorite(a)?'♥ В избранном':'☆ В избранное');
+  const fav=el('button',isFavorite(a)?'В избранном':'В избранное');
   fav.className='plain favorite-toggle';fav.dataset.id=String(a.id);fav.setAttribute('aria-pressed',String(isFavorite(a)));
   fav.onclick=()=>{toggleFavorite(a);fav.setAttribute('aria-pressed',String(isFavorite(a)))};
   d.replaceChildren(close,fav,badges(a),el('h2',a.t),el('strong',price(a)),Object.assign(el('p',a.d),{className:'desc'}));
   if(tg){
-    const l=el('a','Написать в Telegram');l.href='https://t.me/'+tg;l.target='_blank';l.rel='noopener';l.className='tg';
+    const l=el('a','');l.href='https://t.me/'+tg;l.target='_blank';l.rel='noopener';l.className='tg';l.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.7 2.4 18.5 21c-.2 1.3-.9 1.6-1.9 1l-5.3-3.9-2.6 2.5c-.3.3-.6.6-1.2.6l.4-5.4 9.8-8.9c.4-.4-.1-.6-.6-.2L5 14.3l-5.2-1.6c-1.1-.3-1.1-1.1.2-1.6L20.2 2c1-.4 1.9.2 1.5 1.4Z"/></svg><span>Написать в Telegram</span>';
     d.append(el('p','@'+tg),l);
   }else d.append(el('p','Telegram не указан.'));
   if(a.uid!==uid){
@@ -402,7 +412,7 @@ function fill(box,arr,mine,empty){
     const d=el('div','');d.className='item';
     if(photos(a)[0])d.append(pic(photos(a)[0],'main'));
     d.append(el('b',a.t),badges(a),el('strong',price(a)));
-    const fav=el('button',isFavorite(a)?'♥ В избранном':'☆ В избранное');
+    const fav=el('button',isFavorite(a)?'В избранном':'В избранное');
     fav.className='plain favorite-toggle';fav.dataset.id=String(a.id);fav.setAttribute('aria-pressed',String(isFavorite(a)));
     fav.onclick=()=>toggleFavorite(a);
     d.append(fav);
