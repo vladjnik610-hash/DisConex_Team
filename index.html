@@ -261,7 +261,7 @@ nav .on .favorite-nav-icon{animation:favorite-heart .72s cubic-bezier(.2,.8,.3,1
 <section>
   <h2>Избранное</h2>
   <p class="hint">Сохранённые вами объявления видны только в этом браузере.</p>
-  <div id="favorites"><p class="hint">Пока нет избранных объявлений. Нажмите ☆ на карточке товара.</p></div>
+  <div id="favorites"><p class="hint">Пока нет избранных объявлений. Нажмите на сердечко на карточке товара.</p></div>
 </section>
 <section>
   <h2>ЧаВо</h2>
@@ -310,6 +310,36 @@ const CONFIG={
 // Защита от ботов (App Check): сюда ключ reCAPTCHA Enterprise. Пока пусто — выключено
 const APPCHECK_KEY="";
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
+// Ненавязчивые системные звуки без внешних аудиофайлов.
+let uiAudio=null, soundReady=false;
+function playUiSound(kind='tap'){
+  try{
+    const AudioCtx=window.AudioContext||window.webkitAudioContext;
+    if(!AudioCtx)return;
+    if(!uiAudio)uiAudio=new AudioCtx();
+    if(uiAudio.state==='suspended')uiAudio.resume();
+    const now=uiAudio.currentTime;
+    const notes=kind==='favorite'?[660,880]:kind==='nav'?[520,680]:kind==='telegram'?[740,620]:[480];
+    notes.forEach((hz,i)=>{
+      const osc=uiAudio.createOscillator(), gain=uiAudio.createGain();
+      osc.type='sine';osc.frequency.setValueAtTime(hz,now+i*.055);
+      gain.gain.setValueAtTime(.0001,now+i*.055);
+      gain.gain.exponentialRampToValueAtTime(.045,now+i*.055+.012);
+      gain.gain.exponentialRampToValueAtTime(.0001,now+i*.055+.105);
+      osc.connect(gain);gain.connect(uiAudio.destination);
+      osc.start(now+i*.055);osc.stop(now+i*.055+.12);
+    });
+    soundReady=true;
+  }catch(err){/* Звук необязателен: интерфейс продолжает работать и без него. */}
+}
+// Один обработчик не дублирует звук для вложенных элементов кнопок.
+ document.addEventListener('click',e=>{
+  const target=e.target instanceof Element?e.target:null;
+  const control=target?.closest('button,a,[role="button"]');
+  if(!control||control.disabled||control.getAttribute('aria-disabled')==='true')return;
+  const kind=control.classList.contains('favorite-toggle')?'favorite':control.closest('nav')?'nav':control.classList.contains('tg')?'telegram':'tap';
+  playUiSound(kind);
+},{capture:true});
 let items=[], cur=0, uid=null, db=null;
 const cats=new Set();
 const FAVORITES_KEY='tradezone_favorites_v1';
@@ -323,12 +353,20 @@ function saveFavorites(){
   catch{alert('Не удалось сохранить избранное. Проверьте настройки браузера.')}
 }
 function isFavorite(a){return favorites.has(String(a.id))}
+function makeFavoriteButton(a){
+  const b=el('button','');b.type='button';b.className='plain favorite-toggle';b.dataset.id=String(a.id);
+  b.setAttribute('aria-pressed',String(isFavorite(a)));
+  b.setAttribute('aria-label',isFavorite(a)?'Убрать из избранного':'Добавить в избранное');
+  b.title=isFavorite(a)?'Убрать из избранного':'Добавить в избранное';
+  b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.9a5.4 5.4 0 0 0-7.6 0L12 6.1l-1.2-1.2a5.4 5.4 0 0 0-7.6 7.6l1.2 1.2L12 21l7.6-7.3 1.2-1.2a5.4 5.4 0 0 0 0-7.6Z"/></svg>';
+  b.onclick=()=>toggleFavorite(a);return b;
+}
 function toggleFavorite(a){
   const id=String(a.id);
   if(favorites.has(id))favorites.delete(id);else favorites.add(id);
   saveFavorites();draw();
   const detailButton=$('#full .favorite-toggle');
-  if(detailButton&&detailButton.dataset.id===id)detailButton.textContent=isFavorite(a)?'В избранном':'В избранное';
+  if(detailButton&&detailButton.dataset.id===id){detailButton.setAttribute('aria-pressed',String(isFavorite(a)));detailButton.setAttribute('aria-label',isFavorite(a)?'Убрать из избранного':'Добавить в избранное');detailButton.title=isFavorite(a)?'Убрать из избранного':'Добавить в избранное';}
 }
 const tabs=all('nav button'), pages=all('section');
 function go(n){
@@ -371,10 +409,8 @@ addEventListener('popstate',()=>{if(!$('#zoom').hidden)unzoom();else showPage(fa
 function openCard(a){
   const d=$('#full'), tg=tgName(a.tg||''), close=el('button','← Назад');
   close.className='plain'; close.onclick=()=>history.back();
-  const fav=el('button',isFavorite(a)?'В избранном':'В избранное');
-  fav.className='plain favorite-toggle';fav.dataset.id=String(a.id);fav.setAttribute('aria-pressed',String(isFavorite(a)));
-  fav.onclick=()=>{toggleFavorite(a);fav.setAttribute('aria-pressed',String(isFavorite(a)))};
-  d.replaceChildren(close,fav,badges(a),el('h2',a.t),el('strong',price(a)),Object.assign(el('p',a.d),{className:'desc'}));
+  const fav=makeFavoriteButton(a),favRow=el('div','');favRow.className='favorite-row';favRow.append(fav);
+  d.replaceChildren(close,favRow,badges(a),el('h2',a.t),el('strong',price(a)),Object.assign(el('p',a.d),{className:'desc'}));
   if(tg){
     const l=el('a','');l.href='https://t.me/'+tg;l.target='_blank';l.rel='noopener';l.className='tg';l.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.7 2.4 18.5 21c-.2 1.3-.9 1.6-1.9 1l-5.3-3.9-2.6 2.5c-.3.3-.6.6-1.2.6l.4-5.4 9.8-8.9c.4-.4-.1-.6-.6-.2L5 14.3l-5.2-1.6c-1.1-.3-1.1-1.1.2-1.6L20.2 2c1-.4 1.9.2 1.5 1.4Z"/></svg><span>Написать в Telegram</span>';
     d.append(el('p','@'+tg),l);
@@ -412,10 +448,7 @@ function fill(box,arr,mine,empty){
     const d=el('div','');d.className='item';
     if(photos(a)[0])d.append(pic(photos(a)[0],'main'));
     d.append(el('b',a.t),badges(a),el('strong',price(a)));
-    const fav=el('button',isFavorite(a)?'В избранном':'В избранное');
-    fav.className='plain favorite-toggle';fav.dataset.id=String(a.id);fav.setAttribute('aria-pressed',String(isFavorite(a)));
-    fav.onclick=()=>toggleFavorite(a);
-    d.append(fav);
+    const fav=makeFavoriteButton(a);d.append(fav);
     if(a.sold){
       d.classList.add('sold');
       const s=el('span','Продано');s.className='stamp';d.prepend(s);
@@ -440,7 +473,7 @@ function draw(){
   const q=$('#q').value.toLowerCase(), k=$('#kind').value, min=+$('#min').value, max=+$('#max').value||Infinity;
   fill($('#fresh'),items.filter(a=>a.t.toLowerCase().includes(q)&&(!cats.size||cats.has(a.c))&&(!k||(a.k||'sell')===k)&&a.p>=min&&a.p<=max),false,items.length?'Ничего не найдено. Измените фильтры.':'Пока пусто. Добавьте объявление в разделе «Торговля».');
   fill($('#mine'),items.filter(a=>a.uid===uid),true,'Вы ещё ничего не выставили.');
-  fill($('#favorites'),items.filter(a=>isFavorite(a)),false,'Пока нет избранных объявлений. Нажмите ☆ на карточке товара.');
+  fill($('#favorites'),items.filter(a=>isFavorite(a)),false,'Пока нет избранных объявлений. Нажмите на сердечко на карточке товара.');
 }
 all('#q,#kind,#min,#max').forEach(e=>e.oninput=draw);
 function pickCat(c){
@@ -524,3 +557,16 @@ try{
 </script>
 </body>
 </html>
+
+<style>
+/* Heart-only favorite controls */
+.item{position:relative;padding-top:14px}
+button.favorite-toggle{position:absolute;top:12px;right:12px;z-index:3;width:42px!important;height:42px!important;min-width:42px!important;padding:0!important;margin:0!important;display:grid!important;place-items:center;border:1px solid #9299a544!important;border-radius:50%!important;background:color-mix(in srgb,var(--card) 90%,transparent)!important;color:var(--mut)!important;box-shadow:0 3px 12px #0002!important;font-size:0!important;line-height:0!important;backdrop-filter:blur(8px);transition:transform .18s,background .18s,color .18s,border-color .18s}
+button.favorite-toggle::before{content:none!important}
+button.favorite-toggle svg{width:21px;height:21px;display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s,fill .2s}
+button.favorite-toggle[aria-pressed=true]{background:color-mix(in srgb,var(--red) 12%,var(--card))!important;border-color:color-mix(in srgb,var(--red) 40%,transparent)!important;color:var(--red)!important}
+button.favorite-toggle[aria-pressed=true] svg{fill:currentColor;transform:scale(1.08)}
+button.favorite-toggle:active{transform:scale(.9)}
+#full button.favorite-toggle{position:relative;top:auto;right:auto;margin:8px 0 16px auto!important;width:44px!important;height:44px!important}
+#full .favorite-row{display:flex;justify-content:flex-end;align-items:center;margin:6px 0 12px}
+</style>
