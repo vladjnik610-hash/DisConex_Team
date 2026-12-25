@@ -220,6 +220,30 @@ nav .on .favorite-nav-icon{animation:favorite-heart .72s cubic-bezier(.2,.8,.3,1
 .fav-heading{margin-top:0}
 
 </style>
+
+<style>
+/* Минималистичные фильтры TradeZone */
+#filters{width:min(92vw,420px);max-height:86dvh;padding:20px;border:1px solid color-mix(in srgb,var(--mut) 22%,transparent);border-radius:22px;background:var(--card);color:var(--ink);box-shadow:0 18px 55px #0002}
+#filters[open]{animation:filter-in .2s ease-out}
+@keyframes filter-in{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+#filters::backdrop{background:#10141bcc;backdrop-filter:blur(3px)}
+#filters h2{margin:0 0 18px;font-size:21px;font-family:Onest,sans-serif;font-weight:700}
+#filters>b{display:block;margin:16px 0 9px;color:var(--ink);font-size:13px;font-weight:600}
+#filters input,#filters select{min-height:46px;border:1px solid color-mix(in srgb,var(--mut) 25%,transparent);border-radius:12px;background:var(--bg);color:var(--ink);box-shadow:none;padding:10px 12px;font:500 14px Onest,sans-serif}
+#filters input:focus,#filters select:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px color-mix(in srgb,var(--red) 12%,transparent)}
+#filters .cats{gap:8px;margin:10px 0 16px}
+#filters button.cat{height:44px;min-height:44px;padding:0 12px;border:1px solid color-mix(in srgb,var(--mut) 22%,transparent);border-radius:12px;background:var(--bg);color:var(--ink);align-items:center;justify-content:flex-start;box-shadow:none}
+#filters .cat svg{display:none}
+#filters .cat span{font:600 13px Onest,sans-serif}
+#filters .cat::after{top:10px;left:auto;right:10px;width:18px;height:18px;border:1px solid color-mix(in srgb,var(--mut) 35%,transparent);font-size:12px}
+#filters .cat[aria-pressed=true]{border-color:color-mix(in srgb,var(--red) 55%,transparent);background:color-mix(in srgb,var(--red) 9%,var(--card));color:var(--red)}
+#filters .cat[aria-pressed=true]::after{background:var(--red);border-color:var(--red);color:#fff}
+#filters .cat.wide{grid-column:1/-1}
+#filters .foot{position:sticky;bottom:-20px;margin:12px 0 -20px;padding:14px 0 4px;background:var(--card);gap:10px}
+#filters .foot button{min-height:46px;border-radius:12px;font:600 14px Onest,sans-serif}
+#filters #reset{background:var(--bg);color:var(--ink);border:1px solid color-mix(in srgb,var(--mut) 25%,transparent)}
+#filters #apply{background:var(--red);color:#fff}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff5264"/><stop offset="1" stop-color="#c20a26"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a80d26"/><stop offset="1" stop-color="#5c0412"/></linearGradient><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff7f7"/><stop offset="1" stop-color="#ffc2c8"/></linearGradient><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff6b8"/><stop offset="1" stop-color="#ffc933"/></linearGradient></defs></svg>
@@ -228,7 +252,7 @@ nav .on .favorite-nav-icon{animation:favorite-heart .72s cubic-bezier(.2,.8,.3,1
   <div class="hero"><h1>TradeZone</h1><div class="tags"><span>Black Russia</span><span>ICE</span></div><p>Покупайте и продавайте среди своих</p></div>
   <h2>Объявления</h2>
   <div class="search"><input id="q" type="search" placeholder="Поиск по названию"><button type="button" id="fbtn" aria-label="Фильтры" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/><circle cx="15" cy="6" r="2.5"/><circle cx="8" cy="12" r="2.5"/><circle cx="17" cy="18" r="2.5"/></svg></button></div>
-  <dialog id="filters" aria-label="Фильтры">
+  <dialog id="filters" aria-label="Фильтры" tabindex="-1">
   <h2>Фильтры</h2>
   <b>Бюджет, ₽</b><div class="pair"><input id="min" type="number" min="0" placeholder="От"><input id="max" type="number" min="0" placeholder="До"></div>
   <select id="kind" aria-label="Тип объявления"><option value="">Продают и покупают</option><option value="sell">Продают</option><option value="buy">Покупают</option></select>
@@ -310,8 +334,8 @@ const CONFIG={
 // Защита от ботов (App Check): сюда ключ reCAPTCHA Enterprise. Пока пусто — выключено
 const APPCHECK_KEY="";
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
-// Ненавязчивые системные звуки без внешних аудиофайлов.
-let uiAudio=null, soundReady=false;
+// Единый звук интерфейса и отдельные мелодии для избранного и Telegram.
+let uiAudio=null;
 function playUiSound(kind='tap'){
   try{
     const AudioCtx=window.AudioContext||window.webkitAudioContext;
@@ -319,25 +343,32 @@ function playUiSound(kind='tap'){
     if(!uiAudio)uiAudio=new AudioCtx();
     if(uiAudio.state==='suspended')uiAudio.resume();
     const now=uiAudio.currentTime;
-    const notes=kind==='favorite'?[660,880]:kind==='nav'?[520,680]:kind==='telegram'?[740,620]:[480];
-    notes.forEach((hz,i)=>{
-      const osc=uiAudio.createOscillator(), gain=uiAudio.createGain();
-      osc.type='sine';osc.frequency.setValueAtTime(hz,now+i*.055);
-      gain.gain.setValueAtTime(.0001,now+i*.055);
-      gain.gain.exponentialRampToValueAtTime(.045,now+i*.055+.012);
-      gain.gain.exponentialRampToValueAtTime(.0001,now+i*.055+.105);
+    const patterns={
+      tap:[{f:520,t:0,d:.075,v:.035}],
+      like:[{f:660,t:0,d:.09,v:.045},{f:880,t:.075,d:.13,v:.05},{f:1046,t:.15,d:.1,v:.035}],
+      unlike:[{f:520,t:0,d:.12,v:.04},{f:390,t:.11,d:.16,v:.04},{f:310,t:.22,d:.17,v:.03}],
+      telegram:[{f:587,t:0,d:.08,v:.035},{f:784,t:.07,d:.09,v:.045},{f:988,t:.14,d:.16,v:.04}]
+    };
+    (patterns[kind]||patterns.tap).forEach(n=>{
+      const osc=uiAudio.createOscillator(),gain=uiAudio.createGain(),start=now+n.t;
+      osc.type=kind==='telegram'?'triangle':'sine';
+      osc.frequency.setValueAtTime(n.f,start);
+      gain.gain.setValueAtTime(.0001,start);
+      gain.gain.exponentialRampToValueAtTime(n.v,start+.012);
+      gain.gain.exponentialRampToValueAtTime(.0001,start+n.d);
       osc.connect(gain);gain.connect(uiAudio.destination);
-      osc.start(now+i*.055);osc.stop(now+i*.055+.12);
+      osc.start(start);osc.stop(start+n.d+.01);
     });
-    soundReady=true;
-  }catch(err){/* Звук необязателен: интерфейс продолжает работать и без него. */}
+  }catch(err){/* Звук необязателен: интерфейс работает и без него. */}
 }
-// Один обработчик не дублирует звук для вложенных элементов кнопок.
- document.addEventListener('click',e=>{
+// Все кнопки интерфейса получают один короткий звук; избранное и Telegram — свои.
+document.addEventListener('click',e=>{
   const target=e.target instanceof Element?e.target:null;
   const control=target?.closest('button,a,[role="button"]');
   if(!control||control.disabled||control.getAttribute('aria-disabled')==='true')return;
-  const kind=control.classList.contains('favorite-toggle')?'favorite':control.closest('nav')?'nav':control.classList.contains('tg')?'telegram':'tap';
+  let kind='tap';
+  if(control.classList.contains('favorite-toggle'))kind=control.getAttribute('aria-pressed')==='true'?'unlike':'like';
+  else if(control.classList.contains('tg'))kind='telegram';
   playUiSound(kind);
 },{capture:true});
 let items=[], cur=0, uid=null, db=null;
@@ -458,11 +489,11 @@ function fill(box,arr,mine,empty){
     if(mine){
       if(!a.sold){
         const sell=el('button','Продать');
-        sell.onclick=()=>db.child(a.id).update({sold:true}).catch(fail);
+        sell.onclick=()=>{if(confirm('Отметить объявление как проданное? Оно будет показано с пометкой «Продано».'))db.child(a.id).update({sold:true}).catch(fail)};
         d.append(sell);
       }
       const del=el('button','Удалить');del.className='plain';
-      del.onclick=()=>db.child(a.id).remove().catch(fail);
+      del.onclick=()=>{if(confirm('Удалить это объявление без возможности восстановления?'))db.child(a.id).remove().catch(fail)};
       d.append(del);
     }
     return d;
@@ -492,7 +523,7 @@ $('#add').addEventListener('reset',()=>setTimeout(count));
 count();
 all('#add .ph').forEach(x=>x.addEventListener('input',()=>x.setCustomValidity('')));
 $('#add').tg.oninput=e=>e.target.setCustomValidity('');
-$('#fbtn').onclick=()=>$('#filters').showModal();
+$('#fbtn').onclick=()=>{const dialog=$('#filters');dialog.showModal();dialog.focus({preventScroll:true});};
 let kind='sell';
 let asked;
 all('.pick').forEach(b=>b.onclick=()=>{asked=b;$('#rules').showModal()});
