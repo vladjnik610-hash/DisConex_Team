@@ -491,7 +491,7 @@ function openCard(a){
   if(a.uid!==uid){
     const rb=el('button','Пожаловаться');rb.className='plain';
     rb.onclick=()=>{
-      if(!uid)return alert('Нет связи с магазином. Попробуйте чуть позже.');
+      if(!uid)return alert('Нет связи с магазином.'+why());
       rb.disabled=true;
       online(()=>firebase.database().ref('reports/'+a.id+'/'+uid).set(true))
         .then(()=>rb.textContent='Жалоба отправлена')
@@ -605,7 +605,7 @@ $('#add').onsubmit=async e=>{
   if(bad){bad.setCustomValidity('Нужна ссылка вида https://i.ibb.co.com/код/название.jpg');bad.reportValidity();return}
   f.img=links.map(x=>x.value.trim()).filter(Boolean);
   delete f.img1;delete f.img2;delete f.img3;
-  if(!uid){alert('Нет связи с магазином. Попробуйте чуть позже.');return}
+  if(!uid){alert('Нет связи с магазином.'+why());return}
   const form=e.target, btn=$('#send');btn.disabled=true;
   try{
     // Объявление и отметка времени пишутся вместе: правила разрешают одно в минуту
@@ -641,7 +641,7 @@ function load(first){
     b.textContent='Обновить объявления';
     $('#app-loader')?.classList.add('done');
   }).catch(err=>{
-    b.textContent='Не обновилось. Попробовать ещё';
+    lastErr=err.code||err.message;b.textContent='Не обновилось: '+lastErr;
     if(first)fail(err);else console.error(err);
   }).finally(()=>{loading=null;b.disabled=false});
 }
@@ -658,7 +658,9 @@ $('#refresh').onclick=()=>{
   countdown=setInterval(tick,250);tick();
 };
 
-function fail(err){$('#app-loader')?.classList.add('done');console.error(err);alert('Не получилось. Проверьте интернет и настройки Firebase.')}
+let lastErr='';
+const why=()=>lastErr?' Код: '+lastErr:' Вход ещё не завершён.';
+function fail(err){lastErr=err.code||err.message;$('#app-loader')?.classList.add('done');console.error(err);alert('Не получилось. Проверьте интернет и настройки Firebase.'+why())}
 try{
   firebase.initializeApp(CONFIG);
   if(APPCHECK_KEY)firebase.appCheck().activate(new firebase.appCheck.ReCaptchaEnterpriseProvider(APPCHECK_KEY),true);
