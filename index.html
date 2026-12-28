@@ -279,7 +279,7 @@ nav .on .favorite-nav-icon{animation:favorite-heart .72s cubic-bezier(.2,.8,.3,1
 </style>
 </head>
 <body>
-<div id="app-loader" role="status" aria-live="polite"><div class="loader-mark">TZ</div><div class="loader-title">TradeZone</div><div class="loader-track"><i></i></div><div class="loader-caption">Загружаем объявления…</div></div>
+<div id="app-loader" class="done" role="status" aria-live="polite"><div class="loader-mark">TZ</div><div class="loader-title">TradeZone</div><div class="loader-track"><i></i></div><div class="loader-caption">Загружаем объявления…</div></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff5264"/><stop offset="1" stop-color="#c20a26"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a80d26"/><stop offset="1" stop-color="#5c0412"/></linearGradient><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff7f7"/><stop offset="1" stop-color="#ffc2c8"/></linearGradient><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff6b8"/><stop offset="1" stop-color="#ffc933"/></linearGradient></defs></svg>
 <main>
 <section class="on">
@@ -546,29 +546,29 @@ function fill(box,arr,mine,empty){
     if(mine){
       if(!a.sold){
         const sell=el('button','Продать');
-        sell.onclick=()=>{if(confirm('Отметить объявление как проданное? Оно будет показано с пометкой «Продано».'))online(()=>db.child(a.id).update({sold:true})).then(()=>load()).catch(fail)};
+        sell.onclick=()=>{if(confirm('Отметить объявление как проданное? Оно будет показано с пометкой «Продано».'))online(()=>db.child(a.id).update({sold:true})).then(()=>{if(older.has(a.id))older.get(a.id).sold=true;return load()}).catch(fail)};
         d.append(sell);
       }
       const del=el('button','Удалить');del.className='plain';
-      del.onclick=()=>{if(confirm('Удалить это объявление без возможности восстановления?'))online(()=>db.child(a.id).remove()).then(()=>load()).catch(fail)};
+      del.onclick=()=>{if(confirm('Удалить это объявление без возможности восстановления?'))online(()=>db.child(a.id).remove()).then(()=>{older.delete(a.id);if(deep)deep=deep.filter(x=>x.id!==a.id);return load()}).catch(fail)};
       d.append(del);
     }
     return d;
   }));
   if(!arr.length)box.append(el('p',empty));
 }
+let favExtra=[], deep=null; // deep: всё скачанное для поиска
 function draw(){
   const q=$('#q').value.toLowerCase(), k=$('#kind').value, min=+$('#min').value, max=+$('#max').value||Infinity;
-  fill($('#fresh'),items.filter(a=>a.t.toLowerCase().includes(q)&&(!cats.size||cats.has(a.c))&&(!k||(a.k||'sell')===k)&&a.p>=min&&a.p<=max),false,items.length?'Ничего не найдено. Измените фильтры.':'Пока пусто. Добавьте объявление в разделе «Торговля».');
+  fill($('#fresh'),(q&&deep?[...items,...deep.filter(x=>!items.some(a=>a.id===x.id))].sort((a,b)=>b.ts-a.ts):items).filter(a=>a.t.toLowerCase().includes(q)&&(!cats.size||cats.has(a.c))&&(!k||(a.k||'sell')===k)&&a.p>=min&&a.p<=max),false,items.length?'Ничего не найдено. Измените фильтры.':'Пока пусто. Добавьте объявление в разделе «Торговля».');
   fill($('#mine'),items.filter(a=>a.uid===uid),true,'Вы ещё ничего не выставили.');
-  fill($('#favorites'),items.filter(a=>isFavorite(a)),false,'Пока нет избранных объявлений. Нажмите на сердечко на карточке товара.');
+  fill($('#favorites'),[...items,...favExtra.filter(x=>!items.some(a=>a.id===x.id))].filter(isFavorite),false,'Пока нет избранных объявлений. Нажмите на сердечко на карточке товара.');
 }
 all('#q,#kind,#min,#max').forEach(e=>e.oninput=draw);
 function pickCat(c){
   if(!c)cats.clear();else if(!cats.delete(c))cats.add(c);
   all('.cat').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c?cats.has(b.dataset.c):!cats.size));
   draw();
-  load();
 }
 all('.cat').forEach(b=>b.onclick=()=>pickCat(b.dataset.c));
 $('#reset').onclick=()=>{$('#min').value=$('#max').value=$('#kind').value='';pickCat('')};
@@ -620,9 +620,19 @@ $('#add').onsubmit=async e=>{
   const form=e.target, btn=$('#send');btn.disabled=true;
   try{
     // Объявление и отметка времени пишутся вместе: правила разрешают одно в минуту
+    // Не больше 10 своих объявлений, проданные тоже считаются
+    const own=await online(()=>db.orderByChild('uid').equalTo(uid).limitToLast(MY_MAX).once('value'));
+    if(own.numChildren()>=MY_MAX){
+      alert('Можно держать не больше '+MY_MAX+' объявлений. Удалите одно в разделе «Мои».');
+      btn.disabled=false;return;
+    }
+    // Свободный слот: пустой или от уже удалённого объявления. Это же проверяют правила базы
+    const taken=(await online(()=>firebase.database(app).ref('slots/'+uid).once('value'))).val()||{};
+    const mineIds=new Set();own.forEach(x=>{mineIds.add(x.key)});
+    const slot=[...Array(MY_MAX).keys()].map(String).find(i=>!taken[i]||!mineIds.has(taken[i]));
     const id=db.push().key, ts=firebase.database.ServerValue.TIMESTAMP;
-    await online(()=>firebase.database(app).ref().update({['ads/'+id]:{...f,p:Number(f.p),k:kind,uid,ts,sc:f.srv+'|'+f.c},['last/'+uid]:{ts,id}}));
-    load();
+    await online(()=>firebase.database(app).ref().update({['ads/'+id]:{...f,p:Number(f.p),k:kind,uid,ts,sc:f.srv+'|'+f.c,slot},['slots/'+uid+'/'+slot]:id,['last/'+uid]:{ts,id}}));
+    resetPages();load();
     form.reset();scrollTo({top:0,behavior:'smooth'});
   }catch(err){
     if(err.code==='PERMISSION_DENIED')alert('Объявление не принято. Подавать можно не чаще раза в минуту.');else fail(err);
@@ -630,7 +640,6 @@ $('#add').onsubmit=async e=>{
   btn.disabled=false;
 };
 draw();
-setTimeout(()=>$('#app-loader')?.classList.add('done'),3000);
 
 // База подключается только на время запроса, чтобы не занимать лимит подключений
 const REFRESH=3*60*1000;
@@ -640,18 +649,52 @@ async function online(job){
   try{return await job()}finally{if(!--busy)firebase.database(app).goOffline()}
 }
 const PER_SERVER=200, ALL_LIMIT=500;
+const MY_MAX=10;
 let again=false;
 // «Все»: до 500 свежих сервера. Категории: до 200 свежих каждой. Плюс свои объявления
 async function fetchAds(){
   const servers=window.chosenServers?[...window.chosenServers]:[];
-  const bySrv=(v,n=PER_SERVER)=>db.orderByChild('srv').equalTo(v).limitToLast(n);
-  const byCat=v=>cats.size?[...cats].map(c=>db.orderByChild('sc').equalTo(v+'|'+c).limitToLast(PER_SERVER)):[bySrv(v,ALL_LIMIT)];
-  const queries=servers.length?[...servers.flatMap(byCat),...(app.name==='[DEFAULT]'?[bySrv(null)]:[])]:[db.orderByChild('ts').limitToLast(PER_SERVER)];
+  const bySrv=v=>db.orderByChild('srv').equalTo(v).limitToLast(PAGE);
+  // «Все» листается до 500, категория до 200
+  const feeds=servers.flatMap(v=>cats.size?[...cats].map(c=>({field:'sc',val:v+'|'+c,max:PER_SERVER})):[{field:'srv',val:v,max:ALL_LIMIT}]);
+  const first=feeds.map(f=>db.orderByChild(f.field).equalTo(f.val).limitToLast(PAGE));
+  const queries=servers.length?[...first,...(app.name==='[DEFAULT]'?[bySrv(null)]:[])]:[db.orderByChild('ts').limitToLast(PAGE)];
   if(uid)queries.push(db.orderByChild('uid').equalTo(uid).limitToLast(PER_SERVER));
-  const found=new Map();
-  (await Promise.all(queries.map(q=>q.once('value')))).forEach(snap=>snap.forEach(x=>{found.set(x.key,{...x.val(),id:x.key})}));
+  const found=new Map(older), g=gen;
+  const snaps=await Promise.all(queries.map(q=>q.once('value')));
+  snaps.forEach(snap=>snap.forEach(x=>{found.set(x.key,{...x.val(),id:x.key})}));
+  if(g===gen&&!older.size){
+    feedPages=feeds.map((f,i)=>{const keys=[];snaps[i].forEach(x=>{keys.push(x.key)});return {...f,oldest:keys[0],count:keys.length,more:keys.length===PAGE}});
+    moreButton();
+  }
   return [...found.values()].sort((a,b)=>b.ts-a.ts);
 }
+const PAGE=25;
+let feedPages=[], older=new Map(), gen=0;
+const next=el('button','Продолжить');next.type='button';next.hidden=true;
+$('#fresh').after(next);
+const moreButton=()=>{next.hidden=!feedPages.some(p=>p.more)};
+function resetPages(){gen++;deep=null;older.clear();feedPages=[];moreButton()}
+next.onclick=async()=>{
+  const g=gen;next.disabled=true;next.textContent='Загружаю…';
+  try{
+    const list=feedPages.filter(p=>p.more);
+    const snaps=await online(()=>Promise.race([
+      Promise.all(list.map(p=>db.orderByChild(p.field).startAt(p.val).endBefore(p.val,p.oldest).limitToLast(PAGE).once('value'))),
+      new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),15000))
+    ]));
+    if(g!==gen)return;
+    const all=new Map(items.map(a=>[a.id,a]));
+    snaps.forEach((snap,i)=>{
+      const p=list[i], keys=[];
+      snap.forEach(x=>{const a={...x.val(),id:x.key};keys.push(x.key);older.set(x.key,a);all.set(x.key,a)});
+      p.oldest=keys[0]||p.oldest;p.count+=keys.length;p.more=keys.length===PAGE&&p.count<p.max;
+    });
+    items=[...all.values()].sort((a,b)=>b.ts-a.ts);draw();
+    next.textContent='Продолжить';
+  }catch(err){console.error(err);next.textContent='Не загрузилось. Повторить'}
+  finally{next.disabled=false;moreButton()}
+};
 function load(first){
   if(!uid)return Promise.resolve();
   if(loading){again=true;return loading}
@@ -672,7 +715,7 @@ function load(first){
 let nextRefresh=0, countdown=null;
 $('#refresh').onclick=()=>{
   const b=$('#refresh'), left=()=>Math.ceil((nextRefresh-Date.now())/1000);
-  if(left()<=0){clearInterval(countdown);countdown=null;nextRefresh=Date.now()+10000;return load()}
+  if(left()<=0){clearInterval(countdown);countdown=null;nextRefresh=Date.now()+10000;resetPages();return load()}
   if(countdown)return;
   const tick=()=>{
     if(left()<=0){clearInterval(countdown);countdown=null;b.textContent='Обновить объявления';return}
@@ -684,6 +727,68 @@ $('#refresh').onclick=()=>{
 let lastErr='';
 const why=()=>lastErr?' Код: '+lastErr:' Вход ещё не завершён.';
 function fail(err){lastErr=err.code||err.message;$('#app-loader')?.classList.add('done');console.error(err);alert('Не получилось. Проверьте интернет и настройки Firebase.'+why())}
+// Экран загрузки после выбора сервера или категории
+const showLoader=()=>$('#app-loader')?.classList.remove('done');
+const hideLoader=()=>$('#app-loader')?.classList.add('done');
+async function reloadWithScreen(){
+  showLoader();
+  await load();
+  while(loading)await loading;
+  hideLoader();
+}
+// Категории догружаются, когда окно фильтров закрыто и выбор изменился
+let lastCats='';
+$('#filters').addEventListener('close',()=>{
+  const now=[...cats].sort().join();
+  if(now!==lastCats){lastCats=now;resetPages();if(uid)reloadWithScreen()}
+});
+
+// «Избранное»: экран ожидания и догрузка объявлений, которых нет в списке
+async function openFavorites(){
+  if(!uid)return;
+  const caption=$('.loader-caption'), old=caption.textContent;
+  caption.textContent='Подождите, загрузка…';showLoader();
+  try{
+    const ids=[...favorites].filter(id=>!items.some(a=>a.id===id));
+    const [snaps]=await Promise.all([
+      online(()=>Promise.race([
+        Promise.all(ids.map(id=>db.child(id).once('value'))),
+        new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),15000))
+      ])),
+      new Promise(ok=>setTimeout(ok,500))
+    ]);
+    favExtra=snaps.filter(x=>x.exists()).map(x=>({...x.val(),id:x.key}));
+    draw();
+  }catch(err){console.error(err)}
+  finally{hideLoader();setTimeout(()=>caption.textContent=old,300)}
+}
+tabs.forEach((b,i)=>b.onclick=()=>{go(i);if(pages[i].contains($('#favorites')))openFavorites()});
+
+// Поиск по всем: до 500 объявлений сервера или до 200 в каждой выбранной категории
+const find=el('button','Искать по всем объявлениям');find.type='button';find.hidden=true;
+$('.search').after(find);
+let finding=false;
+async function searchAll(){
+  if(!uid||deep||finding||!$('#q').value.trim()||!feedPages.length)return;
+  finding=true;
+  const g=gen, caption=$('.loader-caption'), old=caption.textContent;
+  caption.textContent='Подождите, загрузка…';$('#q').blur();showLoader();
+  try{
+    const snaps=await online(()=>Promise.race([
+      Promise.all(feedPages.map(f=>db.orderByChild(f.field).equalTo(f.val).limitToLast(f.max).once('value'))),
+      new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),15000))
+    ]));
+    if(g===gen){
+      const list=[];snaps.forEach(snap=>snap.forEach(x=>{list.push({...x.val(),id:x.key})}));
+      deep=list;find.hidden=true;draw();
+    }
+  }catch(err){console.error(err);alert('Поиск не загрузился. Проверьте интернет и попробуйте ещё раз.')}
+  finally{finding=false;hideLoader();setTimeout(()=>caption.textContent=old,300)}
+}
+find.onclick=searchAll;
+$('#q').addEventListener('input',()=>{find.hidden=!!deep||!$('#q').value.trim()});
+$('#q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();searchAll()}});
+
 // Подключаемся к базе только после выбора сервера
 function connect(n){
   if(dbNo!==null)return;
@@ -697,8 +802,8 @@ function connect(n){
     firebase.auth(app).onAuthStateChanged(u=>{if(u){uid=u.uid;draw();load(true)}else firebase.auth(app).signInAnonymously().catch(fail)});
   }catch(err){fail(err)}
 }
-setInterval(()=>{if(uid&&!document.hidden)load()},REFRESH);
-document.addEventListener('visibilitychange',()=>{if(uid&&!document.hidden&&Date.now()-loadedAt>=REFRESH)load()});
+setInterval(()=>{if(uid&&!document.hidden&&!older.size)load()},REFRESH);
+document.addEventListener('visibilitychange',()=>{if(uid&&!older.size&&!document.hidden&&Date.now()-loadedAt>=REFRESH)load()});
 </script>
 <style>
 #servers{width:min(94vw,440px);max-height:88dvh;padding:18px 18px 0;border:1px solid #9299a555;border-radius:20px;background:var(--card);color:var(--ink)}
@@ -742,12 +847,16 @@ const apply=()=>{
   // В шапке: первый выбранный сервер и сколько ещё
   const [one]=chosen;
   const n=Math.floor(list.indexOf(one)/24); // по порядку: 1–24, 25–48, 49–72, 73–94
-  if(dbNo!==null&&dbNo!==n){location.reload();return}
+  if(dbNo!==null&&dbNo!==n){
+    // Другая база: перезагружаемся и помним, какой сервер уже выбран
+    try{sessionStorage.setItem('tradezone_jump',one)}catch{}
+    showLoader();location.reload();return
+  }
   document.querySelector('.hero .tags span:last-child').textContent=one;
   change.textContent='Сервер: '+one+' · изменить';
   sel.replaceChildren(new Option(label[one],one,true,true));
   draw();
-  if(dbNo===null)connect(n);else load();
+  if(dbNo===null){showLoader();connect(n);setTimeout(hideLoader,20000)}else{resetPages();reloadWithScreen()}
 };
 ok.onclick=()=>{try{localStorage.setItem(KEY,JSON.stringify([...chosen]))}catch{}dlg.close();apply()};
 dlg.addEventListener('cancel',e=>e.preventDefault());
@@ -762,7 +871,9 @@ fill=(box,arr,mine,empty)=>oldFill(box,box.id==='fresh'&&chosen.size?arr.filter(
 const loader=document.querySelector('#app-loader');
 const ask=()=>{if(!chosen.size&&!dlg.open&&(!loader||loader.classList.contains('done'))){paint();dlg.showModal();dlg.focus()}};
 if(loader)new MutationObserver(ask).observe(loader,{attributes:true,attributeFilter:['class']});
-ask();draw();
+let jump=null;
+try{jump=sessionStorage.getItem('tradezone_jump');sessionStorage.removeItem('tradezone_jump')}catch{}
+if(list.includes(jump)){chosen.add(jump);paint();apply()}else{ask();draw()}
 })();
 </script>
 <script>
