@@ -367,6 +367,15 @@ const CONFIG={
   projectId:"drivezone-ae945",
   appId:"1:917903784504:web:5ed7d142892b1d7ca004cd"
 };
+// Ещё 3 базы: вставьте конфиги трёх новых проектов Firebase.
+// Пока databaseURL пустой, серверы этой базы работают через основную
+const DBS=[
+  CONFIG,
+  {apiKey:"AIzaSyCJ5uirAGE6nQQB6amD4pN9_f1dvHgdk7I",authDomain:"red-spb.firebaseapp.com",databaseURL:"https://red-spb-default-rtdb.europe-west1.firebasedatabase.app",projectId:"red-spb",appId:"1:664262323087:web:e757842bd6e1816e2db9fa"}, // база 2
+  {apiKey:"",authDomain:"",databaseURL:"",projectId:"",appId:""}, // база 3
+  {apiKey:"",authDomain:"",databaseURL:"",projectId:"",appId:""}  // база 4
+];
+let app, dbNo=null;
 // Защита от ботов (App Check): сюда ключ reCAPTCHA Enterprise. Пока пусто — выключено
 const APPCHECK_KEY="";
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
@@ -494,7 +503,7 @@ function openCard(a){
     rb.onclick=()=>{
       if(!uid)return alert('Нет связи с магазином.'+why());
       rb.disabled=true;
-      online(()=>firebase.database().ref('reports/'+a.id+'/'+uid).set(true))
+      online(()=>firebase.database(app).ref('reports/'+a.id+'/'+uid).set(true))
         .then(()=>rb.textContent='Жалоба отправлена')
         .catch(()=>rb.textContent='Не отправлено или жалоба уже есть');
     };
@@ -519,7 +528,7 @@ function openCard(a){
 const PHOTO=/^https:\/\/i\.ibb\.co\.com\/[A-Za-z0-9]+\/[A-Za-z0-9_.-]+\.jpg$/;
 const photos=a=>Array.isArray(a.img)?a.img.filter(u=>typeof u==='string'&&PHOTO.test(u)):[];
 function pic(url,cls){
-  const i=el('img','');i.referrerPolicy='no-referrer';i.alt='Фото товара';i.className=cls;
+  const i=el('img','');i.referrerPolicy='no-referrer';i.loading='lazy';i.alt='Фото товара';i.className=cls;
   i.onerror=()=>i.replaceWith(el('small','Фото не загрузилось'));i.src=url;return i;
 }
 function fill(box,arr,mine,empty){
@@ -559,6 +568,7 @@ function pickCat(c){
   if(!c)cats.clear();else if(!cats.delete(c))cats.add(c);
   all('.cat').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c?cats.has(b.dataset.c):!cats.size));
   draw();
+  load();
 }
 all('.cat').forEach(b=>b.onclick=()=>pickCat(b.dataset.c));
 $('#reset').onclick=()=>{$('#min').value=$('#max').value=$('#kind').value='';pickCat('')};
@@ -611,7 +621,7 @@ $('#add').onsubmit=async e=>{
   try{
     // Объявление и отметка времени пишутся вместе: правила разрешают одно в минуту
     const id=db.push().key, ts=firebase.database.ServerValue.TIMESTAMP;
-    await online(()=>firebase.database().ref().update({['ads/'+id]:{...f,p:Number(f.p),k:kind,uid,ts},['last/'+uid]:{ts,id}}));
+    await online(()=>firebase.database(app).ref().update({['ads/'+id]:{...f,p:Number(f.p),k:kind,uid,ts,sc:f.srv+'|'+f.c},['last/'+uid]:{ts,id}}));
     load();
     form.reset();scrollTo({top:0,behavior:'smooth'});
   }catch(err){
@@ -626,22 +636,24 @@ setTimeout(()=>$('#app-loader')?.classList.add('done'),3000);
 const REFRESH=3*60*1000;
 let busy=0, loadedAt=0, loading=null;
 async function online(job){
-  busy++;firebase.database().goOnline();
-  try{return await job()}finally{if(!--busy)firebase.database().goOffline()}
+  busy++;firebase.database(app).goOnline();
+  try{return await job()}finally{if(!--busy)firebase.database(app).goOffline()}
 }
-const PER_SERVER=200;
+const PER_SERVER=200, ALL_LIMIT=500;
 let again=false;
-// По 200 свежих на каждый выбранный сервер, плюс старые без сервера и свои объявления
+// «Все»: до 500 свежих сервера. Категории: до 200 свежих каждой. Плюс свои объявления
 async function fetchAds(){
   const servers=window.chosenServers?[...window.chosenServers]:[];
-  const bySrv=v=>db.orderByChild('srv').equalTo(v).limitToLast(PER_SERVER);
-  const queries=servers.length?[...servers.map(bySrv),bySrv(null)]:[db.orderByChild('ts').limitToLast(PER_SERVER)];
+  const bySrv=(v,n=PER_SERVER)=>db.orderByChild('srv').equalTo(v).limitToLast(n);
+  const byCat=v=>cats.size?[...cats].map(c=>db.orderByChild('sc').equalTo(v+'|'+c).limitToLast(PER_SERVER)):[bySrv(v,ALL_LIMIT)];
+  const queries=servers.length?[...servers.flatMap(byCat),...(app.name==='[DEFAULT]'?[bySrv(null)]:[])]:[db.orderByChild('ts').limitToLast(PER_SERVER)];
   if(uid)queries.push(db.orderByChild('uid').equalTo(uid).limitToLast(PER_SERVER));
   const found=new Map();
   (await Promise.all(queries.map(q=>q.once('value')))).forEach(snap=>snap.forEach(x=>{found.set(x.key,{...x.val(),id:x.key})}));
   return [...found.values()].sort((a,b)=>b.ts-a.ts);
 }
 function load(first){
+  if(!uid)return Promise.resolve();
   if(loading){again=true;return loading}
   const b=$('#refresh');b.disabled=true;b.textContent='Обновляю…';
   return loading=online(()=>Promise.race([
@@ -672,16 +684,21 @@ $('#refresh').onclick=()=>{
 let lastErr='';
 const why=()=>lastErr?' Код: '+lastErr:' Вход ещё не завершён.';
 function fail(err){lastErr=err.code||err.message;$('#app-loader')?.classList.add('done');console.error(err);alert('Не получилось. Проверьте интернет и настройки Firebase.'+why())}
-try{
-  firebase.initializeApp(CONFIG);
-  if(APPCHECK_KEY)firebase.appCheck().activate(new firebase.appCheck.ReCaptchaEnterpriseProvider(APPCHECK_KEY),true);
-  db=firebase.database().ref('ads');
-  load(true);
-  setInterval(()=>{if(!document.hidden)load()},REFRESH);
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-loadedAt>=REFRESH)load()});
-  // Невидимый вход: без логина и пароля, нужен только чтобы знать, чьё объявление
-  firebase.auth().onAuthStateChanged(u=>{if(u){uid=u.uid;draw();load()}else firebase.auth().signInAnonymously().catch(fail)});
-}catch(err){fail(err)}
+// Подключаемся к базе только после выбора сервера
+function connect(n){
+  if(dbNo!==null)return;
+  dbNo=n;
+  try{
+    const own=n>0&&DBS[n].databaseURL;
+    app=own?firebase.initializeApp(DBS[n],'db'+(n+1)):firebase.initializeApp(CONFIG);
+    if(APPCHECK_KEY)firebase.appCheck(app).activate(new firebase.appCheck.ReCaptchaEnterpriseProvider(APPCHECK_KEY),true);
+    db=firebase.database(app).ref('ads');
+    // Невидимый вход: нужен только чтобы знать, чьё объявление
+    firebase.auth(app).onAuthStateChanged(u=>{if(u){uid=u.uid;draw();load(true)}else firebase.auth(app).signInAnonymously().catch(fail)});
+  }catch(err){fail(err)}
+}
+setInterval(()=>{if(uid&&!document.hidden)load()},REFRESH);
+document.addEventListener('visibilitychange',()=>{if(uid&&!document.hidden&&Date.now()-loadedAt>=REFRESH)load()});
 </script>
 <style>
 #servers{width:min(94vw,440px);max-height:88dvh;padding:18px 18px 0;border:1px solid #9299a555;border-radius:20px;background:var(--card);color:var(--ink)}
@@ -704,11 +721,11 @@ const chosen=new Set();
 window.chosenServers=chosen;
 
 const dlg=document.createElement('dialog');dlg.id='servers';dlg.tabIndex=-1;
-dlg.innerHTML='<h2>Выберите сервер</h2><p class="hint">Можно несколько</p><b>Рекомендуемые</b><div class="grid rec"></div><b>Все серверы</b><div class="grid every"></div><div class="go"><button type="button">Показать</button></div>';
+dlg.innerHTML='<h2>Выберите сервер</h2><p class="hint">Можно выбрать один</p><b>Рекомендуемые</b><div class="grid rec"></div><b>Все серверы</b><div class="grid every"></div><div class="go"><button type="button">Показать</button></div>';
 document.body.append(dlg);
 const ok=dlg.querySelector('.go button');
 const paint=()=>{dlg.querySelectorAll('.srv').forEach(b=>b.setAttribute('aria-pressed',chosen.has(b.dataset.s)));ok.disabled=!chosen.size};
-const chip=n=>{const b=el('button',label[n]);b.type='button';b.className='srv';b.dataset.s=n;b.onclick=()=>{if(!chosen.delete(n))chosen.add(n);paint()};return b};
+const chip=n=>{const b=el('button',label[n]);b.type='button';b.className='srv';b.dataset.s=n;b.onclick=()=>{chosen.clear();chosen.add(n);paint()};return b};
 dlg.querySelector('.rec').append(...[...new Set(['ICE',...last.slice(0,1)])].map(chip));
 dlg.querySelector('.every').append(...list.map(chip));
 
@@ -723,13 +740,14 @@ document.querySelector('.search').after(change);
 
 const apply=()=>{
   // В шапке: первый выбранный сервер и сколько ещё
-  const [first,...rest]=chosen;
-  document.querySelector('.hero .tags span:last-child').textContent=first+(rest.length?' + '+rest.length+' ещё':'');
-  change.textContent='Серверы: '+[...chosen].join(', ')+' · изменить';
-  const one=chosen.size===1?[...chosen][0]:'';
-  [...sel.options].forEach(o=>o.defaultSelected=o.value===one);sel.value=one;
+  const [one]=chosen;
+  const n=Math.floor(list.indexOf(one)/24); // по порядку: 1–24, 25–48, 49–72, 73–94
+  if(dbNo!==null&&dbNo!==n){location.reload();return}
+  document.querySelector('.hero .tags span:last-child').textContent=one;
+  change.textContent='Сервер: '+one+' · изменить';
+  sel.replaceChildren(new Option(label[one],one,true,true));
   draw();
-  load();
+  if(dbNo===null)connect(n);else load();
 };
 ok.onclick=()=>{try{localStorage.setItem(KEY,JSON.stringify([...chosen]))}catch{}dlg.close();apply()};
 dlg.addEventListener('cancel',e=>e.preventDefault());
